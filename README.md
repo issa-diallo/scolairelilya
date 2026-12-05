@@ -6,7 +6,7 @@ Guide interactif d’orientation vers les études de droit international, en fra
 
 ## Sur le site
 
-- Conversation d’orientation avec Mistral : une question à la fois, relances concrètes, compréhension et méthode de travail, aides disponibles et bilan à discuter en famille.
+- Conversation d’orientation avec Mistral : niveau actuel et difficultés d’abord, aide concrète et plan de progression, puis comparaison des lycées pour préparer l’entrée en fac. Une question à la fois, sans imposer de formation au départ.
 - Fiches des lycées Galilée, Notre-Dame-de-la-Compassion, Ferney / Saint-Genis et Jeanne-d’Arc Gex/Cessy, avec sources, accompagnement concret et questions à poser.
 - Parcours universitaire selon les niveaux linguistiques et propositions d’admission.
 - Fiches des plans A, B, C et D et option Paris-Saclay. Le plan C3 détaille l’UCLy Annecy : licence seule, DU Common Law et DU franco-suisse ; le guide comporte les conditions et les branches correspondantes.
@@ -19,6 +19,8 @@ Les offres et capacités de référence 2026 doivent être actualisées avant le
 Le frontend reste un fichier HTML autonome sur GitHub Pages. L’IA passe par un **Cloudflare Worker protégé**. La clé Mistral se renseigne dans les secrets du Worker, jamais dans le dépôt ou le navigateur.
 
 **Activée le 5 décembre 2026.** Le Worker est déployé à `https://scolairelilya-coach.issa-djehon.workers.dev` et son adresse est renseignée dans `index.html`. Les secrets `MISTRAL_API_KEY` et `FAMILY_ACCESS_CODE` sont enregistrés dans Cloudflare. Une conversation réelle sur un exemple fictif, sa relance et son bilan ont été vérifiés depuis le site public.
+
+Le coach commence par le lycée actuel, puis cherche ce que l’élève comprend et arrive à refaire seule en français et en langues, et qui l’aide lorsqu’elle bloque. Les notes sont des repères, pas une certification de niveau linguistique. Les points intermédiaires relient les besoins connus à une aide et une action concrètes ; le choix de lycée est ensuite comparé selon les apports réellement accessibles. Aucun cursus, notamment Assas–ISIT, n’est choisi à sa place.
 
 Dans **Mon lycée**, saisir le code familial, puis commencer la conversation. La clé API Mistral ne doit jamais être saisie sur le site. **[Configuration et maintenance](worker/README.md)**.
 

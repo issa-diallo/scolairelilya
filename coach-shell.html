@@ -1,0 +1,29 @@
+<div class="coach card" id="coach" aria-labelledby="coach-title">
+  <div class="coach-head"><div><span class="chip">Conversation avec une IA</span><h3 id="coach-title">Quel lycée pour préparer ton après-bac ?</h3></div><span class="coach-phase" id="coach-phase">Ton lycée aujourd’hui</span></div>
+  <p class="coach-intro">On part de ton niveau aujourd’hui : ce que tu arrives à faire seule, ce qui te bloque et qui peut t’aider. Ensuite, on regarde quoi améliorer et quel lycée peut t’aider à préparer ton entrée en fac.</p>
+  <p class="mini">Français, anglais, espagnol : tes notes donnent un repère, mais on regarde aussi ce que tu comprends, écris et expliques sans aide. Le but : trouver l’accompagnement dont tu as besoin.</p>
+  <div class="coach-setup" id="coach-setup" hidden><strong>La conversation est en cours de préparation.</strong><p>Tu peux déjà explorer les lycées et les parcours ci-dessous. L’échange sera disponible une fois son accès activé.</p><details class="coach-admin"><summary>Activer l’assistant — parent</summary><p>Le relais Mistral et son installation sont préparés dans le dépôt. La clé Mistral se renseigne uniquement dans les secrets du serveur.</p><a href="https://github.com/issa-diallo/scolairelilya/blob/main/worker/README.md" target="_blank" rel="noopener">Ouvrir les étapes d’activation</a></details></div>
+  <form class="coach-unlock" id="coach-unlock" hidden>
+    <label for="coach-access-code">Ton code d’accès familial</label>
+    <div class="coach-unlock-row"><input id="coach-access-code" name="family-code" type="password" autocomplete="off" minlength="16" maxlength="128" required placeholder="Le code transmis par ta famille"><button class="btn" type="submit">Commencer</button></div>
+    <p class="mini">Ce code ouvre la conversation. Ce n’est pas une clé API.</p>
+  </form>
+  <div id="coach-session" hidden>
+    <div class="coach-thread" id="coach-thread" role="log" aria-label="Notre conversation" aria-live="polite" aria-relevant="additions"></div>
+    <div class="coach-suggestions" id="coach-suggestions" aria-label="Idées de réponse"></div>
+    <section class="coach-checkpoint" id="coach-checkpoint" aria-labelledby="coach-checkpoint-title" hidden>
+      <h4 id="coach-checkpoint-title">Ton point de préparation</h4>
+      <p class="mini">Ce point reprend ton niveau connu, tes besoins et la prochaine action. Tu peux continuer la discussion juste en dessous.</p>
+      <div class="coach-checkpoint-text" id="coach-checkpoint-text"></div>
+    </section>
+    <form id="coach-form" class="coach-form">
+      <label for="coach-message">Ta réponse, avec tes mots</label>
+      <textarea id="coach-message" name="message" rows="3" maxlength="1200" placeholder="Réponds simplement, avec tes mots…" required></textarea>
+      <div class="coach-send-row"><span class="mini" id="coach-length">0 / 1 200 caractères</span><button class="btn" type="submit" id="coach-send">Envoyer</button></div>
+    </form>
+    <div class="coach-tools"><button class="plain" id="coach-plan" type="button">Mon point maintenant</button><button class="plain" id="coach-summary" type="button">Mon bilan complet</button><button class="plain" id="coach-skip" type="button">Passer cette question</button><button class="plain" id="coach-clear" type="button">Effacer et quitter</button></div>
+  </div>
+  <p class="coach-status" id="coach-status" role="status" aria-live="polite"></p>
+  <div class="coach-bilan" id="coach-bilan" hidden><span class="chip">Ton plan de préparation</span><h3>Ton niveau, les aides à prévoir et ton choix de lycée</h3><div id="coach-bilan-text"></div><p class="mini">Ce bilan reprend ce que tu as expliqué. Vérifie tes niveaux, les aides annoncées et les conditions d’admission avec tes professeurs, ta famille et les établissements.</p><button class="btn secondary noPrint" id="coach-print" type="button">Imprimer mon plan / PDF</button></div>
+  <noscript><p class="note">Active JavaScript pour utiliser la conversation. Les informations sur les lycées et les études restent accessibles.</p></noscript>
+</div>

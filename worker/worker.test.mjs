@@ -486,7 +486,7 @@ test('a fetch resolving after timeout is cancelled and cannot replace the succes
 });
 
 const interimPlan = {
-  message: 'Cap : droit et langues.\nSituation : à évaluer, niveaux non précisés.\nÀ compléter : un bilan écrit et oral.\nProchaine action : demander ce bilan aux professeurs cette semaine.\nSi tu restes dans ton lycée : organiser ensuite une pratique et des corrections adaptées.',
+  message: 'Tes acquis : à évaluer avec ton professeur.\nÀ travailler : préciser les difficultés à l’écrit et à l’oral.\nTon aide : à vérifier.\nCette semaine : demander un bilan à ton professeur.\nTon lycée : identifier qui peut te corriger régulièrement sur place.',
   suggestedReplies: ['Je vais demander un bilan'],
   phase: 'choix'
 };
@@ -512,7 +512,7 @@ test('a requested interim plan stays open with the existing three-field model co
   assert.equal(sent.max_tokens, 1400);
   assert.deepEqual(sent.response_format.json_schema.schema.required, ['message', 'suggestedReplies', 'phase']);
   assert.deepEqual(sent.response_format.json_schema.schema.properties.phase.enum, ['choix']);
-  assert.match(sent.messages[0].content, /POINT POST-BAC À DONNER MAINTENANT/);
+  assert.match(sent.messages[0].content, /POINT DE PRÉPARATION À DONNER MAINTENANT/);
 });
 
 test('the third and sixth user turns produce an interim plan without an extra provider call', async () => {
