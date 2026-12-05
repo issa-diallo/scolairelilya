@@ -2,7 +2,7 @@
 
 Le site public reste sur GitHub Pages. Un petit **Cloudflare Worker** reçoit les messages, vérifie le code familial, puis appelle Mistral avec une clé gardée côté serveur. Aucune base de données n’est nécessaire pour conserver la clé.
 
-**Activation vérifiée le 5 décembre 2026 :** le Worker est déployé à `https://scolairelilya-coach.issa-djehon.workers.dev`, avec les réglages de `wrangler.jsonc`. Son adresse est reliée au site et les deux secrets sont enregistrés dans Cloudflare. Le contrôle `/health` répond `{"configured":true}`. Une courte conversation réelle sur une situation fictive, sa relance et le bilan ont été vérifiés depuis GitHub Pages.
+**Activation initiale vérifiée le 5 décembre 2026 :** le Worker est déployé à `https://scolairelilya-coach.issa-djehon.workers.dev`, avec les réglages de `wrangler.jsonc`. Son adresse est reliée au site et les deux secrets sont enregistrés dans Cloudflare. Le contrôle `/health` répond `{"configured":true}`. Une courte conversation réelle sur une situation fictive, sa relance et le bilan ont été vérifiés depuis GitHub Pages lors de cette activation.
 
 ## Installation actuelle depuis le tableau de bord
 
@@ -87,6 +87,34 @@ Les aides de chaque parent sont examinées avec les mêmes critères. Aucune pr�
 
 Cette version utilise les repères du projet, **sans recherche Internet en direct**. Elle ne doit pas inventer des conditions d’admission ou prétendre avoir consulté une source. Les fiches sourcées du site restent disponibles pour les vérifications.
 
+## Fiabilité des réponses
+
+Un message principal complet et valide est conservé même si les suggestions de boutons sont mal formées : les suggestions vides, trop longues ou contenant du HTML sont écartées, les doublons sont retirés et trois suggestions au maximum sont affichées. Le message principal n’est jamais tronqué pour le faire passer dans les limites. Il reste contrôlé, avec la phase attendue et l’absence de HTML.
+
+Le relais effectue **deux appels Mistral au maximum par envoi** : un premier appel, puis une seule reprise en cas de réponse incomplète ou invalide, d’erreur réseau, de délai dépassé ou de réponse HTTP 5xx du fournisseur. La reprise conserve la même conversation et demande une réponse plus concise. Les erreurs d’authentification, de paramètres et de quota fournisseur ne sont pas réessayées. Le contrôle d’accès et les deux contrôles de quota entrant sont exécutés avant tout appel et ne sont pas contournés par la reprise.
+
+| Limite | Conversation | Bilan |
+| --- | --- | --- |
+| Tokens maximum au premier appel | 1 400 | 2 600 |
+| Tokens maximum lors de l’unique reprise | 1 600 | 2 800 |
+| Durée maximale par tentative, lecture du corps comprise | 25 secondes | 25 secondes |
+| Plafond global des tentatives | 55 secondes | 55 secondes |
+
+Ces plafonds de tokens limitent la génération ; le prompt demande des réponses nettement plus courtes. Une reprise peut entraîner un deuxième appel facturé. Le frontend conserve le texte saisi et laisse jusqu’à 65 secondes au relais ; il ne relance pas automatiquement la demande.
+
+Les erreurs retournées sont des codes et textes fixes, sans contenu de conversation, corps de réponse fournisseur, clé ou raisonnement interne :
+
+| Code | HTTP | Signification |
+| --- | --- | --- |
+| `invalid_reply` | 502 | Réponse encore invalide après l’unique reprise |
+| `provider_unavailable` | 502 | Erreur réseau, fournisseur indisponible ou demande technique refusée |
+| `provider_auth` | 503 | Connexion Mistral refusée (401 ou 403), sans reprise |
+| `provider_rate_limited` | 503 | Limite Mistral atteinte, sans reprise, avec `Retry-After: 60` |
+| `timeout` | 504 | Délai des tentatives dépassé |
+| `not_configured` | 503 | Configuration du relais incomplète |
+
+Le quota d’accès du site conserve son code distinct `rate_limited` (HTTP 429). Aucune journalisation applicative du contenu n’est ajoutée. Le schéma JSON reste strict sur les champs et types ; les limites de longueur sont explicites dans le prompt et contrôlées côté serveur, sans dépendre de mots-clés JSON Schema dont la prise en charge n’a pas été vérifiée.
+
 ## Protections prévues
 
 - Clé Mistral en secret serveur, jamais dans le navigateur ou le dépôt.
@@ -95,7 +123,7 @@ Cette version utilise les repères du projet, **sans recherche Internet en direc
 - Modèle, URL Mistral, prompt et plafond de réponse fixés côté serveur. Le visiteur ne peut pas les choisir dans la requête.
 - Limite de 8 requêtes par minute par clé de quota (tentatives par IP et usage familial), appliquée via le binding Cloudflare. En l’absence du binding, les appels payants sont bloqués.
 - Corps limité à 32 Kio, au maximum 40 messages, 1 500 caractères par message et 20 000 caractères de contexte. Le client prépare un bilan avant ces limites.
-- Réponses courtes, nombre de tokens limité, expiration des appels et aucun suivi de redirection vers un autre fournisseur.
+- Réponses courtes, tokens limités, deux tentatives au maximum dans un délai global, et aucun suivi de redirection vers un autre fournisseur.
 - Format de réponse imposé à Mistral par un schéma JSON strict, puis validé côté serveur. Les réponses en texte simple ou en blocs de texte sont prises en charge ; les blocs de raisonnement ne sont pas affichés.
 - Pas de journalisation applicative des messages, pas de stockage de conversation dans une base de données ou dans le stockage local du navigateur. Les messages sont conservés dans l’onglet pour la durée de l’échange.
 
@@ -105,7 +133,7 @@ Source : [limites de débit Cloudflare](https://developers.cloudflare.com/worker
 
 ## Données et mineurs
 
-Les messages passent par le relais et sont transmis à Mistral. L’interface l’indique avant l’échange. Elle demande d’éviter noms complets, coordonnées et détails intimes. Les personnes autorisées utilisent un code familial ; le site ne publie pas leurs réponses.
+Les messages passent par le relais et sont transmis à Mistral. Les paragraphes d’information sur cette transmission et la confidentialité ont été retirés de l’interface à la demande de l’utilisateur ; ils ne sont pas réintroduits par cette mise à jour. Les personnes autorisées utilisent un code familial ; le site ne publie pas leurs réponses. Le prompt demande de ne pas collecter de noms complets, coordonnées ou détails intimes inutiles.
 
 Le bouton « Effacer et quitter » efface l’échange de l’onglet. Il ne supprime pas d’éventuelles données conservées par les fournisseurs. Vérifier les réglages de confidentialité et de réutilisation des données du compte Mistral avant l’usage familial. Ne pas promettre « zéro conservation » sans activation effective du dispositif correspondant chez Mistral.
 
@@ -113,7 +141,7 @@ Références : [confidentialité Mistral](https://legal.mistral.ai/terms/privacy
 
 ## Vérification
 
-`npm test` utilise un fournisseur Mistral simulé : authentification, origine, quotas, tailles, rôles, sorties, erreurs et délais sont vérifiés sans clé ni dépense. Un test HTTP local vérifie aussi qu’une redirection n’est pas suivie et que l’en-tête d’authentification n’atteint pas sa destination. La qualité réelle des relances et le bon fonctionnement du modèle se vérifient ensuite avec une courte conversation fictive. Ce contrôle réel a été effectué le 5 décembre 2026.
+`npm test` utilise un fournisseur Mistral simulé : authentification, origine, quotas, tailles, rôles, sorties, erreurs et délais sont vérifiés sans clé ni dépense. Les cas de reprise couvrent les sorties tronquées, les erreurs réseau et 5xx, les suggestions facultatives, un `fetch` ignorant l’abandon, un corps de réponse bloqué, une annulation de flux bloquée, le délai global et une réponse qui arrive après son expiration. Un test HTTP local vérifie aussi qu’une redirection n’est pas suivie et que l’en-tête d’authentification n’atteint pas sa destination. La qualité réelle des relances et le bon fonctionnement du modèle se vérifient ensuite avec une courte conversation fictive après publication du Worker.
 
 Le relais utilise `redirect: 'manual'` et refuse toute réponse HTTP hors 2xx. Le mode `redirect: 'error'` n’est pas pris en charge sans drapeau supplémentaire à la date de compatibilité `2026-12-05` : il provoquait un `TypeError` avant l’envoi à Mistral. Source : [gestion des redirections dans Workers](https://developers.cloudflare.com/workers/runtime-apis/request/).
 

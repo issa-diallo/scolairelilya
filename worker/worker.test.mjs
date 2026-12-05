@@ -156,7 +156,7 @@ test('upstream request uses server-owned settings and the strict reply contract'
   assert.equal(schema.properties.suggestedReplies.items.type, 'string');
   assert.deepEqual(schema.properties.phase.enum, ['decouverte', 'aide', 'methode', 'langues', 'choix', 'synthese']);
   assert.equal(sent.body.reasoning_effort, 'none');
-  assert.equal(sent.body.max_tokens, 850);
+  assert.equal(sent.body.max_tokens, 1400);
 });
 
 test('chunked final text is parsed while thinking blocks remain private', async () => {
@@ -198,7 +198,7 @@ test('summary is a server-side instruction with a bounded token allowance', asyn
   assert.equal(sent.response_format.type, 'json_schema');
   assert.equal(sent.response_format.json_schema.strict, true);
   assert.deepEqual(sent.response_format.json_schema.schema.properties.phase.enum, ['synthese']);
-  assert.equal(sent.max_tokens, 1400);
+  assert.equal(sent.max_tokens, 2600);
   const incorrectPhase = createWorker({fetchImpl: async () => providerReply(answer)});
   assert.equal((await incorrectPhase.fetch(request({...payload, action:'summary'}), environment())).status, 502);
   const largeSummary = createWorker({fetchImpl: async () => providerReply({...summary,message:'x'.repeat(6001)})});
@@ -257,7 +257,6 @@ test('malformed, HTML and excessive replies are rejected as plain data errors', 
   for (const value of [
     {...answer, message: '<script>alert(1)</script>'},
     {...answer, phase: 'unknown-phase'},
-    {...answer, suggestedReplies: ['1', '2', '3', '4']},
     {...answer, message: 'x'.repeat(1501)}
   ]) {
     const worker = createWorker({fetchImpl: async () => providerReply(value)});
@@ -286,4 +285,202 @@ test('unsupported content types and methods are rejected', async () => {
   const wrongMethod = await worker.fetch(request(null, {method: 'GET'}), environment());
   assert.equal(wrongMethod.status, 405);
   assert.equal(wrongMethod.headers.get('Allow'), 'POST, OPTIONS');
+});
+
+test('optional suggestions are filtered without discarding or shortening a valid answer', async () => {
+  let calls = 0;
+  const message = 'Un exemple précis nous aidera à comprendre ta méthode. Comment as-tu fait la dernière fois ?';
+  const worker = createWorker({fetchImpl: async () => {
+    calls++;
+    return providerReply({...answer, message, suggestedReplies: [
+      null, 12, ' ', '<b>Texte</b>', 'x'.repeat(101),
+      '  Avec mon cours  ', 'Avec mon cours', 'Avec un proche', 'Je ne sais pas', 'Une quatrième suggestion'
+    ]});
+  }});
+  const response = await worker.fetch(request(), environment());
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {...answer, message, suggestedReplies: ['Avec mon cours', 'Avec un proche', 'Je ne sais pas']});
+  assert.equal(calls, 1);
+  for (const suggestedReplies of [null, 'un champ mal formé', undefined]) {
+    const optional = createWorker({fetchImpl: async () => providerReply({...answer, suggestedReplies})});
+    const reply = await optional.fetch(request(), environment());
+    assert.equal(reply.status, 200);
+    assert.deepEqual((await reply.json()).suggestedReplies, []);
+  }
+});
+
+test('incomplete and invalid replies get one fresh, shorter attempt with the same conversation', async () => {
+  const failures = [
+    () => new Response(JSON.stringify({choices: [{message: {content: '{"message":"unfinished'}, finish_reason: 'length'}]})),
+    () => new Response(JSON.stringify({choices: [{message: {content: JSON.stringify(answer)}, finish_reason: 'model_length'}]})),
+    () => new Response(JSON.stringify({choices: [{message: {content: JSON.stringify(answer)}, finish_reason: 'error'}]})),
+    () => new Response(JSON.stringify({choices: [{message: {content: '{broken json'}, finish_reason: 'stop'}]})),
+    () => providerReply({...answer, message: 'x'.repeat(1501)})
+  ];
+  for (const firstResponse of failures) {
+    const sent = [];
+    const worker = createWorker({fetchImpl: async (_url, init) => {
+      sent.push(JSON.parse(init.body));
+      return sent.length === 1 ? firstResponse() : providerReply();
+    }});
+    const response = await worker.fetch(request(), environment());
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), answer);
+    assert.equal(sent.length, 2);
+    assert.deepEqual(sent[0].messages.slice(1), sent[1].messages.slice(1));
+    assert.match(sent[1].messages[0].content, /Réponds à la même demande, plus brièvement/);
+    assert.equal(sent[1].max_tokens, 1600);
+  }
+});
+
+test('network and 5xx failures recover once while the incoming quota is charged once', async () => {
+  for (const failure of ['network', 500, 502, 503]) {
+    let calls = 0;
+    const quotaKeys = [];
+    const worker = createWorker({fetchImpl: async () => {
+      calls++;
+      if (calls === 1) {
+        if (failure === 'network') throw new TypeError('Network failure with private data ' + API_KEY);
+        return new Response('private provider error ' + CODE, {status: failure});
+      }
+      return providerReply();
+    }});
+    const env = environment({RATE_LIMITER: {limit: async ({key}) => {quotaKeys.push(key); return {success: true};}}});
+    const response = await worker.fetch(request(), env);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), answer);
+    assert.equal(calls, 2);
+    assert.equal(quotaKeys.length, 2); // One IP key and one family key, not one charge per retry.
+  }
+});
+
+test('provider authentication, invalid parameters and rate limits are not retried', async () => {
+  const cases = [
+    [400, 502, 'provider_unavailable'], [401, 503, 'provider_auth'],
+    [403, 503, 'provider_auth'], [422, 502, 'provider_unavailable'],
+    [429, 503, 'provider_rate_limited']
+  ];
+  for (const [status, expectedStatus, expectedCode] of cases) {
+    let calls = 0;
+    const worker = createWorker({fetchImpl: async () => {
+      calls++;
+      return new Response('private error: ' + API_KEY + ' ' + CODE + ' ' + payload.messages[0].content, {status});
+    }});
+    const response = await worker.fetch(request(), environment());
+    assert.equal(response.status, expectedStatus);
+    const raw = await response.text();
+    assert.equal(JSON.parse(raw).error.code, expectedCode);
+    assert(!raw.includes(API_KEY));
+    assert(!raw.includes(CODE));
+    assert(!raw.includes(payload.messages[0].content));
+    assert.equal(calls, 1);
+    assert.equal(response.headers.get('Retry-After'), status === 429 ? '60' : null);
+  }
+});
+
+test('a permanently invalid provider reply stops after two calls without returning fragments', async () => {
+  let calls = 0;
+  const worker = createWorker({fetchImpl: async () => {
+    calls++;
+    return providerReply({...answer, message: 'A private partial answer ' + 'x'.repeat(1600)});
+  }});
+  const response = await worker.fetch(request(), environment());
+  assert.equal(response.status, 502);
+  const raw = await response.text();
+  assert.equal(JSON.parse(raw).error.code, 'invalid_reply');
+  assert(!raw.includes('A private partial answer'));
+  assert.equal(calls, 2);
+});
+
+test('a summary retry has a bounded larger token budget and still requires the summary phase', async () => {
+  const summary = {...answer, message: 'Ce qui est confirmé, ce qui manque et les prochaines démarches.', phase: 'synthese'};
+  const sent = [];
+  const worker = createWorker({fetchImpl: async (_url, init) => {
+    sent.push(JSON.parse(init.body));
+    return providerReply(sent.length === 1 ? answer : summary);
+  }});
+  const response = await worker.fetch(request({...payload, action: 'summary'}), environment());
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), summary);
+  assert.deepEqual(sent.map(value => value.max_tokens), [2600, 2800]);
+  assert.deepEqual(sent[1].response_format.json_schema.schema.properties.phase.enum, ['synthese']);
+});
+
+test('a stalled fetch cannot defeat the attempt deadlines, even if it ignores abort', async () => {
+  const signals = [];
+  const worker = createWorker({timeoutMs: 8, totalTimeoutMs: 100, fetchImpl: (_url, {signal}) => {
+    signals.push(signal);
+    return new Promise(() => {});
+  }});
+  const response = await worker.fetch(request(), environment());
+  assert.equal(response.status, 504);
+  assert.equal((await response.json()).error.code, 'timeout');
+  assert.equal(signals.length, 2);
+  assert(signals.every(signal => signal.aborted));
+});
+
+test('a first attempt timeout can recover on the second attempt', async () => {
+  const signals = [];
+  const worker = createWorker({timeoutMs: 8, totalTimeoutMs: 100, fetchImpl: (_url, {signal}) => {
+    signals.push(signal);
+    return signals.length === 1 ? new Promise(() => {}) : Promise.resolve(providerReply());
+  }});
+  const response = await worker.fetch(request(), environment());
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), answer);
+  assert.equal(signals.length, 2);
+  assert.equal(signals[0].aborted, true);
+});
+
+test('response-body reads are timed and a stalled cancellation cannot block recovery', async () => {
+  let calls = 0;
+  let cancelled = 0;
+  const worker = createWorker({timeoutMs: 8, totalTimeoutMs: 100, fetchImpl: async () => {
+    calls++;
+    if (calls > 1) return providerReply();
+    return new Response(new ReadableStream({
+      start(controller) {controller.enqueue(new TextEncoder().encode('{"choices":['));},
+      cancel() {cancelled++; return new Promise(() => {});}
+    }));
+  }});
+  const response = await worker.fetch(request(), environment());
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), answer);
+  assert.equal(calls, 2);
+  assert.equal(cancelled, 1);
+});
+
+test('the overall deadline aborts a pending response body and prevents a third call', async () => {
+  let calls = 0;
+  let cancelled = 0;
+  let pendingSignal;
+  const worker = createWorker({timeoutMs: 100, totalTimeoutMs: 12, fetchImpl: async (_url, {signal}) => {
+    calls++;
+    if (calls === 1) return new Response('temporary failure', {status: 502});
+    pendingSignal = signal;
+    return new Response(new ReadableStream({cancel() {cancelled++;}}));
+  }});
+  const response = await worker.fetch(request(), environment());
+  assert.equal(response.status, 504);
+  assert.equal((await response.json()).error.code, 'timeout');
+  assert.equal(calls, 2);
+  assert.equal(pendingSignal.aborted, true);
+  assert.equal(cancelled, 1);
+});
+
+test('a fetch resolving after timeout is cancelled and cannot replace the successful retry', async () => {
+  let calls = 0;
+  let resolveLate;
+  let cancelled = 0;
+  const worker = createWorker({timeoutMs: 8, totalTimeoutMs: 100, fetchImpl: () => {
+    calls++;
+    return calls === 1 ? new Promise(resolve => {resolveLate = resolve;}) : Promise.resolve(providerReply());
+  }});
+  const response = await worker.fetch(request(), environment());
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), answer);
+  resolveLate(new Response(new ReadableStream({cancel() {cancelled++;}})));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(cancelled, 1);
+  assert.equal(calls, 2);
 });

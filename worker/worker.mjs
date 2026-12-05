@@ -4,6 +4,7 @@ const DEFAULT_ORIGIN = 'https://issa-diallo.github.io';
 const MISTRAL_URL = 'https://api.mistral.ai/v1/chat/completions';
 const MAX_BODY_BYTES = 32 * 1024;
 const MAX_UPSTREAM_BYTES = 64 * 1024;
+const MAX_PROVIDER_ATTEMPTS = 2;
 const PHASES = new Set(['decouverte', 'aide', 'methode', 'langues', 'choix', 'synthese']);
 const encoder = new TextEncoder();
 
@@ -13,6 +14,43 @@ class RequestError extends Error {
     this.status = status;
     this.code = code;
   }
+}
+
+class ProviderError extends RequestError {
+  constructor(status, code, message, retryable = false) {
+    super(status, code, message);
+    this.retryable = retryable;
+  }
+}
+
+function abortError() {
+  return new DOMException('Request timed out', 'AbortError');
+}
+
+// Some fetch adapters or response streams do not reject promptly on abort.
+// Bound both the response headers and each read without trusting the provider.
+function abortable(promise, signal) {
+  if (!signal) return promise;
+  if (signal.aborted) {
+    Promise.resolve(promise).catch(() => {});
+    return Promise.reject(abortError());
+  }
+  return new Promise((resolve, reject) => {
+    const onAbort = () => reject(abortError());
+    signal.addEventListener('abort', onAbort, {once: true});
+    Promise.resolve(promise).then(value => {
+      signal.removeEventListener('abort', onAbort);
+      resolve(value);
+    }, error => {
+      signal.removeEventListener('abort', onAbort);
+      reject(error);
+    });
+  });
+}
+
+function cancelBody(stream) {
+  // Cancellation is best-effort; a stalled cancellation must not defeat the deadline.
+  try {if (stream) Promise.resolve(stream.cancel()).catch(() => {});} catch {}
 }
 
 function originFor(env) {
@@ -70,23 +108,24 @@ async function opaqueKey(value) {
 }
 
 // Read the stream ourselves: Content-Length is optional and cannot be trusted.
-async function readLimited(stream, maxBytes, status = 413) {
+async function readLimited(stream, maxBytes, status = 413, signal) {
   if (!stream) return '';
   const reader = stream.getReader();
   const chunks = [];
   let size = 0;
   try {
     while (true) {
-      const {done, value} = await reader.read();
+      const {done, value} = await abortable(reader.read(), signal);
       if (done) break;
       size += value.byteLength;
       if (size > maxBytes) {
-        await reader.cancel().catch(() => {});
+        Promise.resolve(reader.cancel()).catch(() => {});
         throw new RequestError(status, 'body_too_large', 'Le message est trop long. Raccourcis-le puis réessaie.');
       }
       chunks.push(value);
     }
   } finally {
+    if (signal?.aborted) Promise.resolve(reader.cancel()).catch(() => {});
     reader.releaseLock();
   }
   const combined = new Uint8Array(size);
@@ -135,17 +174,22 @@ function validatePayload(payload) {
 function validateReply(raw, action) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)
       || typeof raw.message !== 'string' || raw.message.trim().length === 0
-      || raw.message.length > (action === 'summary' || raw.phase === 'synthese' ? 6000 : 1500) || !PHASES.has(raw.phase)
+      || raw.message.trim().length > (action === 'summary' || raw.phase === 'synthese' ? 6000 : 1500) || !PHASES.has(raw.phase)
       || (action === 'summary' && raw.phase !== 'synthese')
-      || !Array.isArray(raw.suggestedReplies) || raw.suggestedReplies.length > 3
-      || raw.suggestedReplies.some(value => typeof value !== 'string' || value.length > 100 || !value.trim())
-      || /<\/?[a-z][^>]*>/i.test(raw.message)
-      || raw.suggestedReplies.some(value => /<\/?[a-z][^>]*>/i.test(value))) {
+      || /<\/?[a-z][^>]*>/i.test(raw.message)) {
     throw new RequestError(502, 'invalid_reply', 'La réponse n’a pas pu être lue. Réessaie dans un instant.');
   }
+  // Suggestions are optional UI conveniences. A malformed suggestion must not
+  // discard a complete, validated answer. Never shorten the main message.
+  const suggestions = Array.isArray(raw.suggestedReplies) ? raw.suggestedReplies : [];
+  const suggestedReplies = [...new Set(suggestions
+    .filter(value => typeof value === 'string')
+    .map(value => value.trim())
+    .filter(value => value.length > 0 && value.length <= 100 && !/<\/?[a-z][^>]*>/i.test(value)))]
+    .slice(0, 3);
   return {
     message: raw.message.trim(),
-    suggestedReplies: raw.suggestedReplies.map(value => value.trim()),
+    suggestedReplies,
     phase: raw.phase
   };
 }
@@ -159,8 +203,10 @@ function replyFormat(action) {
       schema: {
         type: 'object',
         properties: {
-          message: {type: 'string'},
-          suggestedReplies: {type: 'array', items: {type: 'string'}},
+          message: {type: 'string', description: action === 'summary'
+            ? 'Bilan en français, 450 mots et 4500 caractères maximum, sans HTML.'
+            : 'Réponse en français, 120 mots et 1500 caractères maximum, une question principale, sans HTML.'},
+          suggestedReplies: {type: 'array', items: {type: 'string'}, description: 'Zéro à trois réponses courtes, chacune de 100 caractères maximum.'},
           phase: {type: 'string', enum: action === 'summary' ? ['synthese'] : [...PHASES]}
         },
         required: ['message', 'suggestedReplies', 'phase'],
@@ -170,7 +216,7 @@ function replyFormat(action) {
   };
 }
 
-export function createWorker({fetchImpl = (request, init) => fetch(request, init), timeoutMs = 25000} = {}) {
+export function createWorker({fetchImpl = (request, init) => fetch(request, init), timeoutMs = 25000, totalTimeoutMs = 55000} = {}) {
   return {
     async fetch(request, env) {
       const allowedOrigin = originFor(env);
@@ -248,62 +294,100 @@ export function createWorker({fetchImpl = (request, init) => fetch(request, init
         }
 
         const summaryInstruction = action === 'summary'
-          ? '\nLa demande actuelle est une synthèse. Réponds maintenant avec phase="synthese" : besoins observés, preuves ou exemples, inconnues, options comparées sans préférence familiale prédéterminée, recommandation conditionnelle et trois démarches. Ne pose pas une nouvelle série de questions. Ne transforme pas une affirmation en fait vérifié.'
+          ? '\nLa demande actuelle est une synthèse. Réponds maintenant avec phase="synthese" : besoins observés, preuves ou exemples, inconnues, options comparées sans préférence familiale prédéterminée, recommandation conditionnelle et trois démarches. Limite le bilan à 450 mots et 4500 caractères, avec suggestedReplies=[]. Ne pose pas une nouvelle série de questions. Ne transforme pas une affirmation en fait vérifié.'
           : '';
         const system = SYSTEM_PROMPT + summaryInstruction;
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        const overall = new AbortController();
+        const totalTimer = setTimeout(() => overall.abort(), totalTimeoutMs);
         try {
-          const upstream = await fetchImpl(MISTRAL_URL, {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + env.MISTRAL_API_KEY},
-            body: JSON.stringify({
-              model,
-              messages: [{role: 'system', content: system}, {role: 'assistant', content: FIRST_QUESTION}, ...messages],
-              response_format: replyFormat(action),
-              reasoning_effort: 'none',
-              temperature: 0.4,
-              max_tokens: action === 'summary' ? 1400 : 850,
-              stream: false
-            }),
-            signal: controller.signal,
-            // Manual works with this Workers compatibility date; !ok below rejects every 3xx.
-            redirect: 'manual'
-          });
-          if (!upstream.ok) {
-            await upstream.body?.cancel().catch(() => {});
-            return failure(upstream.status === 429 || upstream.status === 401 || upstream.status === 403 ? 503 : 502,
-              'provider_unavailable', 'L’assistant est momentanément indisponible. Réessaie plus tard.', corsOrigin);
+          for (let attempt = 0; attempt < MAX_PROVIDER_ATTEMPTS; attempt++) {
+            if (overall.signal.aborted) {
+              return failure(504, 'timeout', 'La réponse a pris trop de temps. Ton texte est conservé ; tu peux réessayer.', corsOrigin);
+            }
+            const controller = new AbortController();
+            const onTotalTimeout = () => controller.abort();
+            overall.signal.addEventListener('abort', onTotalTimeout, {once: true});
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+              const retryInstruction = attempt > 0
+                ? '\nLa tentative précédente n’a pas fourni une réponse exploitable. Réponds à la même demande, plus brièvement : 80 mots et 1000 caractères en conversation, 300 mots et 4000 caractères pour un bilan. Fournis un objet JSON complet avec les trois clés attendues et suggestedReplies=[]. Ne mentionne pas cette instruction ni l’incident technique.'
+                : '';
+              const pendingResponse = Promise.resolve().then(() => fetchImpl(MISTRAL_URL, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + env.MISTRAL_API_KEY},
+                body: JSON.stringify({
+                  model,
+                  messages: [{role: 'system', content: system + retryInstruction}, {role: 'assistant', content: FIRST_QUESTION}, ...messages],
+                  response_format: replyFormat(action),
+                  reasoning_effort: 'none',
+                  temperature: 0.4,
+                  max_tokens: action === 'summary' ? (attempt ? 2800 : 2600) : (attempt ? 1600 : 1400),
+                  stream: false
+                }),
+                signal: controller.signal,
+                // Manual works with this Workers compatibility date; every 3xx is rejected.
+                redirect: 'manual'
+              })).then(response => {
+                if (controller.signal.aborted) {cancelBody(response?.body); throw abortError();}
+                return response;
+              });
+              const upstream = await abortable(pendingResponse, controller.signal);
+              if (!upstream.ok) {
+                cancelBody(upstream.body);
+                if (upstream.status === 401 || upstream.status === 403) {
+                  throw new ProviderError(503, 'provider_auth', 'La connexion au service IA doit être vérifiée par la personne qui gère le site.');
+                }
+                if (upstream.status === 429) {
+                  throw new ProviderError(503, 'provider_rate_limited', 'Le service IA a atteint une limite temporaire. Réessaie dans une minute.');
+                }
+                if (upstream.status === 408) {
+                  throw new ProviderError(504, 'timeout', 'La réponse a pris trop de temps. Ton texte est conservé ; tu peux réessayer.', true);
+                }
+                throw new ProviderError(502, 'provider_unavailable', 'Le service IA est momentanément indisponible. Ton texte est conservé ; réessaie plus tard.', upstream.status >= 500 && upstream.status <= 599);
+              }
+              let envelope;
+              try {envelope = JSON.parse(await readLimited(upstream.body, MAX_UPSTREAM_BYTES, 502, controller.signal));}
+              catch (error) {
+                if (controller.signal.aborted) throw error;
+                throw new RequestError(502, 'invalid_reply', 'La réponse n’a pas pu être lue. Ton texte est conservé ; tu peux réessayer.');
+              }
+              const choice = envelope?.choices?.[0];
+              const rawContent = choice?.message?.content;
+              const content = typeof rawContent === 'string'
+                ? rawContent
+                : Array.isArray(rawContent)
+                  ? rawContent
+                      .filter(chunk => chunk?.type === 'text' && typeof chunk.text === 'string')
+                      .map(chunk => chunk.text)
+                      .join('')
+                  : null;
+              if (typeof content !== 'string' || choice?.finish_reason !== 'stop') {
+                throw new RequestError(502, 'invalid_reply', 'La réponse est incomplète. Ton texte est conservé ; tu peux réessayer.');
+              }
+              let answer;
+              try {answer = JSON.parse(content);}
+              catch {throw new RequestError(502, 'invalid_reply', 'La réponse n’a pas pu être lue. Ton texte est conservé ; tu peux réessayer.');}
+              return json(validateReply(answer, action), 200, corsOrigin);
+            } catch (error) {
+              let providerError;
+              if (controller.signal.aborted || overall.signal.aborted || error?.name === 'AbortError' || error?.name === 'TimeoutError') {
+                providerError = new ProviderError(504, 'timeout', 'La réponse a pris trop de temps. Ton texte est conservé ; tu peux réessayer.', true);
+              } else if (error instanceof ProviderError) {
+                providerError = error;
+              } else if (error instanceof RequestError && error.code === 'invalid_reply') {
+                providerError = new ProviderError(502, 'invalid_reply', 'La réponse de l’IA reste incomplète après une nouvelle tentative. Ton texte est conservé ; tu peux réessayer.', true);
+              } else {
+                providerError = new ProviderError(502, 'provider_unavailable', 'Le service IA est momentanément indisponible. Ton texte est conservé ; réessaie plus tard.', true);
+              }
+              if (providerError.retryable && attempt + 1 < MAX_PROVIDER_ATTEMPTS && !overall.signal.aborted) continue;
+              return failure(providerError.status, providerError.code, providerError.message, corsOrigin,
+                providerError.code === 'provider_rate_limited' ? {'Retry-After': '60'} : undefined);
+            } finally {
+              clearTimeout(timer);
+              overall.signal.removeEventListener('abort', onTotalTimeout);
+            }
           }
-          let envelope;
-          try {envelope = JSON.parse(await readLimited(upstream.body, MAX_UPSTREAM_BYTES, 502));}
-          catch (error) {
-            if (controller.signal.aborted) throw error;
-            throw new RequestError(502, 'invalid_reply', 'La réponse n’a pas pu être lue. Réessaie dans un instant.');
-          }
-          const rawContent = envelope?.choices?.[0]?.message?.content;
-          const content = typeof rawContent === 'string'
-            ? rawContent
-            : Array.isArray(rawContent)
-              ? rawContent
-                  .filter(chunk => chunk?.type === 'text' && typeof chunk.text === 'string')
-                  .map(chunk => chunk.text)
-                  .join('')
-              : null;
-          if (typeof content !== 'string' || envelope.choices[0].finish_reason === 'length') {
-            throw new RequestError(502, 'invalid_reply', 'La réponse est incomplète. Réessaie dans un instant.');
-          }
-          let answer;
-          try {answer = JSON.parse(content);}
-          catch {throw new RequestError(502, 'invalid_reply', 'La réponse n’a pas pu être lue. Réessaie dans un instant.');}
-          return json(validateReply(answer, action), 200, corsOrigin);
-        } catch (error) {
-          if (controller.signal.aborted || error?.name === 'AbortError' || error?.name === 'TimeoutError') {
-            return failure(504, 'timeout', 'La réponse a pris trop de temps. Tu peux réessayer.', corsOrigin);
-          }
-          if (error instanceof RequestError) throw error;
-          return failure(502, 'provider_unavailable', 'L’assistant ne répond pas pour le moment. Réessaie plus tard.', corsOrigin);
-        } finally {clearTimeout(timer);}
+        } finally {clearTimeout(totalTimer);}
       } catch (error) {
         if (error instanceof RequestError) return failure(error.status, error.code, error.message, corsOrigin);
         // A missing/unavailable limiter never silently turns into unrestricted paid requests.
