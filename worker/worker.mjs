@@ -140,7 +140,7 @@ function validatePayload(payload) {
     throw new RequestError(400, 'invalid_request', 'Le format de la demande est incorrect.');
   }
   const action = payload.action ?? 'chat';
-  if (!['chat', 'summary'].includes(action)) {
+  if (!['chat', 'checkpoint', 'summary'].includes(action)) {
     throw new RequestError(400, 'invalid_action', 'Cette action n’est pas disponible.');
   }
   if (!Array.isArray(payload.messages) || payload.messages.length < 1 || payload.messages.length > 40) {
@@ -176,6 +176,7 @@ function validateReply(raw, action) {
       || typeof raw.message !== 'string' || raw.message.trim().length === 0
       || raw.message.trim().length > (action === 'summary' || raw.phase === 'synthese' ? 6000 : 1500) || !PHASES.has(raw.phase)
       || (action === 'summary' && raw.phase !== 'synthese')
+      || (action === 'checkpoint' && raw.phase !== 'choix')
       || /<\/?[a-z][^>]*>/i.test(raw.message)) {
     throw new RequestError(502, 'invalid_reply', 'La réponse n’a pas pu être lue. Réessaie dans un instant.');
   }
@@ -204,10 +205,12 @@ function replyFormat(action) {
         type: 'object',
         properties: {
           message: {type: 'string', description: action === 'summary'
-            ? 'Bilan en français, 450 mots et 4500 caractères maximum, sans HTML.'
-            : 'Réponse en français, 120 mots et 1500 caractères maximum, une question principale, sans HTML.'},
+            ? 'Plan post-bac en français, 450 mots et 4500 caractères maximum, sans HTML.'
+            : action === 'checkpoint'
+              ? 'Point post-bac concret en français : Cap, Situation, À compléter, Prochaine action, Si tu restes dans ton lycée. 120 mots et 1500 caractères maximum, au plus une question, sans HTML.'
+              : 'Réponse en français, 120 mots et 1500 caractères maximum : interprétation utile, puis une question principale, sans HTML.'},
           suggestedReplies: {type: 'array', items: {type: 'string'}, description: 'Zéro à trois réponses courtes, chacune de 100 caractères maximum.'},
-          phase: {type: 'string', enum: action === 'summary' ? ['synthese'] : [...PHASES]}
+          phase: {type: 'string', enum: action === 'summary' ? ['synthese'] : action === 'checkpoint' ? ['choix'] : [...PHASES]}
         },
         required: ['message', 'suggestedReplies', 'phase'],
         additionalProperties: false
@@ -293,10 +296,17 @@ export function createWorker({fetchImpl = (request, init) => fetch(request, init
           return failure(503, 'not_configured', 'La conversation n’est pas encore activée.', corsOrigin);
         }
 
-        const summaryInstruction = action === 'summary'
-          ? '\nLa demande actuelle est une synthèse. Réponds maintenant avec phase="synthese" : besoins observés, preuves ou exemples, inconnues, options comparées sans préférence familiale prédéterminée, recommandation conditionnelle et trois démarches. Limite le bilan à 450 mots et 4500 caractères, avec suggestedReplies=[]. Ne pose pas une nouvelle série de questions. Ne transforme pas une affirmation en fait vérifié.'
-          : '';
-        const system = SYSTEM_PROMPT + summaryInstruction;
+        // A useful interim plan is requested on a deterministic schedule, not left
+        // to an open-ended conversation. This uses the same provider call.
+        const userTurns = messages.filter(message => message.role === 'user').length;
+        const replyAction = action === 'summary' ? 'summary'
+          : action === 'checkpoint' || userTurns % 3 === 0 ? 'checkpoint' : 'chat';
+        const stepInstruction = replyAction === 'summary'
+          ? '\nLa demande actuelle est une synthèse. Réponds maintenant avec phase="synthese" : formation cible et repères datés, niveau connu ou inconnu, écart à travailler, accompagnement déjà confirmé, compléments à organiser si elle reste dans son lycée, avis conditionnel et trois actions vérifiables. Dis ce qui est positif, à renforcer ou à évaluer, sans prédire Parcoursup. Une aide non identifiée ne prouve pas son absence. Limite le bilan à 450 mots et 4500 caractères, avec suggestedReplies=[]. Ne pose pas une nouvelle série de questions. Ne transforme pas une affirmation en fait vérifié.'
+          : replyAction === 'checkpoint'
+            ? '\nPOINT POST-BAC À DONNER MAINTENANT. Réponds avec phase="choix" et un vrai point d’étape, pas seulement une question. Dans message, utilise cinq rubriques courtes : « Cap : » (cursus et niveaux publiés pour ce cursus), « Situation : » (À évaluer, À renforcer ou En bonne voie, avec raison et limite), « À compléter : » (aide ciblée et pourquoi), « Prochaine action : » (qui contacter, pour quoi et quand), « Si tu restes dans ton lycée : » (conditions concrètes, Galilée si elle y est toujours). Si des niveaux ou aides sont inconnus, donne tout de même un plan de vérification. Ni absence de preuve = absence d’aide, ni niveau linguistique = admission garantie. Termine par une seule question utile au maximum. 120 mots et 1500 caractères maximum ; la conversation continue.'
+            : '\nRéponds au sens de la dernière réponse : ce qu’elle permet de préparer ou ce qu’il manque encore pour la formation cible, puis une seule question utile. N’attends pas de tout savoir pour proposer une action.';
+        const system = SYSTEM_PROMPT + stepInstruction;
         const overall = new AbortController();
         const totalTimer = setTimeout(() => overall.abort(), totalTimeoutMs);
         try {
@@ -318,10 +328,10 @@ export function createWorker({fetchImpl = (request, init) => fetch(request, init
                 body: JSON.stringify({
                   model,
                   messages: [{role: 'system', content: system + retryInstruction}, {role: 'assistant', content: FIRST_QUESTION}, ...messages],
-                  response_format: replyFormat(action),
+                  response_format: replyFormat(replyAction),
                   reasoning_effort: 'none',
                   temperature: 0.4,
-                  max_tokens: action === 'summary' ? (attempt ? 2800 : 2600) : (attempt ? 1600 : 1400),
+                  max_tokens: replyAction === 'summary' ? (attempt ? 2800 : 2600) : (attempt ? 1600 : 1400),
                   stream: false
                 }),
                 signal: controller.signal,
@@ -367,7 +377,9 @@ export function createWorker({fetchImpl = (request, init) => fetch(request, init
               let answer;
               try {answer = JSON.parse(content);}
               catch {throw new RequestError(502, 'invalid_reply', 'La réponse n’a pas pu être lue. Ton texte est conservé ; tu peux réessayer.');}
-              return json(validateReply(answer, action), 200, corsOrigin);
+              const reply = validateReply(answer, replyAction);
+              // This flag is server-owned; it is not an extra model field.
+              return json(replyAction === 'checkpoint' ? {...reply, checkpoint: true} : reply, 200, corsOrigin);
             } catch (error) {
               let providerError;
               if (controller.signal.aborted || overall.signal.aborted || error?.name === 'AbortError' || error?.name === 'TimeoutError') {

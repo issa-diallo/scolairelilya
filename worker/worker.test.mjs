@@ -484,3 +484,78 @@ test('a fetch resolving after timeout is cancelled and cannot replace the succes
   assert.equal(cancelled, 1);
   assert.equal(calls, 2);
 });
+
+const interimPlan = {
+  message: 'Cap : droit et langues.\nSituation : à évaluer, niveaux non précisés.\nÀ compléter : un bilan écrit et oral.\nProchaine action : demander ce bilan aux professeurs cette semaine.\nSi tu restes dans ton lycée : organiser ensuite une pratique et des corrections adaptées.',
+  suggestedReplies: ['Je vais demander un bilan'],
+  phase: 'choix'
+};
+
+function conversationAtTurn(turns) {
+  return Array.from({length: turns * 2 - 1}, (_, index) => index % 2 === 0
+    ? {role: 'user', content: 'Information scolaire fictive ' + (index + 1)}
+    : {role: 'assistant', content: 'Quelle aide serait utile pour ce besoin ?'});
+}
+
+test('a requested interim plan stays open with the existing three-field model contract', async () => {
+  let sent;
+  let calls = 0;
+  const worker = createWorker({fetchImpl: async (_url, init) => {
+    calls++;
+    sent = JSON.parse(init.body);
+    return providerReply(interimPlan);
+  }});
+  const response = await worker.fetch(request({...payload, action: 'checkpoint'}), environment());
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {...interimPlan, checkpoint: true});
+  assert.equal(calls, 1);
+  assert.equal(sent.max_tokens, 1400);
+  assert.deepEqual(sent.response_format.json_schema.schema.required, ['message', 'suggestedReplies', 'phase']);
+  assert.deepEqual(sent.response_format.json_schema.schema.properties.phase.enum, ['choix']);
+  assert.match(sent.messages[0].content, /POINT POST-BAC À DONNER MAINTENANT/);
+});
+
+test('the third and sixth user turns produce an interim plan without an extra provider call', async () => {
+  let calls = 0;
+  const worker = createWorker({fetchImpl: async (_url, init) => {
+    calls++;
+    const sent = JSON.parse(init.body);
+    const isCheckpoint = sent.response_format.json_schema.schema.properties.phase.enum.length === 1;
+    return providerReply(isCheckpoint ? interimPlan : answer);
+  }});
+  for (const turn of [2, 3, 4, 6]) {
+    const response = await worker.fetch(request({messages: conversationAtTurn(turn), action: 'chat'}), environment());
+    assert.equal(response.status, 200);
+    const reply = await response.json();
+    assert.deepEqual(reply, turn === 3 || turn === 6 ? {...interimPlan, checkpoint: true} : answer);
+  }
+  assert.equal(calls, 4);
+});
+
+test('a final summary overrides the scheduled interim plan', async () => {
+  let sent;
+  const summary = {...interimPlan, phase: 'synthese', suggestedReplies: []};
+  const worker = createWorker({fetchImpl: async (_url, init) => {
+    sent = JSON.parse(init.body);
+    return providerReply(summary);
+  }});
+  const response = await worker.fetch(request({messages: conversationAtTurn(3), action: 'summary'}), environment());
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), summary);
+  assert.deepEqual(sent.response_format.json_schema.schema.properties.phase.enum, ['synthese']);
+  assert.equal(sent.max_tokens, 2600);
+});
+
+test('an interim-plan retry keeps the plan action and cannot unexpectedly finish the conversation', async () => {
+  let calls = 0;
+  const worker = createWorker({fetchImpl: async (_url, init) => {
+    calls++;
+    const sent = JSON.parse(init.body);
+    assert.deepEqual(sent.response_format.json_schema.schema.properties.phase.enum, ['choix']);
+    return providerReply(calls === 1 ? {...interimPlan, phase: 'synthese'} : interimPlan);
+  }});
+  const response = await worker.fetch(request({...payload, action: 'checkpoint'}), environment());
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {...interimPlan, checkpoint: true});
+  assert.equal(calls, 2);
+});
