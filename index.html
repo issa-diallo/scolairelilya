@@ -16,6 +16,13 @@
 .school-home{margin-top:24px}.school-home-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border:1px solid #e1d7ec;border-radius:15px;background:#f2eef9}.school-home-heading h3{margin:0;color:var(--plum);font-size:1.15rem}.school-home-heading .mini{text-align:right}.school-home .school-facts{margin:16px 0 0}.school-choice .eyebrow{margin-bottom:8px}.school-choice p+p{margin-top:13px}.school-choice p.mini{font-size:.84rem}.language-budget{margin-top:22px;box-shadow:none}.language-budget>h3{margin-top:9px;font-size:1.35rem}.language-budget>p{font-size:.94rem}.language-prices{gap:12px;align-items:stretch}.language-price{padding:18px;border:1px solid var(--line);border-radius:18px;background:#f3eefb;min-width:0}.language-price:nth-child(2){background:#fff0f5}.language-price:nth-child(3){background:#edf7f0}.language-price h4{font-size:1rem;margin:0 0 12px}.language-price .language-rate{font-weight:800;font-size:1.65rem;line-height:1.25;color:var(--plum);letter-spacing:-.03em}.language-rate span{font-size:.8rem;font-weight:500;letter-spacing:0;white-space:nowrap}.language-price dl{margin:15px 0}.language-price dl>div{padding:9px 0;border-top:1px solid var(--line)}.language-price dt{font-size:.8rem;color:var(--muted)}.language-price dd{margin:3px 0 0;font-weight:750}.language-price>a{font-size:.78rem}.language-budget-total{background:#f5eef9;border:1px solid var(--line);border-radius:15px;padding:16px;margin-top:18px;font-size:.93rem}.language-budget-total p+p{margin-top:10px}.language-budget .language-budget-advice{margin:18px 0 12px}.language-budget>p.mini{font-size:.8rem}.language-budget-sources{margin-top:12px;font-size:.85rem;border-bottom:0;padding-bottom:0}.language-budget-sources p{margin-top:10px}
 @media(max-width:850px){.language-prices{grid-template-columns:1fr}.school-home-heading{align-items:flex-start;flex-direction:column;gap:5px}.school-home-heading .mini{text-align:left}.language-price dl{display:flex;gap:20px;flex-wrap:wrap}.language-price dl>div{flex:1;min-width:130px}}
 @media print{.school-home-heading{break-after:avoid;background:white;border-color:#ddd}.school-home{break-inside:auto}.language-budget{break-inside:auto}.language-prices{grid-template-columns:repeat(3,minmax(0,1fr))}.language-price{break-inside:avoid;padding:12px;background:white!important}.language-price .language-rate{font-size:14pt}.language-budget-total{background:white;border-color:#ddd}.school-home-heading .mini{font-size:9pt}}
+
+/* Chaque parcours commence par ses prérequis, puis une réponse oui / non. */
+.guide-prerequisites{padding:16px 18px;margin:0 0 18px;border:1px solid #ddd0eb;border-radius:16px;background:#f3eefb}.guide-prerequisites-label{font-size:.77rem;font-weight:800;letter-spacing:.04em;color:var(--plum)}.guide-prerequisites ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 0}.guide-prerequisites li{padding:7px 12px;border:1px solid #e1d7ec;border-radius:12px;background:white;font-size:.94rem;font-weight:750}.guide-source{display:inline-block;margin-top:12px;font-size:.79rem}.choice.choice-uncertain{font-weight:550;background:#f7f3fa;color:var(--muted)}
+@media(max-width:720px){.guide-prerequisites{padding:14px}.guide-prerequisites ul{display:grid;grid-template-columns:1fr}.guide-prerequisites li{font-size:.9rem}.wizardHeader{align-items:flex-start}.wizardHeader .chip{max-width:80%}}
+
+.options-catalogue{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.options-catalogue .choice{padding:18px;line-height:1.4}.options-catalogue .choice small{margin-top:9px;font-size:.86rem;line-height:1.5}.options-catalogue .choice:last-child{background:#f7f3fa}
+@media(max-width:720px){.options-catalogue{grid-template-columns:1fr}.options-catalogue .choice{padding:15px}}
 </style></head><body>
 <nav class="nav"><div class="wrap"><h1 class="brand">✦ Mon cap international</h1><div class="navlinks"><a href="#lycee">Mon lycée</a><a href="#guide">Mon parcours</a><a href="#formations">Les formations</a><a class="video-nav" href="#videos">Vidéos</a><a href="#calendrier">Calendrier</a><a href="#checklist">Mes étapes</a></div></div></nav>
 <main><header class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Mon avenir • 2027–2035</div><p class="lead">Tu veux devenir juriste internationale ? Découvre les études qui peuvent t'y conduire, même si tu débutes en chinois. Avance à ton rythme, étape par étape.</p><div class="actions"><a class="btn" href="#lycee">Préparer mon lycée →</a><a class="btn secondary" href="#guide">Explorer les licences</a></div></div><div class="card heroCard"><span class="chip">Ton objectif</span><div class="big">⚖ Juriste internationale</div><p>Le droit, les langues et une ouverture sur le monde.</p><div class="mini">Licence de droit → Master → éventuellement LL.M. en Asie</div><div style="font-size:1.5rem;letter-spacing:.13em">🇫🇷 🇬🇧 🇪🇸 🇨🇳</div></div></div></header>
@@ -138,7 +145,6 @@
     <p><strong>Si le niveau demandé n’est pas atteint, certains cursus droit + langues risquent de ne pas être accessibles.</strong> Tu devras alors élargir tes vœux : par exemple, une licence de droit classique avec des cours de langues en complément. Ce ne sera peut-être pas ton premier choix, mais ton projet de droit international restera possible.</p>
     <p><strong>Prépare les aides nécessaires dès le lycée.</strong> Fais évaluer ton niveau, repère ce qui te manque et organise un suivi régulier. Une aide au lycée ou dans ton entourage peut suffire pour certaines difficultés ; des cours complémentaires peuvent être utiles pour les autres.</p>
     <p class="mini">Atteindre les prérequis ne garantit pas une place dans une formation sélective. Prépare plusieurs candidatures pendant la même période, même si tu as un premier choix.</p>
-    <div class="actions noPrint"><a class="btn secondary" href="#guide">Voir les licences à préparer →</a><a class="plain" href="#checklist">Mes prochaines étapes</a></div>
   </div>
   <div class="language-budget card" id="budget-langues" aria-labelledby="budget-langues-title">
     <div class="eyebrow">Si tu as besoin de cours en plus</div>
@@ -156,7 +162,7 @@
   </div>
 </section>
 
-<section class="section wrap" id="guide"><div class="eyebrow">03 • Tes études après le bac</div><h2>Quelle licence choisir, et quelles autres options prévoir ?</h2><p class="lead">Découvre les formations à envisager selon tes langues et tes envies. Pour chacune, regarde ce que tu étudieras, le niveau à préparer et les autres possibilités si tu n’es pas acceptée.</p><p class="note" style="margin-top:18px"><strong>Aujourd’hui, tu prépares tes choix.</strong> Découvre une formation, puis explore ce que tu pourrais faire si tu es acceptée ou si tu dois choisir un autre parcours. Tu peux revenir en arrière pour comparer.</p><div class="card wizard"><div class="wizardHeader"><span class="chip" id="stepLabel">Point de départ</span><span class="mini" id="historyLabel"></span></div><div class="progress" role="progressbar" aria-label="Progression du guide" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="bar"></span></div><div id="step" class="step" aria-live="polite"></div><div class="wizardFoot"><button class="plain" id="back">← Retour</button><button class="plain" id="reset">Recommencer ↻</button></div></div><p class="mini" style="margin-top:12px">En terminale, prépare plusieurs candidatures pendant la même période. N’attends pas un refus pour demander les autres formations. Les plans A, B, C et D sont des possibilités différentes : le suivant n’est pas forcément plus facile.</p></section>
+<section class="section wrap" id="guide"><div class="eyebrow">03 • Tes études après le bac</div><h2>Quelle licence choisir, et quelles autres options prévoir ?</h2><p class="lead">Commence par choisir ce que tu aimerais associer à ta licence de droit. Découvre à quoi chaque combinaison peut te servir, puis les universités correspondantes. Pour chaque plan, le guide te demandera ensuite si tu peux atteindre les prérequis.</p><p class="note" style="margin-top:18px"><strong>Réponds pour tes candidatures de 2029.</strong> Tu peux répondre « Oui » si tu as déjà le niveau ou si tu penses pouvoir l’atteindre avec une préparation réaliste. Si tu hésites, choisis « Je ne sais pas encore ». Le bac sera à obtenir pour entrer en licence ; les niveaux de langue ne sont pas des notes sur 20.</p><div class="card wizard"><div class="wizardHeader"><span class="chip" id="stepLabel">Point de départ</span><span class="mini" id="historyLabel"></span></div><div class="progress" role="progressbar" aria-label="Progression du guide" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="bar"></span></div><div id="step" class="step" aria-live="polite"></div><div class="wizardFoot"><button class="plain" id="back">← Retour</button><button class="plain" id="reset">Recommencer ↻</button></div></div><p class="mini" style="margin-top:12px">En terminale, prépare plusieurs candidatures pendant la même période. N’attends pas un refus pour demander les autres formations. Les plans A, B, C et D sont des possibilités différentes : le suivant n’est pas forcément plus facile.</p></section>
 <section class="section wrap" id="formations"><div class="eyebrow">04 • Tes quatre plans</div><h2>Qu'est-ce que tu vas vraiment étudier ?</h2><p class="lead">Chaque parcours peut préparer une candidature en master de droit international, avec des langues et des enseignements différents. À Annecy, distingue l’USMB publique (deux licences Droit–LEA) et l’UCLy privée (une licence de droit, avec ou sans DU).</p><div class="tabs noPrint" id="tabs" role="tablist" aria-label="Formations"></div><div id="plans"></div></section>
 <section class="section wrap" id="videos" aria-labelledby="videos-title">
   <div class="eyebrow">Une pause pour te projeter</div>
@@ -186,7 +192,7 @@
   </div>
   <p class="video-reflection"><strong>Après une vidéo, pose-toi deux questions :</strong> qu’est-ce qui me donne envie ? Et qu’est-ce que j’aimerais mieux comprendre avant de choisir ?</p>
 </section>
-<section class="section wrap" id="comparaison"><div class="eyebrow">05 • Comparer</div><h2>Choisis en connaissance de cause.</h2><div class="tableWrap"><table><thead><tr><th>Formation</th><th>Langues à l'entrée</th><th>Places 2026</th><th>Durée</th><th>Ce que tu ajoutes</th><th>Frais annuels de référence</th></tr></thead><tbody><tr><td>A · Assas-ISIT</td><td>Anglais B2 + espagnol B1</td><td>35</td><td>5 ans, licence en 3 ans</td><td>Chinois</td><td>7 100 € annoncés pour 2026 + CVEC ; droits Assas à confirmer</td></tr><tr><td>B · Nanterre Common Law</td><td>Anglais très solide, vise B2/C1</td><td>115</td><td>3 ans</td><td>Chinois, espagnol, traduction</td><td>283 € avec CVEC · barème standard 2026–2027</td></tr><tr><td>C1 · USMB Annecy : Droit + LEA</td><td>Anglais et espagnol B2 visés</td><td>15</td><td>3 ans</td><td>Chinois</td><td>401 € avec CVEC · double inscription 2026–2027</td></tr><tr><td>C2 · Grenoble droit + LEA</td><td>Très bon anglais, chinois débutant possible</td><td>36 + 36*</td><td>3 ou 4 ans</td><td>Selon la combinaison linguistique</td><td>401 € avec CVEC · double inscription 2026–2027</td></tr><tr><td>C3 · UCLy Annecy : droit + DU Common Law</td><td>Anglais B2 + moyenne d’anglais ≥ 15/20**</td><td>15</td><td>3 ans</td><td>Espagnol, chinois</td><td>Licence 3 507–10 500 € + DU 780 € · repère 2025–2026, CVEC en plus</td></tr><tr><td>C3 · UCLy Annecy : droit seul</td><td>Anglais en LV1 ; pas de seuil B2 publié pour cette licence</td><td>35</td><td>3 ans</td><td>Anglais renforcé, espagnol, chinois</td><td>3 507–10 500 € · repère 2025–2026, CVEC en plus</td></tr><tr><td>C3 · UCLy Annecy : droit + DU franco-suisse</td><td>Pas de seuil B2 anglais publié pour ce DU ; admission sur dossier</td><td>15</td><td>3 ans</td><td>Langues selon ton projet</td><td>Licence 3 507–10 500 € + DU 780 € · repère 2025–2026, CVEC en plus</td></tr><tr><td>D · Licence classique</td><td>Pas de chinois exigé</td><td>Variable</td><td>3 ans</td><td>Langues, DU, stages</td><td>283 € avec CVEC · licence publique standard 2026–2027</td></tr><tr><td>Bonus · Saclay</td><td>Anglais et chinois B2</td><td>15</td><td>3 ans</td><td>Espagnol, traduction juridique</td><td>748 € avec CVEC · grille 2026–2027, devis à confirmer</td></tr></tbody></table></div><p class="mini" style="margin-top:10px">* Capacités indicatives 2026 des parcours JTA et DAPI, toutes langues confondues, à reconfirmer. Elles ne correspondent pas à des places réservées aux débutants. Les places ne sont pas un taux d'admission. ** Pour le DU Common Law de l’UCLy : moyenne d’anglais sur la première et les deux premiers trimestres de terminale. Le niveau B2 et la note scolaire sont deux critères distincts. Les trois capacités UCLy correspondent à trois candidatures différentes.</p><p class="note" style="margin-top:14px"><strong>Ces prix servent à préparer le budget, pas à prévoir le tarif de 2029.</strong> La CVEC est la contribution à la vie étudiante ; elle se règle une fois par année universitaire, sous réserve d’exonération. Les montants publics utilisent le barème national standard : des exonérations ou des droits différenciés peuvent s’appliquer selon la situation. Le logement, les repas, les transports, les livres et les cours complémentaires sont à prévoir séparément. Consulte les sources et les détails dans chaque fiche.</p></section>
+<section class="section wrap" id="comparaison"><div class="eyebrow">05 • Comparer</div><h2>Choisis en connaissance de cause.</h2><div class="tableWrap"><table><thead><tr><th>Formation</th><th>Langues à l'entrée</th><th>Places 2026</th><th>Durée</th><th>Ce que tu ajoutes</th><th>Frais annuels de référence</th></tr></thead><tbody><tr><td>A · Assas-ISIT</td><td>Anglais B2 + espagnol B1</td><td>35</td><td>5 ans, licence en 3 ans</td><td>Chinois</td><td>7 100 € annoncés pour 2026 + CVEC ; droits Assas à confirmer</td></tr><tr><td>B · Nanterre Common Law</td><td>Anglais très solide, vise B2/C1</td><td>115</td><td>3 ans</td><td>Chinois, espagnol, traduction</td><td>283 € avec CVEC · barème standard 2026–2027</td></tr><tr><td>C1 · USMB Annecy : Droit + LEA</td><td>Anglais B2 + espagnol B2 minimum ; français C1</td><td>15</td><td>3 ans</td><td>Chinois</td><td>401 € avec CVEC · double inscription 2026–2027</td></tr><tr><td>C2 · Grenoble droit + LEA</td><td>Très bon anglais, chinois débutant possible</td><td>36 + 36*</td><td>3 ou 4 ans</td><td>Selon la combinaison linguistique</td><td>401 € avec CVEC · double inscription 2026–2027</td></tr><tr><td>C3 · UCLy Annecy : droit + DU Common Law</td><td>Anglais B2 + moyenne d’anglais ≥ 15/20**</td><td>15</td><td>3 ans</td><td>Espagnol, chinois</td><td>Licence 3 507–10 500 € + DU 780 € · repère 2025–2026, CVEC en plus</td></tr><tr><td>C3 · UCLy Annecy : droit seul</td><td>Anglais en LV1 ; pas de seuil B2 publié pour cette licence</td><td>35</td><td>3 ans</td><td>Anglais renforcé, espagnol, chinois</td><td>3 507–10 500 € · repère 2025–2026, CVEC en plus</td></tr><tr><td>C3 · UCLy Annecy : droit + DU franco-suisse</td><td>Pas de seuil B2 anglais publié pour ce DU ; admission sur dossier</td><td>15</td><td>3 ans</td><td>Langues selon ton projet</td><td>Licence 3 507–10 500 € + DU 780 € · repère 2025–2026, CVEC en plus</td></tr><tr><td>D · Licence classique</td><td>Pas de chinois exigé</td><td>Variable</td><td>3 ans</td><td>Langues, DU, stages</td><td>283 € avec CVEC · licence publique standard 2026–2027</td></tr><tr><td>Bonus · Saclay</td><td>Anglais et chinois B2</td><td>15</td><td>3 ans</td><td>Espagnol, traduction juridique</td><td>748 € avec CVEC · grille 2026–2027, devis à confirmer</td></tr></tbody></table></div><p class="mini" style="margin-top:10px">* Capacités indicatives 2026 des parcours JTA et DAPI, toutes langues confondues, à reconfirmer. Elles ne correspondent pas à des places réservées aux débutants. Les places ne sont pas un taux d'admission. ** Pour le DU Common Law de l’UCLy : moyenne d’anglais sur la première et les deux premiers trimestres de terminale. Le niveau B2 et la note scolaire sont deux critères distincts. Les trois capacités UCLy correspondent à trois candidatures différentes.</p><p class="note" style="margin-top:14px"><strong>Ces prix servent à préparer le budget, pas à prévoir le tarif de 2029.</strong> La CVEC est la contribution à la vie étudiante ; elle se règle une fois par année universitaire, sous réserve d’exonération. Les montants publics utilisent le barème national standard : des exonérations ou des droits différenciés peuvent s’appliquer selon la situation. Le logement, les repas, les transports, les livres et les cours complémentaires sont à prévoir séparément. Consulte les sources et les détails dans chaque fiche.</p></section>
 <section class="section wrap" id="calendrier"><div class="eyebrow">06 • Les grandes étapes</div><h2>Ton cap jusqu'au master.</h2><div class="timeline">
 <div class="milestone"><div class="year">2027–28</div><div class="line"></div><article class="card"><h3>Première</h3><p>HGGSP, SES et HLP. Renforce les langues et ta méthode de travail dans un environnement favorable.</p></article></div>
 <div class="milestone"><div class="year">2028–29</div><div class="line"></div><article class="card"><h3>Terminale</h3><p>HGGSP + SES ou HLP ; option droit si disponible. Vise 15–17/20 pour construire un dossier compétitif, mais candidate aussi si tu es en dessous : ce n'est pas un seuil officiel.</p></article></div>
@@ -201,7 +207,7 @@
 const plans=[
 {id:'A',label:'A · Assas–ISIT',name:'Paris-Panthéon-Assas + ISIT',sub:'Ton premier choix · droit et langues',places:'35',wishes:'189 vœux',need:'Anglais B2, espagnol B1, dossier et sélection multilingue. Pas de niveau de chinois si tu choisis l’espagnol.',study:'Licence de droit et études multilingues : droit, langues juridiques, traduction et communication interculturelle.',degree:'Premier cycle de 3 ans, cursus intégré de 5 ans avec master. Formation payante.',why:'Une formation juridique reconnue et un apprentissage des langues directement lié au métier.',extra:'Continue le chinois séparément. Prépare tes certifications et des stages.',fallback:'Si refus ou niveaux insuffisants, examine B, C et D. Tu peux aussi choisir une licence classique à Assas.',url:'https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35111'},
 {id:'B',label:'B · Nanterre',name:'Paris Nanterre · Common Law',sub:'Alternative directe · droit dans deux systèmes',places:'115',wishes:'1 846 vœux',need:'Très bon anglais (vise B2 solide/C1), français et dossier scolaire. Pas de chinois exigé.',study:'Droit français, droit britannique et américain, raisonnement juridique et anglais appliqué au droit.',degree:'Licence Droit français – Droits étrangers, en 3 ans.',why:'Tu comprendras les systèmes juridiques des pays anglophones, utiles dans les contrats internationaux.',extra:'Chinois, espagnol et traduction juridique en complément.',fallback:'Si refus, compare l’USMB Annecy, Grenoble, l’UCLy Annecy et les licences classiques. Une licence classique reconnue peut aussi être ton choix prioritaire.',url:'https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11074'},
-{id:'C1',label:'C1 · USMB Annecy',name:'USMB Annecy · Droit + LEA',sub:'Deux licences en trois ans',places:'15',wishes:'387 vœux',need:'Anglais et espagnol B2 visés, solide dossier, français C1. Aucun niveau de chinois requis.',study:'Droit français et comparé, anglais, espagnol, géopolitique et communication internationale.',degree:'Deux licences nationales : droit et langues étrangères appliquées (LEA). 3 ans.',why:'Tu conserves un cursus juridique et multilingue en trois ans.',extra:'Chinois en école de langues ou en cours particuliers.',fallback:'Si refus, examine Grenoble, l’UCLy Annecy ou une licence de droit classique.',url:'https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35426'},
+{id:'C1',label:'C1 · USMB Annecy',name:'USMB Annecy · Droit + LEA',sub:'Deux licences en trois ans',places:'15',wishes:'387 vœux',need:'Anglais B2 et espagnol B2 minimum, français C1 et solide dossier selon la fiche 2026. Aucun niveau de chinois requis.',study:'Droit français et comparé, anglais, espagnol, géopolitique et communication internationale.',degree:'Deux licences nationales : droit et langues étrangères appliquées (LEA). 3 ans.',why:'Tu conserves un cursus juridique et multilingue en trois ans.',extra:'Chinois en école de langues ou en cours particuliers.',fallback:'Si refus, examine Grenoble, l’UCLy Annecy ou une licence de droit classique.',url:'https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35426'},
 {id:'C2',label:'C2 · Grenoble',name:'Grenoble Alpes · Droit + LEA',sub:'Le choix pour approfondir le chinois',places:'36 + 36*',wishes:'JTA / DAPI',need:'Très bon niveau d’anglais et solide dossier. Chinois débutant possible ; modalités exactes de mise à niveau et d’admission à confirmer.',study:'Droit, anglais, chinois, puis spécialisation JTA (affaires) ou DAPI (international public et européen), selon le classement et les places.',degree:'Deux licences nationales si admise et cursus validé. Prévoir 4 ans avec chinois débutant.',why:'Le chinois est intégré au diplôme. Une année supplémentaire peut te permettre de consolider tes bases.',extra:'Ne choisis pas une année de LEA seule sans vérifier le passage vers la double licence. Prévois une solution de droit si refus.',fallback:'Si la double licence n’est pas accessible, privilégie une licence de droit et poursuis le chinois séparément.',url:'https://formations.univ-grenoble-alpes.fr/fr/offre-de-formation/licence-XA/licence-droit-IDISQ3IH/parcours-droit-langues-etrangeres-appliquees-double-licence-II5UK1VF.html'},
 {
   "id": "C3",
@@ -278,32 +284,847 @@ const planEl=document.getElementById('plans'),tabEl=document.getElementById('tab
 function showPlan(id,scroll=false){for(const p of plans){document.getElementById('p'+p.id).hidden=p.id!==id;document.getElementById('t'+p.id).setAttribute('aria-selected',String(p.id===id));}if(scroll)document.getElementById('formations').scrollIntoView({behavior:'smooth'});}
 for(const p of plans){const t=document.createElement('button');t.className='tab';t.id='t'+p.id;t.setAttribute('role','tab');t.setAttribute('aria-controls','p'+p.id);t.textContent=p.label;t.onclick=()=>showPlan(p.id);tabEl.append(t);const c=document.createElement('article');c.id='p'+p.id;c.className='card plan';c.setAttribute('role','tabpanel');c.setAttribute('aria-labelledby',t.id);c.innerHTML='<div class="planTop"><div><span class="tag">'+p.sub+'</span><h2 style="margin-top:8px">'+p.name+'</h2></div><div class="stat"><div class="number">'+p.places+'</div><div class="mini">places 2026</div><div class="mini">'+p.wishes+'</div></div></div><div class="infoGrid"><div class="info"><h3>Pour entrer</h3><p>'+p.need+'</p></div><div class="info"><h3>Ce que tu étudieras</h3><p>'+p.study+'</p></div><div class="info"><h3>Ton diplôme</h3><p>'+p.degree+'</p></div><div class="info"><h3>Pourquoi ce choix ?</h3><p>'+p.why+'</p></div><div class="info"><h3>À compléter</h3><p>'+p.extra+'</p></div><div class="info"><h3>Si ça ne fonctionne pas</h3><p>'+p.fallback+'</p></div></div><a href="'+p.url+'" target="_blank" rel="noopener">Consulter la formation officielle ↗</a>';const fee=document.createElement('div');fee.className='info';const feeTitle=document.createElement('h3');feeTitle.textContent='Quel budget prévoir ?';const feeBody=document.createElement('p');feeBody.textContent=tuition[p.id].amount;const feeSource=document.createElement('a');feeSource.href=tuition[p.id].url;feeSource.target='_blank';feeSource.rel='noopener';feeSource.textContent='Vérifier le tarif officiel ↗';feeSource.style.display='inline-block';feeSource.style.marginTop='10px';fee.append(feeTitle,feeBody,feeSource);if(p.id==='A'){const masterFee=document.createElement('a');masterFee.href='https://www.assas-universite.fr/fr/master-droit-compare-parcours-droit-etudes-multilingues';masterFee.target='_blank';masterFee.rel='noopener';masterFee.textContent='Tarif officiel en master ↗';masterFee.style.display='block';masterFee.style.marginTop='8px';fee.append(masterFee)}if(p.id==='C3'){const simulator=document.createElement('a');simulator.href='https://www.ucly.fr/calculez-vos-frais-de-scolarite-a-la-faculte-de-droit-ucly/';simulator.target='_blank';simulator.rel='noopener';simulator.textContent='Calculer le tarif UCLy actualisé ↗';simulator.style.display='block';simulator.style.marginTop='8px';fee.append(simulator)}c.querySelector('.infoGrid').append(fee);if(p.variants){const choices=document.createElement('section');choices.className='ucly-choices';choices.setAttribute('aria-label','Les trois cursus de l’UCLy Annecy');const title=document.createElement('h3');title.textContent='Quel cursus te correspond ?';choices.append(title);const grid=document.createElement('div');grid.className='three';for(const v of p.variants){const item=document.createElement('article');item.className='info';const heading=document.createElement('h3');heading.textContent=v.title;const capacity=document.createElement('span');capacity.className='chip';capacity.textContent=v.places;const body=document.createElement('p');body.textContent=v.text;body.style.marginTop='12px';const actions=document.createElement('div');actions.className='actions';const official=document.createElement('a');official.href=v.url;official.target='_blank';official.rel='noopener';official.textContent='Fiche Parcoursup ↗';const guide=document.createElement('button');guide.type='button';guide.className='plain noPrint';guide.textContent='Explorer ce chemin →';guide.onclick=()=>{history.push(current);current=v.route;render();document.getElementById('guide').scrollIntoView({behavior:'smooth'});step.querySelector('h3').setAttribute('tabindex','-1');step.querySelector('h3').focus({preventScroll:true})};actions.append(official,guide);item.append(heading,capacity,body,actions);grid.append(item)}choices.append(grid);c.append(choices)}planEl.append(c)}showPlan('A');
 const nodes={
-start:{label:'Pour commencer · Droit et langues',q:'Assas–ISIT : quel niveau faut-il préparer ?',desc:'Pour le parcours anglais-espagnol, le guide retient l’anglais B2 et l’espagnol B1. Ce sont des niveaux de langue, pas des notes sur 20. Ton professeur peut t’aider à faire le point et à préparer ta progression.',opts:[['Découvrir le plan A','a'],['Je ne connais pas mon niveau','level'],['Voir une autre possibilité','eng']]},
-level:{label:'Ta préparation · Les langues',q:'Commence par faire le point sur ton anglais et ton espagnol.',desc:'Demande à tes professeurs ce que tu sais déjà faire à l’oral et à l’écrit, puis ce qu’il faut travailler. Tu peux découvrir les formations dès maintenant et vérifier leurs conditions au moment de candidater.',opts:[['Découvrir Assas–ISIT','a'],['Comparer les autres possibilités','c'],['Voir une licence de droit classique','d']]},
-a:{label:'Plan A · Assas–ISIT',q:'Du droit, de l’anglais et de l’espagnol.',desc:'35 places en 2026. Tu prépares une licence de droit avec des études multilingues. La formation est sélective et payante. Explore ce que tu pourrais faire selon la réponse reçue en 2029.',opts:[['Voir cette formation','openA'],['Si j’ai le niveau et que je suis acceptée','rA'],['Si je ne suis pas prise, ou si je préfère autre chose','eng']]},
-eng:{label:'Autre possibilité · Nanterre',q:'Étudier le droit français et le droit des pays anglophones ?',desc:'Le parcours Common Law de Nanterre demande un très bon anglais : le guide conseille de viser B2 solide ou C1. Tu peux examiner ce choix avec ton professeur, puis le comparer aux autres.',opts:[['Découvrir ce parcours','b'],['Je ne connais pas mon niveau','level'],['Voir une autre possibilité','c']]},
-b:{label:'Plan B · Nanterre',q:'Du droit français et anglo-américain.',desc:'115 places en 2026. Tu étudieras deux systèmes juridiques avec un anglais solide. Voici les possibilités selon ta candidature.',opts:[['Voir cette formation','openB'],['Si je suis acceptée','rB'],['Si je ne suis pas prise, ou si je préfère autre chose','c']]},
-c:{label:'Plans C et D · Comparer',q:'Quelle autre possibilité veux-tu découvrir ?',desc:'Choisis ce que tu aimerais étudier. Certaines de ces formations demandent aussi de solides langues : regarde leurs conditions avant de préparer tes candidatures.',opts:[['Deux licences droit + anglais et espagnol : USMB Annecy','annecy'],['Droit + anglais et chinois : Grenoble','grenoble'],['Licence de droit avec ou sans DU : UCLy Annecy','ucly'],['Licence de droit classique + langues en complément','d'],['Droit + chinois et anglais B2 : l’option Saclay','saclay']]},
-annecy:{label:'Plan C1 · USMB Annecy',q:'Deux licences : droit et langues.',desc:'15 places en 2026 à l’université publique Savoie Mont Blanc. Ce cursus est différent de l’UCLy Annecy. Le parcours associe le droit à l’anglais et à l’espagnol, avec B2 visé dans les deux langues. Le chinois se poursuit en complément.',opts:[['Voir cette formation','openC1'],['Si je suis acceptée','rC1'],['Si je ne suis pas prise','afterC']]},
-grenoble:{label:'Plan C2 · Grenoble',q:'Intégrer le chinois à tes études de droit.',desc:'Très bon anglais et dossier solide à préparer. Si tu débutes en chinois, prévois éventuellement une année de plus et fais confirmer le parcours d’entrée. Une année de LEA seule ne garantit pas une place en double licence.',opts:[['Voir cette formation','openC2'],['Si mon parcours d’entrée et mon admission sont confirmés','rC2'],['Si ce parcours n’est pas possible ou reste incertain','afterC']]},
-afterC:{label:'Tes autres possibilités',q:'Quel autre parcours veux-tu examiner ?',desc:'Tu peux comparer une autre double licence, les cursus de l’UCLy ou une licence de droit classique. Dans chaque cas, vérifie les langues demandées et les conditions d’entrée.',opts:[['Voir l’USMB Annecy : droit + LEA','annecy'],['Voir l’UCLy Annecy : droit avec ou sans DU','ucly'],['Voir Grenoble','grenoble'],['Voir le droit classique','d']]},
-
-ucly:{label:'Plan C3 · UCLy Annecy',q:'À l’UCLy, tu peux choisir le droit avec ou sans complément.',desc:'Établissement privé : une licence nationale de droit en trois ans, avec éventuellement un DU. Un DU est un diplôme universitaire en plus, pas une deuxième licence. Choisis selon ton anglais et ce qui t’intéresse.',opts:[['Du droit anglais et américain en anglais : Common Law','uclyEnglish'],['Le droit d’abord, les langues à côté : licence seule','uclyLicence'],['Les relations juridiques France–Suisse : DU franco-suisse','uclySwiss'],['Comparer les autres formations','c']]},
-uclyEnglish:{label:'UCLy · Vérifier ton anglais',q:'As-tu le niveau demandé pour le DU Common Law ?',desc:'Les conditions publiées demandent anglais B2 ET au moins 15/20 de moyenne en anglais sur la première et les deux premiers trimestres de terminale. Ton chinois débutant ne bloque pas ce cursus. B2 est une compétence à vérifier, pas une équivalence automatique de la note.',opts:[['Oui, je prépare cette candidature','uclyCommonLaw'],['Non, ou je dois encore vérifier mon niveau','uclyLicence'],['Lire la fiche et les autres possibilités','openC3']]},
-uclyCommonLaw:{label:'UCLy · Droit + DU Common Law',q:'Tu étudies le droit français et du droit anglais et américain.',desc:'15 places en 2026. Le complément est enseigné en anglais pendant les trois années de licence. Même si tu as le niveau demandé, l’admission reste sur dossier. Prépare aussi un vœu en licence seule si ce parcours te convient.',opts:[['Voir les trois fiches UCLy','openC3'],['Si je suis acceptée','rUclyCommonLaw'],['Si je ne suis pas prise : examiner la licence seule','uclyLicence'],['Comparer d’autres universités','c']]},
-uclyLicence:{label:'UCLy · Licence de droit seule',q:'Tu peux préparer ton projet international en commençant par le droit.',desc:'35 places en 2026. Aucun seuil anglais B2 n’est publié pour cette licence : l’anglais reste à travailler, avec espagnol et chinois en complément si tu les poursuis. La candidature est distincte de celle du DU. Dépose tes vœux pendant la même période, sans attendre un refus.',opts:[['Voir les trois fiches UCLy','openC3'],['Si je suis acceptée en licence seule','rUclyLicence'],['Si je ne suis pas prise, ou si je préfère autre chose','afterC'],['Revenir aux autres cursus UCLy','ucly']]},
-uclySwiss:{label:'UCLy · DU franco-suisse',q:'Les questions juridiques entre la France et la Suisse t’intéressent-elles ?',desc:'15 places en 2026. Ce DU complète la licence de droit : travail frontalier, entreprises ou familles franco-suisses. Aucun seuil B2 anglais n’est publié pour ce DU ; le dossier et la capacité à suivre les cours supplémentaires comptent. Il ne donne pas un diplôme suisse.',opts:[['Oui, et si je suis acceptée','rUclySwiss'],['Non, je préfère explorer Common Law ou le droit seul','ucly'],['Voir les trois fiches UCLy','openC3'],['Si je ne suis pas prise : examiner la licence seule','uclyLicence']]},
-rUclyCommonLaw:{label:'Après admission · UCLy Common Law',q:'2029–2032 : licence de droit + DU Common Law.',desc:'Valide les bases du droit français, travaille les matières juridiques en anglais et prépare ton dossier de master. En 2032–2034, candidate à des masters de droit international, européen ou des affaires selon ton projet. Ni le DU ni le nom de l’établissement ne garantissent une admission.',plan:'C3',opts:[['Revoir les cursus UCLy','openC3'],['Comparer un autre parcours','c']]},
-rUclyLicence:{label:'Après admission · UCLy droit seul',q:'2029–2032 : licence de droit et langues en complément.',desc:'Concentre-toi sur ta méthode, tes résultats en droit et ta progression en anglais. Prépare des candidatures en master pour 2032–2034, à l’UCLy ou dans d’autres universités selon leurs conditions. Un DU n’est pas obligatoire pour candidater à un master international.',plan:'C3',opts:[['Revoir les cursus UCLy','openC3'],['Comparer un autre parcours','c']]},
-rUclySwiss:{label:'Après admission · UCLy franco-suisse',q:'2029–2032 : licence de droit + DU franco-suisse.',desc:'Tu construis les bases du droit français avec un complément transfrontalier. Prépare ensuite plusieurs candidatures en master de droit international, européen ou des affaires pour 2032–2034. Le DU ne donne pas d’accès automatique à une université ou à une profession en Suisse.',plan:'C3',opts:[['Revoir les cursus UCLy','openC3'],['Comparer un autre parcours','c']]},
-saclay:{label:'Option supplémentaire · Saclay',q:'Du droit avec du chinois et de l’anglais.',desc:'15 places en 2026. La fiche de référence exige B2 en anglais, en chinois et en français. Prépare aussi d’autres candidatures si ces niveaux ne sont pas atteints.',opts:[['Voir cette formation','openX'],['Si j’ai les niveaux demandés et que je suis acceptée','rX'],['Si je n’ai pas les niveaux, ou si je ne suis pas prise','d']]},
-d:{label:'Plan D · Droit classique',q:'Étudier le droit et renforcer les langues à côté.',desc:'Assas, Paris 1 Panthéon-Sorbonne, Paris-Saclay, Lyon 3 et d’autres facultés proposent des licences de droit. Compare plusieurs universités et les compléments de langues possibles.',opts:[['Voir cette formation','openD'],['Si je suis acceptée dans une licence de droit','rD'],['Si je n’ai aucune proposition','help']]},
-help:{label:'Si aucune candidature n’aboutit',q:'Quelles démarches faire si tu n’as aucune proposition ?',desc:'Examine les autres licences de droit disponibles, la phase complémentaire et les services d’accompagnement Parcoursup. Fais le point avec ton lycée pour préparer la suite.',opts:[['Revoir toutes les formations','all'],['Recommencer le guide','start']]},
-all:{label:'Comparer avant de choisir',q:'Retrouve les études, les langues et les conditions de chaque formation.',desc:'Les fiches juste en dessous détaillent les plans A, B, C et D. Tu peux les lire avant de revenir au guide.',opts:[['Voir les fiches','openA'],['Recommencer','start']]}
+  "a": {
+    "label": "Plan A · Assas–ISIT · Les études",
+    "q": "Du droit, de l’anglais et de l’espagnol.",
+    "desc": "Si ces niveaux te semblent atteignables, prépare une candidature à Assas–ISIT : licence de droit et études multilingues. 35 places en 2026 ; formation sélective et payante. Ton dossier et la sélection comptent aussi.",
+    "opts": [
+      [
+        "Voir cette formation",
+        "openA"
+      ],
+      [
+        "Si je suis acceptée : voir la suite",
+        "rA"
+      ],
+      [
+        "Si je ne suis pas prise : vérifier le plan B",
+        "eng"
+      ]
+    ]
+  },
+  "b": {
+    "label": "Plan B · Nanterre · Les études",
+    "q": "Du droit français et anglo-américain.",
+    "desc": "Si tu peux préparer ce très bon niveau d’anglais et de français, examine Nanterre. Tu y étudieras deux systèmes juridiques. 115 places en 2026 ; la sélection reste à obtenir.",
+    "opts": [
+      [
+        "Voir cette formation",
+        "openB"
+      ],
+      [
+        "Si je suis acceptée : voir la suite",
+        "rB"
+      ],
+      [
+        "Si je ne suis pas prise : vérifier UCLy Common Law",
+        "uclyEnglish"
+      ],
+      [
+        "Je veux comparer un autre parcours",
+        "c"
+      ]
+    ]
+  },
+  "c": {
+    "label": "Autres possibilités · Repartir de tes envies",
+    "q": "Quel autre parcours aimerais-tu examiner ?",
+    "desc": "Choisis une autre combinaison. Le guide te proposera les universités correspondantes, puis vérifiera à nouveau les prérequis du plan choisi.",
+    "opts": [
+      [
+        "Licence de droit + anglais et espagnol",
+        "routeLanguages",
+        "Pour travailler le droit avec deux langues et communiquer dans un contexte international."
+      ],
+      [
+        "Licence de droit + droit anglais et américain",
+        "routeCommonLaw",
+        "Pour comprendre le droit de plusieurs pays, avec une partie des cours en anglais."
+      ],
+      [
+        "Licence de droit + anglais et chinois",
+        "routeChinese",
+        "Pour inclure le chinois dans tes études et préparer un projet tourné vers la Chine."
+      ],
+      [
+        "Licence de droit + complément franco-suisse",
+        "uclySwiss",
+        "Pour comprendre les règles qui concernent les personnes et les entreprises des deux côtés de la frontière."
+      ],
+      [
+        "Licence de droit + langues en complément",
+        "routeClassic",
+        "Pour te concentrer sur les bases du droit et renforcer les langues avec des cours ou des options en plus."
+      ],
+      [
+        "Je ne sais pas encore",
+        "interests",
+        "Un point de départ simple pour trouver ce qui t’attire."
+      ]
+    ],
+    "catalogue": true
+  },
+  "noStrongEnglish": {
+    "label": "Si ces niveaux ou ce rythme paraissent difficiles",
+    "q": "Tu peux commencer par le droit et renforcer tes langues à côté.",
+    "desc": "Pour ces deux possibilités, on vérifie d’abord les bases nécessaires en droit. Une licence classique n’a pas les mêmes exigences qu’un cursus multilingue. Les conditions exactes restent à lire pour chaque établissement.",
+    "opts": [
+      [
+        "Vérifier le plan D : licence de droit classique",
+        "d"
+      ],
+      [
+        "Vérifier la licence de droit seule à l’UCLy",
+        "uclyLicence"
+      ],
+      [
+        "Comparer les autres prérequis",
+        "c"
+      ]
+    ]
+  },
+  "annecyDetails": {
+    "label": "Plan C1 · USMB Annecy · Les études",
+    "q": "Deux licences : droit et langues.",
+    "desc": "15 places en 2026 à l’université publique Savoie Mont Blanc. Tu étudies le droit, l’anglais et l’espagnol en trois ans ; le chinois se poursuit en complément. L’espagnol demandé est B2 : ce parcours ne demande pas moins de langues que le plan A.",
+    "opts": [
+      [
+        "Voir cette formation",
+        "openC1"
+      ],
+      [
+        "Si je suis acceptée : voir la suite",
+        "rC1"
+      ],
+      [
+        "Si je ne suis pas prise : comparer les autres plans",
+        "afterC"
+      ]
+    ]
+  },
+  "c1Alternatives": {
+    "label": "Si les niveaux de l’USMB ne sont pas atteignables",
+    "q": "Examine un parcours avec d’autres exigences.",
+    "desc": "Si c’est le B2 en espagnol qui bloque, Assas–ISIT demande B1 en espagnol avec B2 en anglais. Nanterre demande toujours un très bon anglais et français. Chaque candidature garde ses propres critères de sélection.",
+    "opts": [
+      [
+        "Vérifier Assas–ISIT : anglais B2 et espagnol B1",
+        "assas"
+      ],
+      [
+        "Vérifier Nanterre : très bon anglais et français",
+        "eng"
+      ],
+      [
+        "Examiner une licence avec les langues à côté",
+        "routeClassic"
+      ],
+      [
+        "Changer de combinaison",
+        "c"
+      ]
+    ]
+  },
+  "grenobleYear": {
+    "label": "Plan C2 · Grenoble · Le chinois débutant",
+    "q": "Acceptes-tu de prévoir une année supplémentaire pour commencer le chinois ?",
+    "desc": "Le chinois débutant peut conduire à un parcours de quatre ans. Fais confirmer par Grenoble la mise à niveau et les conditions pour rejoindre la double licence : une année de LEA seule ne garantit pas une place ensuite.",
+    "opts": [
+      [
+        "Oui, je peux prévoir cette année en plus",
+        "grenobleDetails"
+      ],
+      [
+        "Non, je préfère garder le chinois en complément",
+        "chinoisComplement"
+      ],
+      [
+        "Je dois vérifier les modalités avec Grenoble",
+        "check_grenoble"
+      ]
+    ]
+  },
+  "grenobleDetails": {
+    "label": "Plan C2 · Grenoble · Les études",
+    "q": "Intégrer le chinois à tes études de droit.",
+    "desc": "Tu prépares le droit et les langues, avec une éventuelle année supplémentaire pour débuter le chinois. Repère 2026 : 36 places JTA et 36 DAPI, toutes langues confondues. Fais confirmer le chemin d’entrée avant de choisir.",
+    "opts": [
+      [
+        "Voir cette formation",
+        "openC2"
+      ],
+      [
+        "Si mon parcours d’entrée et mon admission sont confirmés",
+        "rC2"
+      ],
+      [
+        "Si ce parcours n’est pas possible : comparer les autres plans",
+        "afterC"
+      ]
+    ]
+  },
+  "chinoisComplement": {
+    "label": "Garder le chinois dans ton projet",
+    "q": "Tu peux apprendre le chinois à côté de ta licence.",
+    "desc": "Examine une licence de droit et organise des cours de chinois en complément. Cela permet de poursuivre cette langue sans faire dépendre ton entrée en droit d’une année de mise à niveau.",
+    "opts": [
+      [
+        "Vérifier le plan D : droit classique",
+        "d"
+      ],
+      [
+        "Vérifier la licence seule à l’UCLy",
+        "uclyLicence"
+      ],
+      [
+        "Revenir aux autres possibilités",
+        "c"
+      ]
+    ]
+  },
+  "afterC": {
+    "label": "Après un refus · Les autres prérequis",
+    "q": "Quel autre parcours veux-tu vérifier ?",
+    "desc": "Un refus dans un cursus ne vaut pas admission dans un autre. Pour chaque possibilité, reprends la question des prérequis et prépare plusieurs vœux pendant la même période.",
+    "opts": [
+      [
+        "Vérifier l’USMB Annecy",
+        "annecy"
+      ],
+      [
+        "Vérifier Grenoble",
+        "grenoble"
+      ],
+      [
+        "Vérifier l’UCLy Annecy",
+        "ucly"
+      ],
+      [
+        "Vérifier le droit classique",
+        "d"
+      ]
+    ]
+  },
+  "uclyOptions": {
+    "label": "Plan C3 · UCLy Annecy · Choisir le cursus",
+    "q": "Quel cursus veux-tu préparer à l’UCLy ?",
+    "desc": "Tu prépares une licence nationale de droit en trois ans dans un établissement privé. Tu peux ajouter un DU, diplôme universitaire complémentaire. On vérifie les prérequis du cursus choisi avant d’en détailler les études.",
+    "opts": [
+      [
+        "Licence + DU Common Law : vérifier mon anglais",
+        "uclyEnglish"
+      ],
+      [
+        "Licence seule : vérifier les bases en droit",
+        "uclyLicence"
+      ],
+      [
+        "Licence + DU franco-suisse : vérifier la préparation",
+        "uclySwiss"
+      ],
+      [
+        "Comparer les autres universités",
+        "c"
+      ]
+    ]
+  },
+  "uclyCommonLaw": {
+    "label": "UCLy · Common Law · Les études",
+    "q": "Du droit français et du droit anglais et américain.",
+    "desc": "15 places en 2026. Le DU est enseigné en anglais pendant les trois années de licence. Même avec B2 et la moyenne demandée, ton admission dépend du dossier. Prépare aussi un vœu en licence seule si ce parcours te convient.",
+    "opts": [
+      [
+        "Voir les trois fiches UCLy",
+        "openC3"
+      ],
+      [
+        "Si je suis acceptée : voir la suite",
+        "rUclyCommonLaw"
+      ],
+      [
+        "Si je ne suis pas prise : vérifier la licence seule",
+        "uclyLicence"
+      ],
+      [
+        "Comparer les autres universités",
+        "c"
+      ]
+    ]
+  },
+  "uclyOther": {
+    "label": "UCLy · Si les critères de Common Law ne sont pas atteignables",
+    "q": "Tu peux examiner la licence seule ou le DU franco-suisse.",
+    "desc": "Ces deux cursus n’affichent pas le même seuil B2 en anglais ni la même moyenne d’anglais que Common Law. Le français, le dossier et la capacité de travail restent à préparer.",
+    "opts": [
+      [
+        "Vérifier la licence de droit seule",
+        "uclyLicence"
+      ],
+      [
+        "Vérifier la licence + DU franco-suisse",
+        "uclySwiss"
+      ],
+      [
+        "Vérifier une licence classique publique",
+        "d"
+      ]
+    ]
+  },
+  "uclyLicenceDetails": {
+    "label": "UCLy · Licence seule · Les études",
+    "q": "Tu commences par le droit et tu renforces les langues à côté.",
+    "desc": "35 places en 2026. Pas de seuil B2 anglais publié pour cette licence ; continue à progresser dans les langues utiles à ton projet. La candidature est distincte de celle d’un DU. Prépare tes vœux pendant la même période.",
+    "opts": [
+      [
+        "Voir les trois fiches UCLy",
+        "openC3"
+      ],
+      [
+        "Si je suis acceptée en licence seule : voir la suite",
+        "rUclyLicence"
+      ],
+      [
+        "Si je ne suis pas prise : comparer les autres plans",
+        "afterC"
+      ],
+      [
+        "Revenir aux autres cursus UCLy",
+        "uclyOptions"
+      ]
+    ]
+  },
+  "uclySwissDetails": {
+    "label": "UCLy · DU franco-suisse · Les études",
+    "q": "Du droit français avec un complément franco-suisse.",
+    "desc": "15 places en 2026. Le DU porte sur les questions juridiques entre la France et la Suisse : travail, entreprises et familles. Il s’ajoute à la licence de droit et ne constitue pas un diplôme suisse.",
+    "opts": [
+      [
+        "Voir les trois fiches UCLy",
+        "openC3"
+      ],
+      [
+        "Si je suis acceptée : voir la suite",
+        "rUclySwiss"
+      ],
+      [
+        "Si je ne suis pas prise : vérifier la licence seule",
+        "uclyLicence"
+      ],
+      [
+        "Comparer les autres cursus UCLy",
+        "uclyOptions"
+      ]
+    ]
+  },
+  "rUclyCommonLaw": {
+    "label": "Après admission · UCLy Common Law",
+    "q": "2029–2032 : licence de droit + DU Common Law.",
+    "desc": "Valide les bases du droit français, travaille les matières juridiques en anglais et prépare ton dossier de master. En 2032–2034, candidate à des masters de droit international, européen ou des affaires selon ton projet. Ni le DU ni le nom de l’établissement ne garantissent une admission.",
+    "opts": [
+      [
+        "Revoir les cursus UCLy",
+        "openC3"
+      ],
+      [
+        "Comparer un autre parcours",
+        "c"
+      ]
+    ],
+    "plan": "C3"
+  },
+  "rUclyLicence": {
+    "label": "Après admission · UCLy droit seul",
+    "q": "2029–2032 : licence de droit et langues en complément.",
+    "desc": "Concentre-toi sur ta méthode, tes résultats en droit et ta progression en anglais. Prépare des candidatures en master pour 2032–2034, à l’UCLy ou dans d’autres universités selon leurs conditions. Un DU n’est pas obligatoire pour candidater à un master international.",
+    "opts": [
+      [
+        "Revoir les cursus UCLy",
+        "openC3"
+      ],
+      [
+        "Comparer un autre parcours",
+        "c"
+      ]
+    ],
+    "plan": "C3"
+  },
+  "rUclySwiss": {
+    "label": "Après admission · UCLy franco-suisse",
+    "q": "2029–2032 : licence de droit + DU franco-suisse.",
+    "desc": "Tu construis les bases du droit français avec un complément transfrontalier. Prépare ensuite plusieurs candidatures en master de droit international, européen ou des affaires pour 2032–2034. Le DU ne donne pas d’accès automatique à une université ou à une profession en Suisse.",
+    "opts": [
+      [
+        "Revoir les cursus UCLy",
+        "openC3"
+      ],
+      [
+        "Comparer un autre parcours",
+        "c"
+      ]
+    ],
+    "plan": "C3"
+  },
+  "saclayDetails": {
+    "label": "Option Saclay · Les études",
+    "q": "Du droit avec du chinois et de l’anglais.",
+    "desc": "15 places en 2026. Tu prépares une licence de droit et un DU de langues et civilisations. B2 est demandé dans les deux langues ainsi qu’en français. Même avec ces niveaux, l’admission reste sélective.",
+    "opts": [
+      [
+        "Voir cette formation",
+        "openX"
+      ],
+      [
+        "Si je suis acceptée : voir la suite",
+        "rX"
+      ],
+      [
+        "Si je ne suis pas prise : vérifier d’autres possibilités",
+        "c"
+      ]
+    ]
+  },
+  "dDetails": {
+    "label": "Plan D · Droit classique · Les études",
+    "q": "Étudier le droit et renforcer les langues à côté.",
+    "desc": "Assas, Paris 1 Panthéon-Sorbonne, Paris-Saclay, Lyon 3 et d’autres facultés proposent des licences de droit. Compare plusieurs universités adaptées à ton dossier et prévois les compléments de langues utiles à ton projet.",
+    "opts": [
+      [
+        "Voir cette formation",
+        "openD"
+      ],
+      [
+        "Si je suis acceptée : voir la suite",
+        "rD"
+      ],
+      [
+        "Si je n’ai aucune proposition",
+        "help"
+      ]
+    ]
+  },
+  "prepareD": {
+    "label": "Ta préparation · Renforcer les bases",
+    "q": "Repère l’aide qu’il te faut pour préparer le droit.",
+    "desc": "Avoir besoin d’aide aujourd’hui ne t’interdit pas de candidater. Avec tes professeurs, choisis deux priorités : comprendre un texte et rédiger une réponse argumentée, par exemple. Prévois des corrections régulières et un bilan de tes progrès avant de réévaluer ton projet.",
+    "opts": [
+      [
+        "Revoir les prérequis du droit classique",
+        "d"
+      ],
+      [
+        "Comparer les autres prérequis",
+        "c"
+      ]
+    ]
+  },
+  "help": {
+    "label": "Si aucune candidature n’aboutit",
+    "q": "Quelles démarches faire si tu n’as aucune proposition ?",
+    "desc": "Examine les autres licences de droit disponibles, la phase complémentaire et les services d’accompagnement Parcoursup. Fais le point avec ton lycée pour préparer la suite.",
+    "opts": [
+      [
+        "Revoir les autres parcours",
+        "c"
+      ],
+      [
+        "Recommencer depuis mes envies",
+        "start"
+      ]
+    ]
+  },
+  "start": {
+    "label": "Pour commencer · Ce qui t’intéresse",
+    "q": "Qu’as-tu envie d’ajouter à tes études de droit ?",
+    "desc": "Choisis d’abord ce que tu veux apprendre et à quoi cela pourrait te servir. Tu verras ensuite les universités correspondantes et les prérequis à préparer. Tu peux explorer plusieurs chemins.",
+    "opts": [
+      [
+        "Licence de droit + anglais et espagnol",
+        "routeLanguages",
+        "Pour travailler le droit avec deux langues et communiquer dans un contexte international."
+      ],
+      [
+        "Licence de droit + droit anglais et américain",
+        "routeCommonLaw",
+        "Pour comprendre le droit de plusieurs pays, avec une partie des cours en anglais."
+      ],
+      [
+        "Licence de droit + anglais et chinois",
+        "routeChinese",
+        "Pour inclure le chinois dans tes études et préparer un projet tourné vers la Chine."
+      ],
+      [
+        "Licence de droit + complément franco-suisse",
+        "uclySwiss",
+        "Pour comprendre les règles qui concernent les personnes et les entreprises des deux côtés de la frontière."
+      ],
+      [
+        "Licence de droit + langues en complément",
+        "routeClassic",
+        "Pour te concentrer sur les bases du droit et renforcer les langues avec des cours ou des options en plus."
+      ],
+      [
+        "Je ne sais pas encore",
+        "interests",
+        "Un point de départ simple pour trouver ce qui t’attire."
+      ]
+    ],
+    "catalogue": true
+  },
+  "routeLanguages": {
+    "label": "Ton choix · Droit + anglais et espagnol",
+    "q": "Deux façons d’associer le droit à ces deux langues.",
+    "desc": "Ces parcours peuvent t’aider à utiliser plusieurs langues dans un contexte juridique international. Choisis une formation pour vérifier d’abord si tu peux préparer les niveaux demandés.",
+    "opts": [
+      [
+        "Plan A · Assas–ISIT",
+        "assas",
+        "Licence de droit et études multilingues : langues, traduction et communication liées au droit. Formation payante."
+      ],
+      [
+        "Plan C1 · USMB Annecy",
+        "annecy",
+        "Deux licences nationales, droit et LEA anglais-espagnol, dans une université publique."
+      ],
+      [
+        "Je préfère les langues en complément",
+        "routeClassic",
+        "Une autre organisation : une licence de droit et un renforcement linguistique à côté."
+      ],
+      [
+        "Changer de choix",
+        "start"
+      ]
+    ]
+  },
+  "routeCommonLaw": {
+    "label": "Ton choix · Droit anglais et américain",
+    "q": "Deux parcours pour découvrir les systèmes juridiques anglophones.",
+    "desc": "Ils associent le droit français à du droit anglais et américain. Les diplômes et les conditions d’entrée diffèrent : vérifie les prérequis du parcours qui t’intéresse.",
+    "opts": [
+      [
+        "Plan B · Nanterre Common Law",
+        "eng",
+        "Une licence de droit français et étranger, avec une partie des enseignements en anglais, dans une université publique."
+      ],
+      [
+        "Plan C3 · UCLy Annecy + DU Common Law",
+        "uclyEnglish",
+        "Une licence de droit avec un diplôme universitaire complémentaire, dans un établissement privé."
+      ],
+      [
+        "Changer de choix",
+        "start"
+      ]
+    ]
+  },
+  "routeChinese": {
+    "label": "Ton choix · Droit + anglais et chinois",
+    "q": "Commence par examiner la voie qui accueille les débutants en chinois.",
+    "desc": "Pour ton niveau actuel, la possibilité à étudier en premier est Grenoble. Saclay reste une option supplémentaire seulement si tu peux préparer B2 en chinois et en anglais, avec B2 en français.",
+    "opts": [
+      [
+        "Plan C2 · Grenoble : examiner la voie débutante",
+        "grenoble",
+        "Deux licences droit et LEA ; une année supplémentaire peut être nécessaire. Le passage vers la double licence reste sélectif."
+      ],
+      [
+        "Option Saclay : vérifier les niveaux B2",
+        "saclay",
+        "Licence de droit + DU langues et civilisations ; le chinois débutant ne suffit pas pour l’entrée."
+      ],
+      [
+        "Je préfère garder le chinois à côté du droit",
+        "routeClassic",
+        "Une licence de droit avec des cours de chinois en complément."
+      ],
+      [
+        "Changer de choix",
+        "start"
+      ]
+    ]
+  },
+  "routeClassic": {
+    "label": "Ton choix · Droit et langues en complément",
+    "q": "Choisis le droit comme base, puis renforce les langues selon ton projet.",
+    "desc": "La licence te prépare à la méthode et aux matières juridiques. Elle peut déjà comporter des cours de langue ; tu complètes selon tes besoins avant de candidater à un master spécialisé.",
+    "opts": [
+      [
+        "Plan D · Licence de droit dans une université publique",
+        "d",
+        "Assas, Paris 1 Panthéon-Sorbonne, Paris-Saclay, Lyon 3 et d’autres facultés à comparer selon ton dossier."
+      ],
+      [
+        "Plan C3 · Licence de droit seule à l’UCLy Annecy",
+        "uclyLicence",
+        "Une licence nationale dans un établissement privé, sans obligation d’ajouter un DU."
+      ],
+      [
+        "Changer de choix",
+        "start"
+      ]
+    ]
+  },
+  "interests": {
+    "label": "Pour t’aider à choisir",
+    "q": "Qu’est-ce qui te donne le plus envie ?",
+    "desc": "Pars de ce que tu aimes apprendre. Tu pourras changer de préférence après avoir découvert les parcours.",
+    "opts": [
+      [
+        "Utiliser souvent les langues",
+        "interestLanguages",
+        "Je veux progresser dans les langues et les associer à mes études."
+      ],
+      [
+        "Comprendre le droit d’autres pays",
+        "interestCountries",
+        "Je veux comparer les règles et les façons de résoudre un problème juridique."
+      ],
+      [
+        "Découvrir le droit avant de choisir une spécialité",
+        "routeClassic",
+        "Je veux d’abord comprendre les matières juridiques et garder plusieurs possibilités."
+      ],
+      [
+        "Revoir toutes les combinaisons",
+        "start"
+      ]
+    ]
+  },
+  "interestLanguages": {
+    "label": "Ton intérêt · Les langues",
+    "q": "Quelles langues aimerais-tu travailler avec le droit ?",
+    "desc": "Choisis ce qui te motive ; on vérifiera ensuite les niveaux que tu peux préparer.",
+    "opts": [
+      [
+        "Anglais et espagnol",
+        "routeLanguages",
+        "Deux langues à associer au droit dans un cursus multilingue."
+      ],
+      [
+        "Anglais et chinois",
+        "routeChinese",
+        "Un parcours tourné vers le chinois, avec une voie débutante à étudier."
+      ],
+      [
+        "Les langues à côté de la licence",
+        "routeClassic",
+        "Un renforcement à organiser selon ton niveau et tes envies."
+      ],
+      [
+        "Revenir aux autres centres d’intérêt",
+        "interests"
+      ]
+    ]
+  },
+  "interestCountries": {
+    "label": "Ton intérêt · Le droit d’autres pays",
+    "q": "Quel contexte aimerais-tu mieux comprendre ?",
+    "desc": "Ces parcours donnent des bases différentes. La spécialisation pourra continuer en master, selon ton projet et ton dossier.",
+    "opts": [
+      [
+        "Les pays anglophones",
+        "routeCommonLaw",
+        "Découvrir notamment le droit anglais et américain."
+      ],
+      [
+        "Les relations entre la France et la Suisse",
+        "uclySwiss",
+        "Comprendre les situations juridiques des personnes et des entreprises entre les deux pays."
+      ],
+      [
+        "Je préfère découvrir le droit avant de choisir",
+        "routeClassic"
+      ],
+      [
+        "Revenir aux autres centres d’intérêt",
+        "interests"
+      ]
+    ]
+  }
 };
-for(const p of plans){nodes['r'+p.id]={label:'Ton parcours · '+p.label,q:'Si tu es acceptée : '+p.name,desc:p.why+' '+p.extra,plan:p.id,opts:[['Voir ce que tu vas étudier','open'+p.id],['Comparer avec un autre parcours','c']]};}
+const prerequisiteGates={
+  "eng": {
+    "label": "Plan B · Nanterre · Tes prérequis",
+    "q": "Penses-tu pouvoir avoir un très bon anglais et un très bon français pour candidater ?",
+    "requirements": [
+      "Anglais · très bon niveau",
+      "Français · très bon niveau"
+    ],
+    "desc": "Le guide conseille de viser B2 solide/C1 en anglais ; la fiche officielle ne fixe pas ce seuil chiffré. Si l’espagnol te bloque pour le plan A, cette voie peut être à examiner, mais l’anglais reste exigeant.",
+    "yes": "b",
+    "no": "noStrongEnglish",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=11074",
+    "helpText": "Fais évaluer ton expression et ta compréhension en anglais, ainsi que ta rédaction en français. Demande si tu peux préparer un très bon niveau avant 2029. Le repère B2 solide/C1 est un objectif de préparation, pas un seuil officiel de cette fiche."
+  },
+  "annecy": {
+    "label": "Plan C1 · USMB Annecy · Tes prérequis",
+    "q": "Penses-tu pouvoir atteindre B2 en anglais et en espagnol, avec un très bon français ?",
+    "requirements": [
+      "Anglais · B2 minimum",
+      "Espagnol · B2 minimum",
+      "Français · C1"
+    ],
+    "desc": "La fiche 2026 publie ces niveaux. Prépare aussi un dossier solide et une bonne capacité de travail pour suivre deux licences. L’espagnol demandé est plus avancé que le B1 du plan A.",
+    "yes": "annecyDetails",
+    "no": "c1Alternatives",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35426",
+    "helpText": "Demande un bilan en anglais et en espagnol pour savoir si B2 dans les deux langues est réaliste. Fais aussi le point sur ta maîtrise du français et sur la charge de travail d’une double licence."
+  },
+  "grenoble": {
+    "label": "Plan C2 · Grenoble · Tes prérequis",
+    "q": "Penses-tu pouvoir préparer un très bon anglais et suivre un cursus exigeant ?",
+    "requirements": [
+      "Anglais · très bon niveau",
+      "Rédaction et analyse · bases solides",
+      "Travail · régulier et soutenu"
+    ],
+    "desc": "La page du cursus ne donne pas de seuil anglais B2 chiffré. Le chinois débutant est possible sous conditions ; on vérifie ensuite si tu peux prévoir une année supplémentaire.",
+    "yes": "grenobleYear",
+    "no": "noStrongEnglish",
+    "source": "https://formations.univ-grenoble-alpes.fr/fr/offre-de-formation/licence-XA/licence-droit-IDISQ3IH/parcours-droit-langues-etrangeres-appliquees-double-licence-II5UK1VF.html",
+    "helpText": "Demande à tes professeurs si ton anglais, ta rédaction et ta méthode peuvent te préparer à une double licence. Contacte aussi Grenoble pour confirmer le parcours débutant en chinois et l’année supplémentaire."
+  },
+  "ucly": {
+    "label": "Plan C3 · UCLy Annecy · Tes prérequis",
+    "q": "Penses-tu pouvoir préparer le bac, le français demandé et un travail régulier ?",
+    "requirements": [
+      "Bac · à obtenir pour la rentrée",
+      "Français · B2 indiqué dans la fiche",
+      "Méthode · rédaction et autonomie"
+    ],
+    "desc": "Ce sont les bases de la licence. L’admission se fait sur dossier dans un établissement privé. Le DU Common Law ajoute ses propres conditions d’anglais, que l’on vérifiera si tu le choisis.",
+    "yes": "uclyOptions",
+    "no": "prepareD",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32418",
+    "helpText": "Fais le point avec ton professeur principal sur ta préparation au bac, ta compréhension des textes, ta rédaction et ton autonomie. Un besoin d’aide aujourd’hui appelle un plan de progression, pas un abandon automatique.",
+    "yesLabel": "Oui, je peux préparer ces bases",
+    "noLabel": "Non, j’ai besoin de renforcer ma préparation"
+  },
+  "uclyEnglish": {
+    "label": "UCLy · Common Law · Tes prérequis",
+    "q": "Penses-tu pouvoir atteindre B2 en anglais et au moins 15/20 de moyenne d’anglais ?",
+    "requirements": [
+      "Anglais · B2",
+      "Moyenne d’anglais · au moins 15/20",
+      "Français · B2 indiqué dans la fiche"
+    ],
+    "desc": "La moyenne porte sur toute la première et les deux premiers trimestres de terminale. Le niveau B2 et la note sont deux critères distincts. Il faut aussi préparer le bac et le dossier.",
+    "yes": "uclyCommonLaw",
+    "no": "uclyOther",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32419",
+    "helpText": "Demande à ton professeur d’anglais d’évaluer ton niveau réel et ta progression possible. Vérifie séparément l’objectif B2 et la moyenne d’au moins 15/20 sur les périodes demandées : l’un ne remplace pas l’autre."
+  },
+  "uclyLicence": {
+    "label": "UCLy · Licence seule · Tes prérequis",
+    "q": "Penses-tu pouvoir préparer le bac, rédiger clairement et travailler régulièrement ?",
+    "requirements": [
+      "Bac · à obtenir pour la rentrée",
+      "Français · B2 indiqué dans la fiche",
+      "Méthode · comprendre, rédiger, travailler seule"
+    ],
+    "desc": "La licence seule n’affiche pas de seuil B2 en anglais ni la moyenne de 15/20 demandée pour Common Law. Le français, le dossier et l’autonomie restent à préparer.",
+    "yes": "uclyLicenceDetails",
+    "no": "prepareD",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32418",
+    "helpText": "Demande à tes professeurs quelles bases renforcer pour réussir en droit : comprendre un texte, construire une réponse et refaire un travail seule après correction. Fais un point régulier sur tes progrès.",
+    "yesLabel": "Oui, je peux préparer ces bases",
+    "noLabel": "Non, j’ai besoin de renforcer ma préparation"
+  },
+  "uclySwiss": {
+    "label": "UCLy · DU franco-suisse · Tes prérequis",
+    "q": "Penses-tu pouvoir préparer les bases en droit et suivre des cours supplémentaires ?",
+    "requirements": [
+      "Bac · à obtenir pour la rentrée",
+      "Français · B2 indiqué dans la fiche",
+      "Méthode · autonomie et travail régulier"
+    ],
+    "desc": "Prépare la rédaction, l’analyse et ton dossier. Ce DU n’affiche pas de seuil B2 anglais ; il ajoute du travail à la licence et demande un intérêt pour les questions franco-suisses.",
+    "yes": "uclySwissDetails",
+    "no": "uclyLicence",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35926",
+    "helpText": "Fais le point sur tes bases en français et ta méthode, puis demande à l’UCLy la charge de travail du DU. Vérifie si tu peux suivre ce complément en plus de la licence.",
+    "yesLabel": "Oui, je peux préparer ces bases et ce rythme",
+    "noLabel": "Non, je préfère examiner la licence seule"
+  },
+  "d": {
+    "label": "Plan D · Droit classique · Tes prérequis",
+    "q": "Penses-tu pouvoir préparer le bac et consolider ton français, ton raisonnement et ta méthode ?",
+    "requirements": [
+      "Bac · à obtenir pour la rentrée",
+      "Français · comprendre et argumenter",
+      "Travail · autonomie et régularité"
+    ],
+    "desc": "Les licences classiques n’ont pas toutes un même seuil d’anglais. Une langue étrangère reste à travailler, ainsi que la rédaction et l’analyse. Vérifie les conditions de chaque faculté ; aucun niveau de chinois n’est demandé par défaut.",
+    "yes": "dDetails",
+    "no": "prepareD",
+    "source": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/annexe-i-connaissances-et-comp-tences-attendues-pour-la-r-ussite-dans-les-formations-conduisant-au-dipl-me-national-de-licence-ou-au-parcours-de-forma-31284.pdf#page=2",
+    "helpText": "Avec tes professeurs, évalue ta compréhension des textes, ta rédaction, ta régularité et tes langues. Identifie les aides qui te permettraient d’avancer avant tes candidatures ; cette autoévaluation ne remplace pas l’examen de ton dossier.",
+    "yesLabel": "Oui, je peux préparer ces bases",
+    "noLabel": "Non, j’ai besoin d’aide pour les préparer"
+  },
+  "saclay": {
+    "label": "Option Saclay · Tes prérequis",
+    "q": "Penses-tu pouvoir atteindre B2 en anglais et en chinois, avec au moins B2 en français ?",
+    "requirements": [
+      "Anglais · B2",
+      "Chinois · B2",
+      "Français · B2"
+    ],
+    "desc": "La fiche 2026 exige B2 dans les trois langues. Si tu débutes encore en chinois, fais évaluer la faisabilité avec un professeur et prépare aussi des candidatures qui ne dépendent pas de ce niveau.",
+    "yes": "saclayDetails",
+    "no": "c",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=16848",
+    "helpText": "Demande une évaluation en anglais et en chinois, puis un avis sur la progression possible avant 2029. Ne déduis pas B2 d’une seule note scolaire. Si cet objectif est trop incertain, prépare aussi un autre parcours."
+  },
+  "assas": {
+    "label": "Plan A · Assas–ISIT · Tes prérequis",
+    "q": "Penses-tu pouvoir atteindre B2 en anglais et B1 en espagnol pour candidater en 2029 ?",
+    "requirements": [
+      "Anglais · B2 minimum",
+      "Espagnol · B1 minimum"
+    ],
+    "desc": "Ces niveaux concernent l’oral et l’écrit. Le dossier et la sélection comptent aussi ; aucun niveau de chinois n’est demandé si tu choisis l’espagnol.",
+    "yes": "a",
+    "no": "eng",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35111",
+    "helpText": "Demande à tes professeurs d’anglais et d’espagnol ton niveau actuel, puis si B2 en anglais et B1 en espagnol sont des objectifs réalistes pour tes candidatures de 2029. Fais préciser le travail et les aides nécessaires."
+  }
+};
+for(const [id,g] of Object.entries(prerequisiteGates)){
+  nodes[id]={...g,prerequisite:true,opts:[[g.yesLabel||'Oui, je les ai déjà ou je peux y arriver',g.yes],[g.noLabel||'Non, je préfère examiner une autre possibilité',g.no],['Je ne sais pas encore','check_'+id]]};
+  nodes['check_'+id]={label:g.label+' · Faire le point',q:'Fais le point avant de décider.',desc:g.helpText,source:g.source,opts:[['Revenir à la question sur les prérequis',id],['Examiner une autre possibilité',g.no]]};
+}
+for(const p of plans){if(p.id==='C3')continue;nodes['r'+p.id]={label:'Ton parcours · '+p.label,q:'Si tu es acceptée : '+p.name,desc:p.why+' '+p.extra,plan:p.id,opts:[['Voir ce que tu vas étudier','open'+p.id],['Comparer les prérequis d’un autre parcours','c']]};}
 let history=[],current='start';
-const step=document.getElementById('step');function render(){const n=nodes[current];document.getElementById('stepLabel').textContent=n.label;document.getElementById('historyLabel').textContent=history.length?'Choix '+(history.length+1):'';const percent=n.plan?100:Math.min(90,history.length*15+10);document.getElementById('bar').style.width=percent+'%';document.getElementById('progress').setAttribute('aria-valuenow',percent);document.getElementById('back').disabled=!history.length;step.replaceChildren();let h=document.createElement('h3');h.textContent=n.q;step.append(h);let p=document.createElement('p');p.textContent=n.desc;step.append(p);if(n.plan){const r=document.createElement('p');r.className='result';r.style.marginTop='16px';r.textContent='La suite à préparer : obtenir une licence de droit, puis poursuivre en master. Consulte la fiche pour connaître les étapes, la durée et les conditions propres à ce parcours.';step.append(r)}let opt=document.createElement('div');opt.className='options';for(const [label,target] of n.opts){let b=document.createElement('button');b.className='choice';b.textContent=label+' →';b.onclick=()=>{if(target.startsWith('open')){showPlan(target.slice(4),true);return}if(target==='start'){history=[];current='start'}else{history.push(current);current=target}render();step.querySelector('h3').setAttribute('tabindex','-1');step.querySelector('h3').focus({preventScroll:true})};opt.append(b)}step.append(opt);}
+const step=document.getElementById('step');
+function render(){
+  const n=nodes[current];
+  document.getElementById('stepLabel').textContent=n.label;
+  document.getElementById('historyLabel').textContent=history.length?'Choix '+(history.length+1):'';
+  const percent=n.plan?100:Math.min(90,history.length*15+10);
+  document.getElementById('bar').style.width=percent+'%';
+  document.getElementById('progress').setAttribute('aria-valuenow',percent);
+  document.getElementById('back').disabled=!history.length;
+  step.replaceChildren();
+  if(n.requirements){
+    const preparation=document.createElement('div');preparation.className='guide-prerequisites';
+    const title=document.createElement('p');title.className='guide-prerequisites-label';title.textContent='Les prérequis à préparer';
+    const list=document.createElement('ul');for(const text of n.requirements){const item=document.createElement('li');item.textContent=text;list.append(item)}
+    preparation.append(title,list);step.append(preparation);
+  }
+  const h=document.createElement('h3');h.textContent=n.q;step.append(h);
+  const p=document.createElement('p');p.textContent=n.desc;step.append(p);
+  if(n.source){const source=document.createElement('a');source.className='guide-source';source.href=n.source;source.target='_blank';source.rel='noopener';source.textContent='Lire les conditions et attendus publiés ↗';step.append(source)}
+  if(n.plan){const r=document.createElement('p');r.className='result';r.style.marginTop='16px';r.textContent='La suite à préparer : obtenir une licence de droit, puis poursuivre en master. Consulte la fiche pour connaître les étapes, la durée et les conditions propres à ce parcours.';step.append(r)}
+  const opt=document.createElement('div');opt.className='options'+(n.catalogue?' options-catalogue':'');
+  for(const [label,target,detail] of n.opts){
+    const b=document.createElement('button');b.type='button';b.className='choice'+(n.prerequisite&&target.startsWith('check_')?' choice-uncertain':'');b.textContent=label+' →';
+    if(detail){const explanation=document.createElement('small');explanation.textContent=detail;b.append(explanation)}
+    b.onclick=()=>{if(target.startsWith('open')){showPlan(target.slice(4),true);return}if(target==='start'){history=[];current='start'}else{history.push(current);current=target}render();step.querySelector('h3').setAttribute('tabindex','-1');step.querySelector('h3').focus({preventScroll:true})};
+    opt.append(b);
+  }
+  step.append(opt);
+}
 document.getElementById('back').onclick=()=>{if(history.length){current=history.pop();render()}};document.getElementById('reset').onclick=()=>{history=[];current='start';render()};render();
 const tasks=['Évaluer mon niveau d’anglais, d’espagnol et de chinois.','Mettre en place une routine de travail et demander de l’aide si nécessaire.','Choisir mes spécialités de première : HGGSP, SES, HLP.','Vérifier la continuité du chinois et des autres langues au lycée.','Préparer mes objectifs linguistiques et scolaires pour la terminale.','Comparer les frais, transports et conditions des formations.','Déposer en 2029 plusieurs vœux Parcoursup, ambitieux et de sécurité.'];let checks=[];try{checks=JSON.parse(localStorage.getItem('orientation-checks-v1')||'[]');if(!Array.isArray(checks))checks=[]}catch{}const checkEl=document.getElementById('checks');function drawChecks(){checkEl.replaceChildren();tasks.forEach((task,i)=>{const label=document.createElement('label');label.className='check';const input=document.createElement('input');input.type='checkbox';input.checked=!!checks[i];input.onchange=()=>{checks[i]=input.checked;save();updateCount()};const s=document.createElement('span');s.textContent=task;label.append(input,s);checkEl.append(label)});updateCount()}function updateCount(){document.getElementById('count').textContent=tasks.filter((_,i)=>checks[i]).length+' / '+tasks.length}function save(){try{localStorage.setItem('orientation-checks-v1',JSON.stringify(checks))}catch{}}document.getElementById('clearChecks').onclick=()=>{checks=[];save();drawChecks()};drawChecks();
 </script>

@@ -9,7 +9,7 @@ Guide interactif d’orientation vers les études de droit international, en fra
 - Comparaison de quatre lycées regroupés par lieu de vie : « Chez ta mère » (Galilée et Notre-Dame-de-la-Compassion) et « Chez ton père » (Ferney / Saint-Genis et Jeanne-d’Arc Gex/Cessy). Chaque fiche présente les avantages pour préparer le droit, les inconvénients et points à vérifier, puis un conseil concret de préparation à la licence.
 - Estimations de cours particuliers de langues en visio : prix par heure, budgets sur 4 et 30 semaines, totaux pour deux ou trois langues et frais de plateforme explicités.
 - Résultats collectifs du bac 2025, frais annuels datés, admissions et sources officielles. Les compétences à préparer sont expliquées : rédaction, analyse, argumentation, langues et autonomie.
-- Parcours universitaire selon les niveaux linguistiques et propositions d’admission.
+- Guide universitaire : choix initial de la combinaison licence + langues ou droit étranger, avec son utilité ; universités correspondantes ; prérequis de chaque plan avec Oui / Non / Je ne sais pas encore ; études et suites après admission.
 - Fiches des plans A, B, C et D et option Paris-Saclay. Le plan C3 détaille l’UCLy Annecy : licence seule, DU Common Law et DU franco-suisse ; le guide comporte les conditions et les branches correspondantes.
 - Comparaison des cursus et des frais annuels datés, tarifs des lycées privés, calendrier, checklist locale et impression PDF.
 
@@ -28,6 +28,18 @@ La fiche Jeanne-d’Arc comporte une explication visible de New Horizons : optio
 Le module de conversation IA a été retiré du site public, avec son interface, son script, ses styles et l’adresse du relais. La page n’appelle plus ce service et ne demande plus de code familial. Le grand titre « Ton avenir dans le droit commence ici » a également été supprimé.
 
 Les anciens fichiers `coach.js`, `coach.css`, `coach-shell.html` et `worker/` restent dans le dépôt à titre historique ; ils ne sont ni chargés ni publiés par le site. Leur présence ne signifie pas que la conversation est encore accessible depuis la page.
+
+## Guide des licences
+
+Les deux liens « Voir les licences à préparer » et « Mes prochaines étapes » sous la conclusion des lycées ont été retirés. La navigation principale reste disponible.
+
+Le questionnaire commence par les envies de l’élève : droit + anglais/espagnol, droit anglais/américain, droit + chinois, complément franco-suisse ou droit classique avec langues en complément. Chaque carte explique ce que le complément apporte. Les réponses mènent aux cursus correspondants ; la voie chinoise présente Grenoble débutant en premier et Saclay comme option sous conditions. « Je ne sais pas encore » propose de choisir entre les langues, le droit d’autres pays ou la découverte du droit.
+
+L’entrée de chaque plan universitaire est ensuite une question sur les prérequis : Assas–ISIT, Nanterre, USMB, Grenoble, UCLy (et ses trois cursus), licence classique et option Saclay. « Oui » mène au contenu du parcours ; « Non » mène à une autre question de prérequis ou à une préparation adaptée. « Je ne sais pas encore » propose un bilan ciblé avec les professeurs et permet de revenir à la même question. Les boutons des variantes UCLy pointent eux aussi vers les prérequis, sans passer directement à un résultat.
+
+Les conditions publiées sont distinguées des repères conseillés : l’USMB demande B2 minimum en anglais et espagnol et indique français C1 ; Nanterre demande un très bon anglais et français, sans seuil B2/C1 chiffré publié. Pour UCLy Common Law, B2 anglais et moyenne d’anglais ≥15/20 sont deux conditions séparées. La licence UCLy seule et le DU franco-suisse indiquent français B2, sans seuil anglais B2 publié. Grenoble débutant ajoute une question sur l’année supplémentaire. Une réponse négative sur les bases générales du droit propose des aides et ne vaut pas interdiction de candidater.
+
+Les repères de la session 2026 sont reliés aux fiches officielles et restent à confirmer en 2029. La réponse « Oui » exprime un objectif de préparation, jamais une décision d’admission.
 
 ## Publication
 
