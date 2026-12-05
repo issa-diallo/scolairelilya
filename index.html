@@ -11,8 +11,12 @@
 @media(max-width:720px){.coach{padding:18px}.coach-head{display:block}.coach-phase{display:inline-block;margin:0 0 12px}.coach-message{max-width:96%;padding:14px}.coach-unlock-row{flex-direction:column}.coach-thread{max-height:530px}.coach-tools{column-gap:16px}.coach-bilan{padding:17px}}
 @media print{.coach{box-shadow:none;padding:0;border:0}.coach-head,.coach-intro,.coach-disclosure,.coach-thread,.coach-form,.coach-tools,.coach-unlock,.coach-setup,.coach-suggestions,.coach-status,.coach-privacy{display:none!important}.coach-bilan{background:white;border:0;padding:0}body[data-print-coach] main>*{display:none!important}body[data-print-coach] main>#lycee{display:block!important}body[data-print-coach] #lycee>*:not(#coach){display:none!important}body[data-print-coach] .coach-bilan{display:block!important}body[data-print-coach] .footer{display:none!important}#coach-bilan-text{font-size:11pt}}
 
+/* Les lecteurs YouTube se chargent uniquement après un clic. */
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}.video-card{display:flex;flex-direction:column;min-width:0;padding:0;overflow:hidden}.video-copy{padding:21px 22px 18px;flex:1}.video-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.video-duration{font-size:.8rem;font-weight:750;color:var(--rose)}.video-copy h3{font-size:1.15rem}.video-copy p{font-size:.9rem;color:var(--muted)}.video-stage{position:relative;aspect-ratio:16/9;min-height:200px;background:linear-gradient(145deg,#eee7fa,#fbe7f0);overflow:hidden}.video-launch{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;width:100%;height:100%;padding:20px;border:0;background:transparent;color:#fff}.video-launch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.video-launch:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#30213c18,#30213c82)}.video-play,.video-launch-label{position:relative;z-index:1}.video-play{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;color:var(--plum);box-shadow:0 6px 24px #30213c33;transition:transform .18s}.video-play svg{width:24px;height:24px;margin-left:4px;fill:currentColor}.video-launch-label{font-size:.9rem;font-weight:750;background:#30213ce6;padding:7px 14px;border-radius:99px}.video-launch:hover .video-play{transform:scale(1.08)}.video-launch:focus-visible{outline-offset:-5px;outline-color:#fff;z-index:1}.video-stage iframe{display:block;width:100%;height:100%;position:absolute;inset:0;border:0}.video-footer{padding:15px 22px 18px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.video-footer a{font-size:.87rem;font-weight:700;min-height:30px;display:inline-flex;align-items:center}.video-footer .mini{font-size:.76rem}.video-reflection{margin-top:20px;padding:17px 20px;border-radius:17px;background:var(--mint);font-size:.92rem}.video-grid .video-card:nth-child(2) .chip{background:var(--pink)}.video-grid .video-card:nth-child(3) .chip{background:var(--mint)}
+@media(max-width:720px){.video-grid{grid-template-columns:1fr;gap:18px}.video-copy{padding:18px}.video-footer{padding:14px 18px}.navlinks a.video-nav{display:inline-flex}.navlinks{gap:10px}.brand{font-size:.9rem}}
+@media print{.video-stage{display:none}.video-grid{grid-template-columns:1fr 1fr;gap:12px}.video-card{break-inside:avoid}.video-copy,.video-footer{padding:12px}.video-footer .mini{display:none}.video-reflection{background:none;border:1px solid #ccc}}
 </style></head><body>
-<nav class="nav"><div class="wrap"><span class="brand">✦ Mon cap international</span><div class="navlinks"><a href="#lycee">Mon lycée</a><a href="#guide">Mon parcours</a><a href="#formations">Les formations</a><a href="#calendrier">Calendrier</a><a href="#checklist">Mes étapes</a></div></div></nav>
+<nav class="nav"><div class="wrap"><span class="brand">✦ Mon cap international</span><div class="navlinks"><a href="#lycee">Mon lycée</a><a href="#guide">Mon parcours</a><a href="#formations">Les formations</a><a class="video-nav" href="#videos">Vidéos</a><a href="#calendrier">Calendrier</a><a href="#checklist">Mes étapes</a></div></div></nav>
 <main><header class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Mon avenir • 2027–2035</div><h1>Un rêve.<br>Plusieurs <em>chemins.</em></h1><p class="lead">Tu veux devenir juriste internationale ? Découvre les études qui peuvent t'y conduire, même si tu débutes en chinois. Avance à ton rythme, étape par étape.</p><div class="actions"><a class="btn" href="#lycee">Préparer mon lycée →</a><a class="btn secondary" href="#guide">Explorer les licences</a></div></div><div class="card heroCard"><span class="chip">Ton objectif</span><div class="big">⚖ Juriste internationale</div><p>Le droit, les langues et une ouverture sur le monde.</p><div class="mini">Licence de droit → Master → éventuellement LL.M. en Asie</div><div style="font-size:1.5rem;letter-spacing:.13em">🇫🇷 🇬🇧 🇪🇸 🇨🇳</div></div></div></header>
 <section class="section wrap" id="langues"><div class="eyebrow">01 • Tes priorités</div><h2>L’anglais d’abord, avec l’espagnol.</h2><p class="lead">Pour ton projet en droit international, travaille <strong>l’anglais en priorité</strong> : il te servira à suivre des cours, lire des documents et échanger avec des personnes de différents pays. Renforce aussi <strong>l’espagnol</strong> pour avoir une deuxième langue solide et préparer les parcours qui associent droit et langues.</p>
 <article class="card" style="margin-top:20px;box-shadow:none;background:#fff8fb" aria-labelledby="chinese-priority-title">
@@ -139,6 +143,34 @@
 
 <section class="section wrap" id="guide"><div class="eyebrow">03 • Tes études après le bac</div><h2>Quelle licence choisir, et quelles autres options prévoir ?</h2><p class="lead">Découvre les formations à envisager selon tes langues et tes envies. Pour chacune, regarde ce que tu étudieras, le niveau à préparer et les autres possibilités si tu n’es pas acceptée.</p><p class="note" style="margin-top:18px"><strong>Aujourd’hui, tu prépares tes choix.</strong> Découvre une formation, puis explore ce que tu pourrais faire si tu es acceptée ou si tu dois choisir un autre parcours. Tu peux revenir en arrière pour comparer.</p><div class="card wizard"><div class="wizardHeader"><span class="chip" id="stepLabel">Point de départ</span><span class="mini" id="historyLabel"></span></div><div class="progress" role="progressbar" aria-label="Progression du guide" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="bar"></span></div><div id="step" class="step" aria-live="polite"></div><div class="wizardFoot"><button class="plain" id="back">← Retour</button><button class="plain" id="reset">Recommencer ↻</button></div></div><p class="mini" style="margin-top:12px">En terminale, prépare plusieurs candidatures pendant la même période. N’attends pas un refus pour demander les autres formations. Les plans A, B, C et D sont des possibilités différentes : le suivant n’est pas forcément plus facile.</p></section>
 <section class="section wrap" id="formations"><div class="eyebrow">04 • Tes quatre plans</div><h2>Qu'est-ce que tu vas vraiment étudier ?</h2><p class="lead">Chaque parcours mène vers le droit international, mais les langues et les spécialités intégrées sont différentes.</p><div class="tabs noPrint" id="tabs" role="tablist" aria-label="Formations"></div><div id="plans"></div></section>
+<section class="section wrap" id="videos" aria-labelledby="videos-title">
+  <div class="eyebrow">Une pause pour te projeter</div>
+  <h2 id="videos-title">À découvrir en vidéo.</h2>
+  <p class="lead">Quatre vidéos à regarder à ton rythme. Lance-les ici ou ouvre-les sur YouTube. Pour les deux extraits courts, le lecteur du site s’arrête au moment indiqué.</p>
+  <div class="video-grid">
+    <article class="card video-card" aria-labelledby="video-title-1">
+      <div class="video-copy"><div class="video-meta"><span class="chip">Vidéo 1</span><span class="video-duration">À ton rythme</span></div><h3 id="video-title-1">Une journée en licence de droit à Assas</h3><p>Un aperçu de la vie étudiante pour t’aider à te projeter.</p></div>
+      <div class="video-stage"><button class="video-launch" type="button" data-video-id="UhJgFtd4AnM" aria-label="Lire la vidéo 1 : Une journée en licence de droit à Assas"><img src="https://i.ytimg.com/vi/UhJgFtd4AnM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l15-9z"/></svg></span><span class="video-launch-label">Regarder ici</span></button></div>
+      <div class="video-footer"><a href="https://www.youtube.com/watch?v=UhJgFtd4AnM" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir la vidéo 1 sur YouTube, nouvel onglet">Ouvrir sur YouTube ↗</a><span class="mini">Si le lecteur ne s’affiche pas</span></div>
+    </article>
+    <article class="card video-card" aria-labelledby="video-title-2">
+      <div class="video-copy"><div class="video-meta"><span class="chip">Vidéo 2</span><span class="video-duration">1 min 15 maximum</span></div><h3 id="video-title-2">Vidéo 2 · Le début à regarder</h3><p>Regarde de <strong>0:00 à 1:15</strong>. L’extrait s’arrête ensuite dans ce lecteur.</p></div>
+      <div class="video-stage"><button class="video-launch" type="button" data-video-id="9ZbDaOTa3SE" data-video-end="75" aria-label="Lire les 1 minute 15 premières secondes de la vidéo 2"><img src="https://i.ytimg.com/vi/9ZbDaOTa3SE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l15-9z"/></svg></span><span class="video-launch-label">Regarder l’extrait · 1:15</span></button></div>
+      <div class="video-footer"><a href="https://www.youtube.com/watch?v=9ZbDaOTa3SE" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir la vidéo 2 sur YouTube, nouvel onglet">Ouvrir sur YouTube ↗</a><span class="mini">Sur YouTube : arrête-toi à 1:15</span></div>
+    </article>
+    <article class="card video-card" aria-labelledby="video-title-3">
+      <div class="video-copy"><div class="video-meta"><span class="chip">Vidéo 3</span><span class="video-duration">1 min maximum</span></div><h3 id="video-title-3">Vidéo 3 · La première minute</h3><p>Regarde de <strong>0:00 à 1:00</strong>. L’extrait s’arrête ensuite dans ce lecteur.</p></div>
+      <div class="video-stage"><button class="video-launch" type="button" data-video-id="fvSqkGXch4E" data-video-end="60" aria-label="Lire la première minute de la vidéo 3"><img src="https://i.ytimg.com/vi/fvSqkGXch4E/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l15-9z"/></svg></span><span class="video-launch-label">Regarder l’extrait · 1:00</span></button></div>
+      <div class="video-footer"><a href="https://www.youtube.com/watch?v=fvSqkGXch4E" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir la vidéo 3 sur YouTube, nouvel onglet">Ouvrir sur YouTube ↗</a><span class="mini">Sur YouTube : arrête-toi à 1:00</span></div>
+    </article>
+    <article class="card video-card" aria-labelledby="video-title-4">
+      <div class="video-copy"><div class="video-meta"><span class="chip">Vidéo 4</span><span class="video-duration">À ton rythme</span></div><h3 id="video-title-4">Vidéo 4 · À explorer</h3><p>Prends le temps de regarder, puis note ce que tu en retiens.</p></div>
+      <div class="video-stage"><button class="video-launch" type="button" data-video-id="KxkGm1WvVgU" aria-label="Lire la vidéo 4"><img src="https://i.ytimg.com/vi/KxkGm1WvVgU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3v18l15-9z"/></svg></span><span class="video-launch-label">Regarder ici</span></button></div>
+      <div class="video-footer"><a href="https://www.youtube.com/watch?v=KxkGm1WvVgU" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir la vidéo 4 sur YouTube, nouvel onglet">Ouvrir sur YouTube ↗</a><span class="mini">Si le lecteur ne s’affiche pas</span></div>
+    </article>
+  </div>
+  <p class="video-reflection"><strong>Après une vidéo, pose-toi deux questions :</strong> qu’est-ce qui me donne envie ? Et qu’est-ce que j’aimerais mieux comprendre avant de choisir ?</p>
+</section>
 <section class="section wrap" id="comparaison"><div class="eyebrow">05 • Comparer</div><h2>Choisis en connaissance de cause.</h2><div class="tableWrap"><table><thead><tr><th>Formation</th><th>Langues à l'entrée</th><th>Places 2026</th><th>Durée</th><th>Ce que tu ajoutes</th></tr></thead><tbody><tr><td>A · Assas-ISIT</td><td>Anglais B2 + espagnol B1</td><td>35</td><td>5 ans, licence en 3 ans</td><td>Chinois</td></tr><tr><td>B · Nanterre Common Law</td><td>Anglais très solide, vise B2/C1</td><td>115</td><td>3 ans</td><td>Chinois, espagnol, traduction</td></tr><tr><td>C1 · Annecy droit + LEA</td><td>Anglais et espagnol B2 visés</td><td>15</td><td>3 ans</td><td>Chinois</td></tr><tr><td>C2 · Grenoble droit + LEA</td><td>Très bon anglais, chinois débutant possible</td><td>36 + 36*</td><td>3 ou 4 ans</td><td>Selon la combinaison linguistique</td></tr><tr><td>D · Licence classique</td><td>Pas de chinois exigé</td><td>Variable</td><td>3 ans</td><td>Langues, DU, stages</td></tr><tr><td>Bonus · Saclay</td><td>Anglais et chinois B2</td><td>15</td><td>3 ans</td><td>Espagnol, traduction juridique</td></tr></tbody></table></div><p class="mini" style="margin-top:10px">* Capacités indicatives 2026 des parcours JTA et DAPI, toutes langues confondues, à reconfirmer. Elles ne correspondent pas à des places réservées aux débutants. Les places ne sont pas un taux d'admission.</p></section>
 <section class="section wrap" id="calendrier"><div class="eyebrow">06 • Les grandes étapes</div><h2>Ton cap jusqu'au master.</h2><div class="timeline">
 <div class="milestone"><div class="year">2027–28</div><div class="line"></div><article class="card"><h3>Première</h3><p>HGGSP, SES et HLP. Renforce les langues et ta méthode de travail dans un environnement favorable.</p></article></div>
@@ -312,5 +344,34 @@ const tasks=['Évaluer mon niveau d’anglais, d’espagnol et de chinois.','Met
   updateControls();
 })();
 
+</script>
+<script>
+(() => {
+  let activeVideo = null;
+  document.querySelectorAll('.video-launch').forEach(button => {
+    button.addEventListener('click', () => {
+      const videoId = button.dataset.videoId;
+      if (!/^[A-Za-z0-9_-]{11}$/.test(videoId || '')) return;
+      const stage = button.parentElement;
+      if (activeVideo) activeVideo.stage.replaceChildren(activeVideo.button);
+      const url = new URL('https://www.youtube-nocookie.com/embed/' + videoId);
+      url.searchParams.set('autoplay', '1');
+      url.searchParams.set('playsinline', '1');
+      url.searchParams.set('hl', 'fr');
+      url.searchParams.set('rel', '0');
+      const end = Number(button.dataset.videoEnd);
+      if (Number.isInteger(end) && end > 0) url.searchParams.set('end', String(end));
+      const player = document.createElement('iframe');
+      player.src = url.href;
+      player.title = button.getAttribute('aria-label');
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      stage.replaceChildren(player);
+      activeVideo = { stage, button };
+      player.focus({ preventScroll: true });
+    });
+  });
+})();
 </script>
 </body></html>
