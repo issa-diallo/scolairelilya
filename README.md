@@ -14,11 +14,13 @@ Guide interactif d’orientation vers les études de droit international, en fra
 
 Les offres et capacités de référence 2026 doivent être actualisées avant les candidatures. Aucun lycée ou parent n’est désigné d’avance comme la meilleure option.
 
-## Activer Mistral
+## Conversation Mistral
 
 Le frontend reste un fichier HTML autonome sur GitHub Pages. L’IA passe par un **Cloudflare Worker protégé**. La clé Mistral se renseigne dans les secrets du Worker, jamais dans le dépôt ou le navigateur.
 
-**[Lire les étapes d’activation](worker/README.md)** : le Worker est déployé à `https://scolairelilya-coach.issa-djehon.workers.dev` et son adresse est renseignée dans `index.html`. Il reste à ajouter les secrets `MISTRAL_API_KEY` et `FAMILY_ACCESS_CODE` dans Cloudflare, puis à vérifier une courte conversation réelle.
+**Activée le 5 décembre 2026.** Le Worker est déployé à `https://scolairelilya-coach.issa-djehon.workers.dev` et son adresse est renseignée dans `index.html`. Les secrets `MISTRAL_API_KEY` et `FAMILY_ACCESS_CODE` sont enregistrés dans Cloudflare. Une conversation réelle sur un exemple fictif, sa relance et son bilan ont été vérifiés depuis le site public.
+
+Dans **Mon lycée**, saisir le code familial, puis commencer la conversation. La clé API Mistral ne doit jamais être saisie sur le site. **[Configuration et maintenance](worker/README.md)**.
 
 Sans configuration complète, le serveur refuse les conversations. `/health` indique la présence des réglages nécessaires ; il ne valide pas la clé auprès de Mistral. Le serveur a été installé directement dans Cloudflare : un changement de code serveur sur GitHub doit être redéployé séparément.
 
@@ -43,4 +45,4 @@ node --test worker/worker.test.mjs
 node worker/build.mjs
 ```
 
-Ces tests utilisent un fournisseur simulé. Le premier essai réel de Mistral nécessite une clé valide et le relais activé.
+Ces tests utilisent un fournisseur simulé et des serveurs HTTP locaux pour vérifier le refus des redirections. Ils ne consomment aucun crédit Mistral. Une courte conversation réelle complète cette vérification après un changement du modèle ou du contrat de réponse.

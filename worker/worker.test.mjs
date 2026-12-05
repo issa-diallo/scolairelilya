@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
 import {createWorker, FIRST_QUESTION} from './worker.mjs';
 
 const ORIGIN = 'https://issa-diallo.github.io';
@@ -130,7 +131,7 @@ test('invalid input, forged roles, model overrides and excessive context never r
   assert.equal(calls, 0);
 });
 
-test('only server secrets and server-owned settings are used upstream', async () => {
+test('upstream request uses server-owned settings and the strict reply contract', async () => {
   let sent;
   const worker = createWorker({fetchImpl: async (url, init) => {sent = {url, init, body: JSON.parse(init.body)}; return providerReply();}});
   const response = await worker.fetch(request(), environment());
@@ -146,8 +147,45 @@ test('only server secrets and server-owned settings are used upstream', async ()
   assert.equal(sent.body.messages[2].content, payload.messages[0].content);
   assert(!sent.init.body.includes(API_KEY));
   assert(!sent.init.body.includes(CODE));
-  assert.deepEqual(sent.body.response_format, {type: 'json_object'});
+  assert.equal(sent.body.response_format.type, 'json_schema');
+  assert.equal(sent.body.response_format.json_schema.strict, true);
+  const schema = sent.body.response_format.json_schema.schema;
+  assert.deepEqual(schema.required, ['message', 'suggestedReplies', 'phase']);
+  assert.equal(schema.additionalProperties, false);
+  assert.equal(schema.properties.message.type, 'string');
+  assert.equal(schema.properties.suggestedReplies.items.type, 'string');
+  assert.deepEqual(schema.properties.phase.enum, ['decouverte', 'aide', 'methode', 'langues', 'choix', 'synthese']);
+  assert.equal(sent.body.reasoning_effort, 'none');
   assert.equal(sent.body.max_tokens, 850);
+});
+
+test('chunked final text is parsed while thinking blocks remain private', async () => {
+  const rawJSON = JSON.stringify(answer);
+  const worker = createWorker({fetchImpl: async () => new Response(JSON.stringify({choices: [{
+    message: {content: [
+      {type: 'thinking', thinking: [{type: 'text', text: 'Private reasoning that must not be returned.'}]},
+      {type: 'text', text: rawJSON.slice(0, 20)},
+      {type: 'text', text: rawJSON.slice(20)}
+    ]},
+    finish_reason: 'stop'
+  }]}), {status: 200})});
+  const response = await worker.fetch(request(), environment());
+  assert.equal(response.status, 200);
+  const reply = await response.json();
+  assert.deepEqual(reply, answer);
+  assert(!JSON.stringify(reply).includes('Private reasoning'));
+});
+
+test('chunked responses without final text are rejected safely', async () => {
+  const worker = createWorker({fetchImpl: async () => new Response(JSON.stringify({choices: [{
+    message: {content: [{type: 'thinking', thinking: [{type: 'text', text: 'No final answer.'}]}]},
+    finish_reason: 'stop'
+  }]}), {status: 200})});
+  const response = await worker.fetch(request(), environment());
+  assert.equal(response.status, 502);
+  const reply = await response.json();
+  assert.equal(reply.error.code, 'invalid_reply');
+  assert(!JSON.stringify(reply).includes('No final answer'));
 });
 
 test('summary is a server-side instruction with a bounded token allowance', async () => {
@@ -157,6 +195,9 @@ test('summary is a server-side instruction with a bounded token allowance', asyn
   const response = await worker.fetch(request({...payload, action: 'summary'}), environment());
   assert.equal(response.status, 200);
   assert.match(sent.messages[0].content, /La demande actuelle est une synthèse/);
+  assert.equal(sent.response_format.type, 'json_schema');
+  assert.equal(sent.response_format.json_schema.strict, true);
+  assert.deepEqual(sent.response_format.json_schema.schema.properties.phase.enum, ['synthese']);
   assert.equal(sent.max_tokens, 1400);
   const incorrectPhase = createWorker({fetchImpl: async () => providerReply(answer)});
   assert.equal((await incorrectPhase.fetch(request({...payload, action:'summary'}), environment())).status, 502);
@@ -171,6 +212,45 @@ test('provider errors never expose raw bodies or credentials', async () => {
   const raw = await response.text();
   assert(!raw.includes(API_KEY));
   assert(!raw.includes(CODE));
+});
+
+test('upstream redirects are not followed and credentials never reach the destination', async t => {
+  let initialRequests = 0;
+  let destinationRequests = 0;
+  let destinationSawAuthorization = false;
+  const server = createServer((incoming, outgoing) => {
+    if (incoming.url === '/initial') {
+      initialRequests++;
+      outgoing.writeHead(302, {Location: '/redirect-destination'});
+      outgoing.end();
+      return;
+    }
+    destinationRequests++;
+    destinationSawAuthorization = Boolean(incoming.headers.authorization);
+    outgoing.writeHead(200, {'Content-Type': 'application/json'});
+    outgoing.end(JSON.stringify({choices: [{message: {content: JSON.stringify(answer)}, finish_reason: 'stop'}]}));
+  });
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  t.after(() => new Promise(resolve => {server.close(resolve); server.closeAllConnections();}));
+  const port = server.address().port;
+  const worker = createWorker({fetchImpl: async (url, init) => {
+    assert.equal(url, 'https://api.mistral.ai/v1/chat/completions');
+    assert.equal(init.redirect, 'manual');
+    return fetch('http://127.0.0.1:' + port + '/initial', init);
+  }});
+  const response = await worker.fetch(request(), environment());
+  assert.equal(response.status, 502);
+  assert.equal(response.headers.get('Location'), null);
+  const raw = await response.text();
+  assert(!raw.includes(API_KEY));
+  assert(!raw.includes(CODE));
+  assert(!raw.includes('redirect-destination'));
+  assert.equal(initialRequests, 1);
+  assert.equal(destinationRequests, 0);
+  assert.equal(destinationSawAuthorization, false);
 });
 
 test('malformed, HTML and excessive replies are rejected as plain data errors', async () => {

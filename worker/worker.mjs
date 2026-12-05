@@ -150,6 +150,26 @@ function validateReply(raw, action) {
   };
 }
 
+function replyFormat(action) {
+  return {
+    type: 'json_schema',
+    json_schema: {
+      name: 'orientation_reply',
+      strict: true,
+      schema: {
+        type: 'object',
+        properties: {
+          message: {type: 'string'},
+          suggestedReplies: {type: 'array', items: {type: 'string'}},
+          phase: {type: 'string', enum: action === 'summary' ? ['synthese'] : [...PHASES]}
+        },
+        required: ['message', 'suggestedReplies', 'phase'],
+        additionalProperties: false
+      }
+    }
+  };
+}
+
 export function createWorker({fetchImpl = (request, init) => fetch(request, init), timeoutMs = 25000} = {}) {
   return {
     async fetch(request, env) {
@@ -240,13 +260,15 @@ export function createWorker({fetchImpl = (request, init) => fetch(request, init
             body: JSON.stringify({
               model,
               messages: [{role: 'system', content: system}, {role: 'assistant', content: FIRST_QUESTION}, ...messages],
-              response_format: {type: 'json_object'},
+              response_format: replyFormat(action),
+              reasoning_effort: 'none',
               temperature: 0.4,
               max_tokens: action === 'summary' ? 1400 : 850,
               stream: false
             }),
             signal: controller.signal,
-            redirect: 'error'
+            // Manual works with this Workers compatibility date; !ok below rejects every 3xx.
+            redirect: 'manual'
           });
           if (!upstream.ok) {
             await upstream.body?.cancel().catch(() => {});
@@ -259,7 +281,15 @@ export function createWorker({fetchImpl = (request, init) => fetch(request, init
             if (controller.signal.aborted) throw error;
             throw new RequestError(502, 'invalid_reply', 'La réponse n’a pas pu être lue. Réessaie dans un instant.');
           }
-          const content = envelope?.choices?.[0]?.message?.content;
+          const rawContent = envelope?.choices?.[0]?.message?.content;
+          const content = typeof rawContent === 'string'
+            ? rawContent
+            : Array.isArray(rawContent)
+              ? rawContent
+                  .filter(chunk => chunk?.type === 'text' && typeof chunk.text === 'string')
+                  .map(chunk => chunk.text)
+                  .join('')
+              : null;
           if (typeof content !== 'string' || envelope.choices[0].finish_reason === 'length') {
             throw new RequestError(502, 'invalid_reply', 'La réponse est incomplète. Réessaie dans un instant.');
           }

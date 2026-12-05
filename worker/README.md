@@ -2,7 +2,7 @@
 
 Le site public reste sur GitHub Pages. Un petit **Cloudflare Worker** reçoit les messages, vérifie le code familial, puis appelle Mistral avec une clé gardée côté serveur. Aucune base de données n’est nécessaire pour conserver la clé.
 
-**Installation du 5 décembre 2026 :** le Worker est déployé à `https://scolairelilya-coach.issa-djehon.workers.dev`, avec les réglages de `wrangler.jsonc`. Son adresse est reliée au site. Les deux secrets restent à renseigner dans Cloudflare avant le premier essai réel. Le contrôle `/health` a répondu `{"configured":false}`, comme attendu sans secrets.
+**Activation vérifiée le 5 décembre 2026 :** le Worker est déployé à `https://scolairelilya-coach.issa-djehon.workers.dev`, avec les réglages de `wrangler.jsonc`. Son adresse est reliée au site et les deux secrets sont enregistrés dans Cloudflare. Le contrôle `/health` répond `{"configured":true}`. Une courte conversation réelle sur une situation fictive, sa relance et le bilan ont été vérifiés depuis GitHub Pages.
 
 ## Installation actuelle depuis le tableau de bord
 
@@ -96,6 +96,7 @@ Cette version utilise les repères du projet, **sans recherche Internet en direc
 - Limite de 8 requêtes par minute par clé de quota (tentatives par IP et usage familial), appliquée via le binding Cloudflare. En l’absence du binding, les appels payants sont bloqués.
 - Corps limité à 32 Kio, au maximum 40 messages, 1 500 caractères par message et 20 000 caractères de contexte. Le client prépare un bilan avant ces limites.
 - Réponses courtes, nombre de tokens limité, expiration des appels et aucun suivi de redirection vers un autre fournisseur.
+- Format de réponse imposé à Mistral par un schéma JSON strict, puis validé côté serveur. Les réponses en texte simple ou en blocs de texte sont prises en charge ; les blocs de raisonnement ne sont pas affichés.
 - Pas de journalisation applicative des messages, pas de stockage de conversation dans une base de données ou dans le stockage local du navigateur. Les messages sont conservés dans l’onglet pour la durée de l’échange.
 
 **Limite de coût :** le quota natif Cloudflare est approximatif et propre à chaque zone. Il ne constitue pas un plafond financier global. Un code familial divulgué doit être changé, et la consommation doit être suivie dans le compte Mistral. Le tarif dépend du modèle et du volume ; aucune gratuité n’est promise.
@@ -112,6 +113,10 @@ Références : [confidentialité Mistral](https://legal.mistral.ai/terms/privacy
 
 ## Vérification
 
-`npm test` utilise un fournisseur Mistral simulé : authentification, origine, quotas, tailles, rôles, sorties, erreurs et délais sont vérifiés sans clé ni dépense. La qualité réelle des relances et le bon fonctionnement du modèle doivent ensuite être vérifiés avec une conversation courte, une fois la clé activée.
+`npm test` utilise un fournisseur Mistral simulé : authentification, origine, quotas, tailles, rôles, sorties, erreurs et délais sont vérifiés sans clé ni dépense. Un test HTTP local vérifie aussi qu’une redirection n’est pas suivie et que l’en-tête d’authentification n’atteint pas sa destination. La qualité réelle des relances et le bon fonctionnement du modèle se vérifient ensuite avec une courte conversation fictive. Ce contrôle réel a été effectué le 5 décembre 2026.
+
+Le relais utilise `redirect: 'manual'` et refuse toute réponse HTTP hors 2xx. Le mode `redirect: 'error'` n’est pas pris en charge sans drapeau supplémentaire à la date de compatibilité `2026-12-05` : il provoquait un `TypeError` avant l’envoi à Mistral. Source : [gestion des redirections dans Workers](https://developers.cloudflare.com/workers/runtime-apis/request/).
+
+Le contrat de sortie utilise `response_format.type = 'json_schema'`, avec les champs `message`, `suggestedReplies` et `phase`. Pour un bilan, seule la phase `synthese` est acceptée. Source : [sorties structurées Mistral](https://docs.mistral.ai/inference/conversations/structured-output/custom).
 
 Les appels réels utilisent [l’API Chat Completions officielle](https://docs.mistral.ai/api/endpoint/chat). Le modèle par défaut est `mistral-small-latest`, configurable uniquement côté serveur dans `wrangler.jsonc`.
