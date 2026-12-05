@@ -1,0 +1,107 @@
+# Activer la conversation Mistral
+
+Le site public reste sur GitHub Pages. Un petit **Cloudflare Worker** reçoit les messages, vérifie le code familial, puis appelle Mistral avec une clé gardée côté serveur. Aucune base de données n’est nécessaire pour conserver la clé.
+
+**État initial :** le code est prêt, mais la conversation reste inactive tant que le Worker n’est pas déployé, que ses deux secrets ne sont pas renseignés et que son adresse n’est pas reliée au site. Aucun appel Mistral réel n’est possible sans ces étapes.
+
+## 1. Déployer le relais depuis Cloudflare
+
+Dans Cloudflare, ouvrir **Workers & Pages**, créer un **Worker** à partir d’un dépôt GitHub et sélectionner `issa-diallo/scolairelilya`.
+
+| Réglage | Valeur |
+| --- | --- |
+| Nom du Worker | `scolairelilya-coach` |
+| Branche de production | `main` |
+| Dossier racine / Root directory | `worker` |
+| Commande de build | `npm run build` |
+| Commande de déploiement | `npx wrangler deploy` |
+
+Lancer le déploiement. Le fichier `wrangler.jsonc` configure l’API, le modèle et la limitation des appels. Le nom choisi dans Cloudflare doit correspondre à celui du fichier de configuration.
+
+Source : [configuration officielle Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
+
+## 2. Renseigner les deux secrets
+
+Ouvrir le Worker, puis **Settings → Variables and Secrets → Add**. Choisir le type **Secret**, et non une variable publique ou une variable de build.
+
+| Nom exact | Contenu à saisir dans Cloudflare uniquement |
+| --- | --- |
+| `MISTRAL_API_KEY` | La clé du compte Mistral |
+| `FAMILY_ACCESS_CODE` | Un code familial long et aléatoire, de 16 à 128 caractères, sans accents ni espace au début ou à la fin |
+
+Enregistrer et déployer. Transmettre uniquement le **code familial** aux personnes autorisées à utiliser l’assistant. Ce code protège l’usage ; la clé Mistral ne doit jamais être fournie à l’élève ni saisie dans GitHub Pages.
+
+Le code familial doit être difficile à deviner : éviter noms, dates de naissance et mots courts. Un gestionnaire de mots de passe peut en générer un de 24 caractères ou plus.
+
+Ne mettre aucun secret dans `index.html`, `wrangler.jsonc`, un commit GitHub, une capture d’écran ou le chat. Les variables de build et les secrets d’exécution sont différents : la clé Mistral appartient aux **secrets d’exécution du Worker**.
+
+Source : [ajouter un secret Cloudflare](https://developers.cloudflare.com/workers/configuration/secrets/).
+
+## 3. Relier le site public
+
+Cloudflare affiche l’adresse HTTPS du Worker. Son chemin `/health` doit afficher `{"configured":true}` ; cela vérifie la présence de la configuration, pas la validité de la clé chez Mistral.
+
+Dans `index.html`, renseigner l’adresse publique à cet emplacement :
+
+```html
+<meta name="coach-api-base" content="">
+```
+
+La valeur doit être **l’origine HTTPS du Worker, sans chemin**, telle qu’affichée par Cloudflare. Ne jamais mettre une clé ou le code familial dans cette balise. Cette URL n’est pas secrète.
+
+Le commit déclenche le déploiement GitHub Pages. La section **Mon lycée** affichera alors le champ du code familial. Le premier message permettra de vérifier la connexion réelle à Mistral.
+
+## Variante en ligne de commande
+
+Depuis un clone du dépôt, avec Node.js 20 ou plus :
+
+```bash
+cd worker
+npm install
+npm test
+npx wrangler login
+npm run deploy
+npx wrangler secret put MISTRAL_API_KEY
+npx wrangler secret put FAMILY_ACCESS_CODE
+```
+
+Les commandes `secret put` demandent les valeurs de manière interactive. Ne pas ajouter les valeurs dans la commande ou dans l’historique du terminal. `npm run build` produit `dist/worker.mjs`, qui contient le code et le prompt mais aucun secret.
+
+## Comportement de l’assistant
+
+Le prompt est dans [coach-prompt.mjs](./coach-prompt.mjs). Il demande un ton direct, simple et respectueux, une question à la fois, puis des relances adaptées.
+
+Lorsqu’une élève dit « j’ai une application » ou « j’ai compris la vidéo », l’assistant demande un exemple, une reformulation ou un petit exercice différent sans correction. Il distingue la réponse obtenue de la compréhension réelle. Il reconnaît aussi qu’un outil numérique peut être une aide efficace et qu’un élève peut travailler en autonomie.
+
+Les aides de chaque parent sont examinées avec les mêmes critères. Aucune préférence pour un parent ou un lycée n’est imposée. L’assistant distingue aide confirmée, aide envisagée et information inconnue. Le bilan explique les manques, les solutions possibles, les conséquences conditionnelles et les prochaines démarches.
+
+Cette version utilise les repères du projet, **sans recherche Internet en direct**. Elle ne doit pas inventer des conditions d’admission ou prétendre avoir consulté une source. Les fiches sourcées du site restent disponibles pour les vérifications.
+
+## Protections prévues
+
+- Clé Mistral en secret serveur, jamais dans le navigateur ou le dépôt.
+- Code familial requis pour chaque appel ; comparaison sur empreintes de longueur fixe.
+- Origine du navigateur limitée à `https://issa-diallo.github.io`. Le contrôle d’origine complète le code familial ; il ne le remplace pas.
+- Modèle, URL Mistral, prompt et plafond de réponse fixés côté serveur. Le visiteur ne peut pas les choisir dans la requête.
+- Limite de 8 requêtes par minute par clé de quota (tentatives par IP et usage familial), appliquée via le binding Cloudflare. En l’absence du binding, les appels payants sont bloqués.
+- Corps limité à 32 Kio, au maximum 40 messages, 1 500 caractères par message et 20 000 caractères de contexte. Le client prépare un bilan avant ces limites.
+- Réponses courtes, nombre de tokens limité, expiration des appels et aucun suivi de redirection vers un autre fournisseur.
+- Pas de journalisation applicative des messages, pas de stockage de conversation dans une base de données ou dans le stockage local du navigateur. Les messages sont conservés dans l’onglet pour la durée de l’échange.
+
+**Limite de coût :** le quota natif Cloudflare est approximatif et propre à chaque zone. Il ne constitue pas un plafond financier global. Un code familial divulgué doit être changé, et la consommation doit être suivie dans le compte Mistral. Le tarif dépend du modèle et du volume ; aucune gratuité n’est promise.
+
+Source : [limites de débit Cloudflare](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
+
+## Données et mineurs
+
+Les messages passent par le relais et sont transmis à Mistral. L’interface l’indique avant l’échange. Elle demande d’éviter noms complets, coordonnées et détails intimes. Les personnes autorisées utilisent un code familial ; le site ne publie pas leurs réponses.
+
+Le bouton « Effacer et quitter » efface l’échange de l’onglet. Il ne supprime pas d’éventuelles données conservées par les fournisseurs. Vérifier les réglages de confidentialité et de réutilisation des données du compte Mistral avant l’usage familial. Ne pas promettre « zéro conservation » sans activation effective du dispositif correspondant chez Mistral.
+
+Références : [confidentialité Mistral](https://legal.mistral.ai/terms/privacy-policy/), [Zero Data Retention](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention), [usage par les mineurs](https://help.mistral.ai/en/articles/347631-can-children-use-mistral-products-and-services).
+
+## Vérification
+
+`npm test` utilise un fournisseur Mistral simulé : authentification, origine, quotas, tailles, rôles, sorties, erreurs et délais sont vérifiés sans clé ni dépense. La qualité réelle des relances et le bon fonctionnement du modèle doivent ensuite être vérifiés avec une conversation courte, une fois la clé activée.
+
+Les appels réels utilisent [l’API Chat Completions officielle](https://docs.mistral.ai/api/endpoint/chat). Le modèle par défaut est `mistral-small-latest`, configurable uniquement côté serveur dans `wrangler.jsonc`.

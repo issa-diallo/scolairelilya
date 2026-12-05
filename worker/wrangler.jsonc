@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "scolairelilya-coach",
+  "main": "dist/worker.mjs",
+  "compatibility_date": "2026-12-05",
+  "workers_dev": true,
+  "observability": {"enabled": false},
+  "vars": {
+    "ALLOWED_ORIGIN": "https://issa-diallo.github.io",
+    "MISTRAL_MODEL": "mistral-small-latest"
+  },
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "7042026",
+      "simple": {"limit": 8, "period": 60}
+    }
+  ]
+}

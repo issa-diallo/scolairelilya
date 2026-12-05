@@ -1,0 +1,4 @@
+# EXEMPLES VIDES : ne jamais mettre une vraie clé dans ce fichier suivi par Git.
+# Pour le développement local seulement, copier dans .dev.vars (ignoré par Git).
+MISTRAL_API_KEY=
+FAMILY_ACCESS_CODE=
