@@ -23,6 +23,10 @@
 
 .options-catalogue{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.options-catalogue .choice{padding:18px;line-height:1.4}.options-catalogue .choice small{margin-top:9px;font-size:.86rem;line-height:1.5}.options-catalogue .choice:last-child{background:#f7f3fa}
 @media(max-width:720px){.options-catalogue{grid-template-columns:1fr}.options-catalogue .choice{padding:15px}}
+
+/* Des diplômes concrets, leurs prérequis et leur utilité avant de choisir. */
+.step{scroll-margin-top:88px}.licence-catalogue{margin-top:22px}.catalogue-intro{padding:15px 17px;border-radius:15px;background:#f3eefb;font-size:.88rem}.catalogue-intro p+p{margin-top:8px}.catalogue-tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}.catalogue-filter{border:1px solid var(--line);border-radius:99px;background:white;color:var(--plum);padding:9px 13px;font-size:.84rem;font-weight:700;min-height:42px}.catalogue-filter[aria-pressed=true]{background:var(--plum);color:white;border-color:var(--plum)}.catalogue-count{margin-bottom:14px}.catalogue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.licence-card{display:flex;flex-direction:column;min-width:0;padding:21px;border:1px solid var(--line);border-radius:20px;background:#fff}.licence-card[hidden]{display:none}.licence-card .chip{align-self:flex-start;max-width:100%;border-radius:12px}.licence-card h4{font-size:1.13rem;line-height:1.35;letter-spacing:-.02em;margin:12px 0 6px}.licence-institution{font-weight:750;color:var(--plum);font-size:.87rem}.licence-degree{font-size:.78rem;color:var(--muted);margin:5px 0 0}.licence-requirements{background:#f4effa;border:1px solid #e5daef;border-radius:14px;padding:13px 15px;margin-top:16px}.licence-requirements h5{font-size:.82rem;margin:0 0 8px;color:var(--plum)}.licence-requirements ul{margin:0;padding-left:17px;font-size:.87rem;font-weight:650}.licence-requirements li+li{margin-top:5px}.licence-requirements p{margin-top:9px;font-size:.79rem;color:var(--muted)}.licence-about{margin:15px 0 0;font-size:.88rem}.licence-about dt{font-weight:800;margin:12px 0 4px}.licence-about dt:first-child{margin-top:0}.licence-about dd{margin:0;color:var(--muted)}.licence-actions{margin-top:auto;padding-top:18px}.licence-actions .btn{width:100%;padding:11px 12px;font-size:.87rem}.licence-sources{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:11px}.licence-sources a{font-size:.73rem}.catalogue-help{margin:0 0 16px}.catalogue-help .plain{font-size:.88rem}.licence-card[data-group=business] .licence-requirements{background:#fff3e8;border-color:#efddc9}.licence-card[data-group=politics] .chip{background:var(--mint);color:#2e684d}.guide-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.guide-detail-grid h4{margin:0 0 8px;font-size:.97rem}.guide-detail-grid p{font-size:.9rem}.guide-detail-grid .info:last-child{grid-column:1/-1}
+@media(max-width:720px){.catalogue-grid,.guide-detail-grid{grid-template-columns:1fr}.licence-card{padding:17px}.catalogue-filter{font-size:.78rem;padding:8px 11px}.licence-card h4{font-size:1.08rem}.catalogue-intro{padding:13px}.guide-detail-grid .info:last-child{grid-column:auto}}
 </style></head><body>
 <nav class="nav"><div class="wrap"><h1 class="brand">✦ Mon cap international</h1><div class="navlinks"><a href="#lycee">Mon lycée</a><a href="#guide">Mon parcours</a><a href="#formations">Les formations</a><a class="video-nav" href="#videos">Vidéos</a><a href="#calendrier">Calendrier</a><a href="#checklist">Mes étapes</a></div></div></nav>
 <main><header class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Mon avenir • 2027–2035</div><p class="lead">Tu veux devenir juriste internationale ? Découvre les études qui peuvent t'y conduire, même si tu débutes en chinois. Avance à ton rythme, étape par étape.</p><div class="actions"><a class="btn" href="#lycee">Préparer mon lycée →</a><a class="btn secondary" href="#guide">Explorer les licences</a></div></div><div class="card heroCard"><span class="chip">Ton objectif</span><div class="big">⚖ Juriste internationale</div><p>Le droit, les langues et une ouverture sur le monde.</p><div class="mini">Licence de droit → Master → éventuellement LL.M. en Asie</div><div style="font-size:1.5rem;letter-spacing:.13em">🇫🇷 🇬🇧 🇪🇸 🇨🇳</div></div></div></header>
@@ -162,7 +166,7 @@
   </div>
 </section>
 
-<section class="section wrap" id="guide"><div class="eyebrow">03 • Tes études après le bac</div><h2>Quelle licence choisir, et quelles autres options prévoir ?</h2><p class="lead">Commence par choisir ce que tu aimerais associer à ta licence de droit. Découvre à quoi chaque combinaison peut te servir, puis les universités correspondantes. Pour chaque plan, le guide te demandera ensuite si tu peux atteindre les prérequis.</p><p class="note" style="margin-top:18px"><strong>Réponds pour tes candidatures de 2029.</strong> Tu peux répondre « Oui » si tu as déjà le niveau ou si tu penses pouvoir l’atteindre avec une préparation réaliste. Si tu hésites, choisis « Je ne sais pas encore ». Le bac sera à obtenir pour entrer en licence ; les niveaux de langue ne sont pas des notes sur 20.</p><div class="card wizard"><div class="wizardHeader"><span class="chip" id="stepLabel">Point de départ</span><span class="mini" id="historyLabel"></span></div><div class="progress" role="progressbar" aria-label="Progression du guide" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="bar"></span></div><div id="step" class="step" aria-live="polite"></div><div class="wizardFoot"><button class="plain" id="back">← Retour</button><button class="plain" id="reset">Recommencer ↻</button></div></div><p class="mini" style="margin-top:12px">En terminale, prépare plusieurs candidatures pendant la même période. N’attends pas un refus pour demander les autres formations. Les plans A, B, C et D sont des possibilités différentes : le suivant n’est pas forcément plus facile.</p></section>
+<section class="section wrap" id="guide"><div class="eyebrow">03 • Tes études après le bac</div><h2>Quelle licence choisir, et quelles autres options prévoir ?</h2><p class="lead">Découvre les formations concrètes : leur intitulé, l’université, les prérequis et ce que tu vas y apprendre. Choisis celle qui t’attire, puis vérifie si tu peux préparer les niveaux et les compétences demandés avant 2029.</p><p class="note" style="margin-top:18px"><strong>Réponds pour tes candidatures de 2029.</strong> Tu peux répondre « Oui » si tu as déjà le niveau ou si tu penses pouvoir l’atteindre avec une préparation réaliste. Si tu hésites, choisis « Je ne sais pas encore ». Le bac sera à obtenir pour entrer en licence ; les niveaux de langue ne sont pas des notes sur 20. Les repères publiés en 2026 seront à vérifier pour 2029. Les prérequis ne garantissent pas une place.</p><div class="card wizard"><div class="wizardHeader"><span class="chip" id="stepLabel">Point de départ</span><span class="mini" id="historyLabel"></span></div><div class="progress" role="progressbar" aria-label="Progression du guide" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><span id="bar"></span></div><div id="step" class="step" aria-live="polite"></div><div class="wizardFoot"><button class="plain" id="back">← Retour</button><button class="plain" id="reset">Recommencer ↻</button></div></div><p class="mini" style="margin-top:12px">En terminale, prépare plusieurs candidatures pendant la même période. N’attends pas un refus pour demander les autres formations. Les plans A, B, C et D sont des possibilités différentes : le suivant n’est pas forcément plus facile.</p></section>
 <section class="section wrap" id="formations"><div class="eyebrow">04 • Tes quatre plans</div><h2>Qu'est-ce que tu vas vraiment étudier ?</h2><p class="lead">Chaque parcours peut préparer une candidature en master de droit international, avec des langues et des enseignements différents. À Annecy, distingue l’USMB publique (deux licences Droit–LEA) et l’UCLy privée (une licence de droit, avec ou sans DU).</p><div class="tabs noPrint" id="tabs" role="tablist" aria-label="Formations"></div><div id="plans"></div></section>
 <section class="section wrap" id="videos" aria-labelledby="videos-title">
   <div class="eyebrow">Une pause pour te projeter</div>
@@ -327,42 +331,11 @@ const nodes={
     ]
   },
   "c": {
-    "label": "Autres possibilités · Repartir de tes envies",
-    "q": "Quel autre parcours aimerais-tu examiner ?",
-    "desc": "Choisis une autre combinaison. Le guide te proposera les universités correspondantes, puis vérifiera à nouveau les prérequis du plan choisi.",
-    "opts": [
-      [
-        "Licence de droit + anglais et espagnol",
-        "routeLanguages",
-        "Pour travailler le droit avec deux langues et communiquer dans un contexte international."
-      ],
-      [
-        "Licence de droit + droit anglais et américain",
-        "routeCommonLaw",
-        "Pour comprendre le droit de plusieurs pays, avec une partie des cours en anglais."
-      ],
-      [
-        "Licence de droit + anglais et chinois",
-        "routeChinese",
-        "Pour inclure le chinois dans tes études et préparer un projet tourné vers la Chine."
-      ],
-      [
-        "Licence de droit + complément franco-suisse",
-        "uclySwiss",
-        "Pour comprendre les règles qui concernent les personnes et les entreprises des deux côtés de la frontière."
-      ],
-      [
-        "Licence de droit + langues en complément",
-        "routeClassic",
-        "Pour te concentrer sur les bases du droit et renforcer les langues avec des cours ou des options en plus."
-      ],
-      [
-        "Je ne sais pas encore",
-        "interests",
-        "Un point de départ simple pour trouver ce qui t’attire."
-      ]
-    ],
-    "catalogue": true
+    "label": "Comparer · Les autres formations",
+    "q": "Quelle autre formation aimerais-tu examiner ?",
+    "desc": "Compare les intitulés, les prérequis et ce que chaque formation t’apporte. Tu peux être intéressée par plusieurs parcours ; chacun garde ses propres conditions d’entrée.",
+    "catalogue": true,
+    "opts": []
   },
   "noStrongEnglish": {
     "label": "Si ces niveaux ou ce rythme paraissent difficiles",
@@ -733,42 +706,11 @@ const nodes={
     ]
   },
   "start": {
-    "label": "Pour commencer · Ce qui t’intéresse",
-    "q": "Qu’as-tu envie d’ajouter à tes études de droit ?",
-    "desc": "Choisis d’abord ce que tu veux apprendre et à quoi cela pourrait te servir. Tu verras ensuite les universités correspondantes et les prérequis à préparer. Tu peux explorer plusieurs chemins.",
-    "opts": [
-      [
-        "Licence de droit + anglais et espagnol",
-        "routeLanguages",
-        "Pour travailler le droit avec deux langues et communiquer dans un contexte international."
-      ],
-      [
-        "Licence de droit + droit anglais et américain",
-        "routeCommonLaw",
-        "Pour comprendre le droit de plusieurs pays, avec une partie des cours en anglais."
-      ],
-      [
-        "Licence de droit + anglais et chinois",
-        "routeChinese",
-        "Pour inclure le chinois dans tes études et préparer un projet tourné vers la Chine."
-      ],
-      [
-        "Licence de droit + complément franco-suisse",
-        "uclySwiss",
-        "Pour comprendre les règles qui concernent les personnes et les entreprises des deux côtés de la frontière."
-      ],
-      [
-        "Licence de droit + langues en complément",
-        "routeClassic",
-        "Pour te concentrer sur les bases du droit et renforcer les langues avec des cours ou des options en plus."
-      ],
-      [
-        "Je ne sais pas encore",
-        "interests",
-        "Un point de départ simple pour trouver ce qui t’attire."
-      ]
-    ],
-    "catalogue": true
+    "label": "Pour commencer · Découvre les licences",
+    "q": "Quelle formation te donne envie d’en apprendre plus ?",
+    "desc": "Lis le nom du diplôme, l’université et les prérequis juste en dessous. Regarde ensuite ce que tu vas apprendre et ce que cela t’apporte pour la suite. Clique sur la formation qui t’intéresse : on fera alors le point sur ta préparation.",
+    "catalogue": true,
+    "opts": []
   },
   "routeLanguages": {
     "label": "Ton choix · Droit + anglais et espagnol",
@@ -880,6 +822,11 @@ const nodes={
         "Je veux comparer les règles et les façons de résoudre un problème juridique."
       ],
       [
+        "Comprendre la politique ou le fonctionnement des entreprises",
+        "interestSociety",
+        "Je veux associer le droit à une autre discipline pour comprendre la société."
+      ],
+      [
         "Découvrir le droit avant de choisir une spécialité",
         "routeClassic",
         "Je veux d’abord comprendre les matières juridiques et garder plusieurs possibilités."
@@ -938,6 +885,167 @@ const nodes={
       [
         "Revenir aux autres centres d’intérêt",
         "interests"
+      ]
+    ]
+  },
+  "interestSociety": {
+    "label": "Ton intérêt · La société et les entreprises",
+    "q": "Qu’aimerais-tu mieux comprendre ?",
+    "desc": "Ces doubles licences ajoutent une seconde discipline au droit. Elles demandent chacune une préparation précise : les mathématiques comptent beaucoup en économie et en gestion.",
+    "opts": [
+      [
+        "Les institutions et les décisions politiques",
+        "politics",
+        "Paris 1 · Double licence Droit / Science politique : français, sciences humaines, lecture et argumentation."
+      ],
+      [
+        "Les marchés et les décisions économiques",
+        "economics",
+        "Paris 1 · Double licence Droit / Économie : forte préparation en mathématiques et très bon dossier."
+      ],
+      [
+        "Le fonctionnement des entreprises",
+        "management",
+        "Paris 1 · Double licence Droit / Gestion : mathématiques solides et très bon français."
+      ],
+      [
+        "Revoir toutes les formations et leurs prérequis",
+        "start"
+      ]
+    ]
+  },
+  "politicsDetails": {
+    "label": "Paris 1 Panthéon-Sorbonne · Les études",
+    "q": "Double licence Droit / Science politique",
+    "desc": "Si tu es admise et que tu valides le cursus, tu obtiens deux licences nationales. 60 places en 2026 ; atteindre les prérequis ne garantit pas l’admission.",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23589",
+    "sections": [
+      [
+        "Ce que tu vas apprendre",
+        "Tu étudies le droit, les institutions, les politiques publiques et les relations internationales."
+      ],
+      [
+        "Ce que cela t’apporte",
+        "Tu apprends à relier les règles de droit aux décisions politiques. Tu pourras ensuite candidater en master de droit ou de science politique."
+      ],
+      [
+        "Le rythme à prévoir",
+        "Tu prépares deux licences en trois ans. Prévois beaucoup de lecture, des dissertations et un travail suivi dans les deux disciplines."
+      ],
+      [
+        "Après la licence",
+        "Bac 2029 → double licence 2029–2032 → candidatures en master pour 2032–2034. Le choix du master précis se prépare selon tes résultats et ce qui t’intéresse. L’admission en master reste sélective."
+      ],
+      [
+        "Si tu n’es pas prise",
+        "Prépare aussi des vœux de licence de droit classique pendant la même période. Tu pourras choisir des options et envisager une spécialisation en master après la licence."
+      ]
+    ],
+    "opts": [
+      [
+        "Vérifier aussi les prérequis d’une licence de droit classique",
+        "d"
+      ],
+      [
+        "Comparer les autres formations",
+        "start"
+      ]
+    ]
+  },
+  "economicsDetails": {
+    "label": "Paris 1 Panthéon-Sorbonne · Les études",
+    "q": "Double licence Droit / Économie",
+    "desc": "Si tu es admise et que tu valides le cursus, tu obtiens deux licences nationales. 60 places en 2026 ; atteindre les prérequis ne garantit pas l’admission.",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9205",
+    "sections": [
+      [
+        "Ce que tu vas apprendre",
+        "Tu étudies le droit et l’économie : marchés, entreprises, mathématiques et analyse des données."
+      ],
+      [
+        "Ce que cela t’apporte",
+        "Tu analyses une situation avec le raisonnement juridique et économique. Tu pourras ensuite candidater en master de droit ou d’économie."
+      ],
+      [
+        "Le rythme à prévoir",
+        "Tu prépares deux licences en trois ans, avec une charge importante en droit et en économie. Les mathématiques sont une matière de travail, pas seulement un critère d’entrée."
+      ],
+      [
+        "Après la licence",
+        "Bac 2029 → double licence 2029–2032 → candidatures en master pour 2032–2034. Le choix du master précis se prépare selon tes résultats et ce qui t’intéresse. L’admission en master reste sélective."
+      ],
+      [
+        "Si tu n’es pas prise",
+        "Prépare aussi des vœux de licence de droit classique pendant la même période. Tu pourras choisir des options et envisager une spécialisation en master après la licence."
+      ]
+    ],
+    "opts": [
+      [
+        "Vérifier aussi les prérequis d’une licence de droit classique",
+        "d"
+      ],
+      [
+        "Comparer les autres formations",
+        "start"
+      ]
+    ]
+  },
+  "managementDetails": {
+    "label": "Paris 1 Panthéon-Sorbonne · Les études",
+    "q": "Double licence Droit / Gestion",
+    "desc": "Si tu es admise et que tu valides le cursus, tu obtiens deux licences nationales. 50 places en 2026 ; atteindre les prérequis ne garantit pas l’admission.",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9215",
+    "sections": [
+      [
+        "Ce que tu vas apprendre",
+        "Tu étudies le droit et la gestion des entreprises : contrats, sociétés, comptabilité, finance et management."
+      ],
+      [
+        "Ce que cela t’apporte",
+        "Tu comprends le fonctionnement d’une entreprise et ses règles juridiques. Tu pourras ensuite candidater en master de droit ou de gestion."
+      ],
+      [
+        "Le rythme à prévoir",
+        "Tu prépares deux licences en trois ans. Tu travailles autant les textes et le raisonnement juridique que les outils de gestion et les mathématiques."
+      ],
+      [
+        "Après la licence",
+        "Bac 2029 → double licence 2029–2032 → candidatures en master pour 2032–2034. Le choix du master précis se prépare selon tes résultats et ce qui t’intéresse. L’admission en master reste sélective."
+      ],
+      [
+        "Si tu n’es pas prise",
+        "Prépare aussi des vœux de licence de droit classique pendant la même période. Tu pourras choisir des options et envisager une spécialisation en master après la licence."
+      ]
+    ],
+    "opts": [
+      [
+        "Vérifier aussi les prérequis d’une licence de droit classique",
+        "d"
+      ],
+      [
+        "Comparer les autres formations",
+        "start"
+      ]
+    ]
+  },
+  "societyAlternatives": {
+    "label": "Autres possibilités · Garder un projet cohérent",
+    "q": "Quelle autre préparation correspond mieux à ton projet ?",
+    "desc": "Une double licence n’est pas obligatoire pour poursuivre en master. Compare les disciplines que tu aimes et les bases que tu peux réellement préparer au lycée.",
+    "opts": [
+      [
+        "Examiner droit et science politique",
+        "politics",
+        "Si les mathématiques sont le point bloquant, vérifie les attendus en français et sciences humaines."
+      ],
+      [
+        "Examiner une licence de droit classique",
+        "d",
+        "Consolider le droit, puis choisir des options et une spécialisation en master."
+      ],
+      [
+        "Revoir toutes les formations",
+        "start"
       ]
     ]
   }
@@ -1012,7 +1120,13 @@ const prerequisiteGates={
     "yes": "uclyCommonLaw",
     "no": "uclyOther",
     "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32419",
-    "helpText": "Demande à ton professeur d’anglais d’évaluer ton niveau réel et ta progression possible. Vérifie séparément l’objectif B2 et la moyenne d’au moins 15/20 sur les périodes demandées : l’un ne remplace pas l’autre."
+    "helpText": "Demande à ton professeur d’anglais d’évaluer ton niveau réel et ta progression possible. Vérifie séparément l’objectif B2 et la moyenne d’au moins 15/20 sur les périodes demandées : l’un ne remplace pas l’autre.",
+    "extraSources": [
+      [
+        "B2 anglais et moyenne demandés par l’UCLy",
+        "https://www.ucly.fr/formations/les-formations-de-lucly/toutes-nos-formations/du-common-law/"
+      ]
+    ]
   },
   "uclyLicence": {
     "label": "UCLy · Licence seule · Tes prérequis",
@@ -1088,15 +1202,258 @@ const prerequisiteGates={
     "no": "eng",
     "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35111",
     "helpText": "Demande à tes professeurs d’anglais et d’espagnol ton niveau actuel, puis si B2 en anglais et B1 en espagnol sont des objectifs réalistes pour tes candidatures de 2029. Fais préciser le travail et les aides nécessaires."
+  },
+  "politics": {
+    "label": "Paris 1 · Droit / Science politique · Tes prérequis",
+    "q": "Penses-tu pouvoir construire un très bon dossier en français et en sciences humaines, et suivre deux disciplines ?",
+    "requirements": [
+      "Français · rédaction et argumentation solides",
+      "Sciences humaines · très bons résultats",
+      "Travail · lire, analyser et suivre deux disciplines"
+    ],
+    "desc": "Les résultats en français, histoire-géographie, HGGSP, HLP et SES sont examinés. La fiche 2026 n’impose pas de spécialité mathématiques ni de seuil anglais B2. Le français B2 est indiqué dans la fiche ; le niveau de rédaction et la sélection du dossier restent essentiels.",
+    "yes": "politicsDetails",
+    "no": "societyAlternatives",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=23589",
+    "helpText": "Demande à tes professeurs de français et de sciences humaines de relire ton dossier avec toi : analyse, rédaction, résultats et capacité à suivre deux disciplines. Tes spécialités HGGSP, SES et HLP sont pertinentes, mais la sélection reste exigeante.",
+    "yesLabel": "Oui, je peux préparer ces bases et ce rythme",
+    "noLabel": "Non, ma préparation ne correspond pas pour le moment"
+  },
+  "economics": {
+    "label": "Paris 1 · Droit / Économie · Tes prérequis",
+    "q": "Peux-tu préparer les mathématiques et le dossier demandés pour cette double licence ?",
+    "requirements": [
+      "Mathématiques · forte spécialisation demandée",
+      "Bac général · mention Bien demandée",
+      "Matières littéraires · notes supérieures à 12/20"
+    ],
+    "desc": "Ce sont les conditions indiquées par la fiche 2026. Avec HGGSP, SES et HLP sans spécialité mathématiques, ta préparation actuelle ne correspond pas à celle demandée. Si cette voie t’attire, discutes-en avant de fixer tes spécialités : des cours de soutien seuls ne garantissent pas de répondre aux attentes.",
+    "yes": "economicsDetails",
+    "no": "societyAlternatives",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9205",
+    "helpText": "Vérifie avec ton professeur de mathématiques et l’université ce que signifie la forte spécialisation demandée. Compare cette exigence à tes spécialités prévues, puis examine ton dossier littéraire et la charge de travail.",
+    "yesLabel": "Oui, je peux préparer ces bases et ce rythme",
+    "noLabel": "Non, ma préparation ne correspond pas pour le moment"
+  },
+  "management": {
+    "label": "Paris 1 · Droit / Gestion · Tes prérequis",
+    "q": "Peux-tu préparer les mathématiques et le très bon niveau de français attendus ?",
+    "requirements": [
+      "Mathématiques · niveau solide",
+      "Spécialité maths en terminale · conseil explicite de la formation",
+      "Français · très bonne rédaction et argumentation"
+    ],
+    "desc": "La formation insiste sur la poursuite de la spécialité mathématiques en terminale et précise que les SES seules ne suffisent pas. Avec ton projet sans spécialité maths, cette voie demande de revoir la préparation avec le lycée et l’université. Le dossier et la capacité à suivre deux disciplines comptent aussi.",
+    "yes": "managementDetails",
+    "no": "societyAlternatives",
+    "source": "https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=9215",
+    "helpText": "Demande à ton professeur de mathématiques et à la formation si ton parcours peut te donner les bases attendues. Fais aussi évaluer ta rédaction. Ne considère pas cette double licence comme un repli facile si les langues te posent problème.",
+    "yesLabel": "Oui, je peux préparer ces bases et ce rythme",
+    "noLabel": "Non, ma préparation ne correspond pas pour le moment"
   }
 };
+const licenceCatalogue=[
+  {
+    "id": "assas",
+    "group": "languages",
+    "tag": "Plan A · Anglais et espagnol",
+    "title": "Licence Droit et études multilingues",
+    "institution": "Université Paris-Panthéon-Assas + ISIT",
+    "degree": "Licence de droit + formation multilingue ISIT · formation payante",
+    "note": "Maîtrise du français, dossier et entretien. Le chinois n’est pas demandé pour la combinaison anglais-espagnol.",
+    "learn": "Les bases du droit, les langues, la rédaction et la traduction juridiques en anglais et en espagnol.",
+    "purpose": "Utiliser plusieurs langues dans tes études de droit et préparer une poursuite en droit international ou comparé.",
+    "sources": [
+      [
+        "Intitulé et programme ISIT",
+        "https://www.isit-paris.fr/specialite/licence-droit-et-etudes-multilingues/"
+      ]
+    ]
+  },
+  {
+    "id": "annecy",
+    "group": "languages",
+    "tag": "Plan C1 · Anglais et espagnol",
+    "title": "Double licence Droit / Langues étrangères appliquées",
+    "institution": "Université Savoie Mont Blanc · Annecy-le-Vieux",
+    "degree": "Deux licences nationales · parcours anglais-espagnol · 3 ans",
+    "note": "Il faut aussi un dossier solide et une bonne capacité de travail pour suivre les deux disciplines.",
+    "learn": "Le droit, l’anglais, l’espagnol et les contextes économiques et culturels des pays étudiés.",
+    "purpose": "Construire une double base en droit et langues appliquées avant de choisir un master à dimension internationale."
+  },
+  {
+    "id": "grenoble",
+    "group": "languages",
+    "tag": "Plan C2 · Anglais et chinois",
+    "title": "Double licence Droit / Langues étrangères appliquées",
+    "institution": "Université Grenoble Alpes · combinaison anglais-chinois",
+    "degree": "Deux licences nationales · 3 ans, ou 4 avec la préparation débutante",
+    "note": "Chinois débutant possible avec une année supplémentaire, sous conditions. L’entrée ensuite en double licence n’est pas automatique.",
+    "learn": "Le droit, l’anglais et le chinois ; puis une orientation vers les affaires ou le droit international et européen.",
+    "purpose": "Intégrer le chinois à tes études et construire une double base juridique et linguistique pour la suite."
+  },
+  {
+    "id": "saclay",
+    "group": "languages",
+    "tag": "Option supplémentaire · Anglais et chinois",
+    "title": "Licence Droit + DU Langues et Civilisations",
+    "institution": "Université Paris-Saclay · Sceaux · option chinois et anglais",
+    "degree": "Une licence de droit + un complément universitaire en langues",
+    "note": "Ce cursus ne commence pas le chinois à zéro. Fais vérifier la faisabilité du B2 avant d’en faire un objectif.",
+    "learn": "Les matières de droit, les langues et les civilisations, avec un travail lié à la Chine et au monde anglophone.",
+    "purpose": "Associer une formation juridique à des langues et cultures utiles pour envisager des études ou une mobilité liées à la Chine."
+  },
+  {
+    "id": "eng",
+    "group": "systems",
+    "tag": "Plan B · Droit français et common law",
+    "title": "Licence Droit français – Droits étrangers",
+    "institution": "Université Paris Nanterre · parcours Droit français – common law",
+    "degree": "Une licence nationale · double formation juridique · 3 ans",
+    "note": "Aucun seuil anglais B2/C1 chiffré n’est publié dans la fiche. Rédaction, analyse et autonomie comptent aussi.",
+    "learn": "Le droit français en français et le droit anglais et américain en anglais.",
+    "purpose": "Comparer plusieurs systèmes juridiques avant de te spécialiser, par exemple en droit comparé ou international."
+  },
+  {
+    "id": "uclyEnglish",
+    "group": "systems",
+    "tag": "Plan C3 · Droit anglais et américain",
+    "title": "Licence de droit + DU Common Law",
+    "institution": "UCLy Alpes-Europe · Annecy",
+    "degree": "Une licence nationale + un diplôme universitaire complémentaire · privé",
+    "note": "La moyenne d’anglais porte sur toute la première et les deux premiers trimestres de terminale. Le dossier compte aussi.",
+    "learn": "Les bases du droit français, puis les règles et institutions britanniques et américaines dans des cours en anglais.",
+    "purpose": "Préparer une poursuite d’études notamment en droit international ou en droit comparé des affaires.",
+    "sources": [
+      [
+        "B2 anglais et moyenne demandés par l’UCLy",
+        "https://www.ucly.fr/formations/les-formations-de-lucly/toutes-nos-formations/du-common-law/"
+      ]
+    ]
+  },
+  {
+    "id": "uclySwiss",
+    "group": "systems",
+    "tag": "Plan C3 · Questions franco-suisses",
+    "title": "Licence de droit + DU Droit international et transfrontalier franco-suisse",
+    "institution": "UCLy Alpes-Europe · Annecy",
+    "degree": "Une licence nationale + un DU complémentaire · privé",
+    "note": "Dossier et capacité à suivre des cours supplémentaires. Aucun seuil anglais B2 publié ; ce DU n’est pas un diplôme suisse.",
+    "learn": "Le droit français et les règles utiles aux personnes, aux familles et aux entreprises entre la France et la Suisse.",
+    "purpose": "Découvrir les situations juridiques transfrontalières et voir si tu souhaites les approfondir en master."
+  },
+  {
+    "id": "politics",
+    "group": "politics",
+    "tag": "Autre combinaison · 60 places en 2026",
+    "title": "Double licence Droit / Science politique",
+    "institution": "Université Paris 1 Panthéon-Sorbonne",
+    "degree": "Deux licences nationales · 3 ans · université publique",
+    "note": "HGGSP, SES et HLP correspondent aux matières examinées. Aucun seuil anglais B2 publié.",
+    "learn": "Tu étudies le droit, les institutions, les politiques publiques et les relations internationales.",
+    "purpose": "Tu apprends à relier les règles de droit aux décisions politiques. Tu pourras ensuite candidater en master de droit ou de science politique."
+  },
+  {
+    "id": "economics",
+    "group": "business",
+    "tag": "Autre combinaison · 60 places en 2026",
+    "title": "Double licence Droit / Économie",
+    "institution": "Université Paris 1 Panthéon-Sorbonne",
+    "degree": "Deux licences nationales · 3 ans · université publique",
+    "note": "Sans spécialité mathématiques dans ton projet actuel, cette voie demande de revoir ta préparation.",
+    "learn": "Tu étudies le droit et l’économie : marchés, entreprises, mathématiques et analyse des données.",
+    "purpose": "Tu analyses une situation avec le raisonnement juridique et économique. Tu pourras ensuite candidater en master de droit ou d’économie."
+  },
+  {
+    "id": "management",
+    "group": "business",
+    "tag": "Autre combinaison · 50 places en 2026",
+    "title": "Double licence Droit / Gestion",
+    "institution": "Université Paris 1 Panthéon-Sorbonne",
+    "degree": "Deux licences nationales · 3 ans · université publique",
+    "note": "La formation insiste sur le maintien de la spécialité maths en terminale ; les SES seules ne suffisent pas.",
+    "learn": "Tu étudies le droit et la gestion des entreprises : contrats, sociétés, comptabilité, finance et management.",
+    "purpose": "Tu comprends le fonctionnement d’une entreprise et ses règles juridiques. Tu pourras ensuite candidater en master de droit ou de gestion."
+  },
+  {
+    "id": "d",
+    "group": "general",
+    "tag": "Plan D · Les bases du droit",
+    "title": "Licence mention Droit",
+    "institution": "Assas · Paris 1 Panthéon-Sorbonne · Paris-Saclay · Lyon 3",
+    "degree": "Une licence nationale · 3 ans · universités publiques",
+    "note": "Attendus communs : les conditions et options se vérifient dans chaque faculté. Aucun seuil de chinois demandé par défaut.",
+    "learn": "Les grandes matières du droit et la méthode pour comprendre un texte, argumenter et résoudre un problème juridique.",
+    "purpose": "Construire une base générale avant de choisir ton master. Tu peux renforcer les langues par des cours ou des options."
+  },
+  {
+    "id": "uclyLicence",
+    "group": "general",
+    "tag": "Plan C3 · Les bases du droit",
+    "title": "Licence de droit",
+    "institution": "UCLy Alpes-Europe · Annecy",
+    "degree": "Une licence nationale en convention avec l’USMB · 3 ans · privé",
+    "note": "La licence seule ne publie pas les seuils B2 anglais et 15/20 demandés pour le DU Common Law. Admission sur dossier.",
+    "learn": "Les grandes matières du droit, la rédaction, le raisonnement juridique et l’anglais en LV1.",
+    "purpose": "Découvrir les domaines du droit avant de choisir ton master, avec des langues à renforcer selon ton projet."
+  }
+];
 for(const [id,g] of Object.entries(prerequisiteGates)){
   nodes[id]={...g,prerequisite:true,opts:[[g.yesLabel||'Oui, je les ai déjà ou je peux y arriver',g.yes],[g.noLabel||'Non, je préfère examiner une autre possibilité',g.no],['Je ne sais pas encore','check_'+id]]};
-  nodes['check_'+id]={label:g.label+' · Faire le point',q:'Fais le point avant de décider.',desc:g.helpText,source:g.source,opts:[['Revenir à la question sur les prérequis',id],['Examiner une autre possibilité',g.no]]};
+  nodes['check_'+id]={label:g.label+' · Faire le point',q:'Fais le point avant de décider.',desc:g.helpText,source:g.source,extraSources:g.extraSources,opts:[['Revenir à la question sur les prérequis',id],['Examiner une autre possibilité',g.no]]};
 }
 for(const p of plans){if(p.id==='C3')continue;nodes['r'+p.id]={label:'Ton parcours · '+p.label,q:'Si tu es acceptée : '+p.name,desc:p.why+' '+p.extra,plan:p.id,opts:[['Voir ce que tu vas étudier','open'+p.id],['Comparer les prérequis d’un autre parcours','c']]};}
-let history=[],current='start';
+let history=[],current='start',catalogueFilter='all';
 const step=document.getElementById('step');
+function navigateGuide(target){
+  if(target.startsWith('open')){showPlan(target.slice(4),true);return}
+  if(target==='start'){history=[];current='start'}else{history.push(current);current=target}
+  render();focusGuide();
+}
+function focusGuide(){
+  const heading=step.querySelector('h3');heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});
+  step.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+function sourceLink(label,url){
+  const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent=label+' ↗';return link;
+}
+function renderLicenceCatalogue(parent){
+  const catalogue=document.createElement('section');catalogue.className='licence-catalogue';catalogue.setAttribute('aria-label','Les licences et leurs prérequis');
+  const intro=document.createElement('div');intro.className='catalogue-intro';
+  const meaning=document.createElement('p');meaning.innerHTML='<strong>Licence</strong> : les bases dans une discipline. <strong>Double licence</strong> : deux licences à préparer ensemble. <strong>Licence + DU</strong> : une licence avec un diplôme universitaire complémentaire.';
+  const future=document.createElement('p');future.textContent='« Ce que cela t’apporte » t’aide à comprendre la direction des études. Le choix d’un métier se précisera avec le master, tes expériences et ton projet.';intro.append(meaning,future);catalogue.append(intro);
+  const tools=document.createElement('div');tools.className='catalogue-tools';tools.setAttribute('role','group');tools.setAttribute('aria-label','Filtrer les formations par ce qui t’intéresse');
+  const filters=[['all','Tout voir'],['languages','Droit + langues'],['systems','Droit d’autres pays'],['politics','Droit + politique'],['business','Droit + économie / gestion'],['general','Droit général']];
+  const filterButtons=[];
+  for(const [id,label] of filters){const button=document.createElement('button');button.type='button';button.className='catalogue-filter';button.textContent=label;button.dataset.filter=id;button.setAttribute('aria-pressed',String(catalogueFilter===id));button.onclick=()=>{catalogueFilter=id;applyFilter()};tools.append(button);filterButtons.push(button)}
+  catalogue.append(tools);
+  const help=document.createElement('div');help.className='catalogue-help';const helpButton=document.createElement('button');helpButton.type='button';helpButton.className='plain';helpButton.textContent='Je ne sais pas encore ce qui m’intéresse →';helpButton.onclick=()=>navigateGuide('interests');help.append(helpButton);catalogue.append(help);
+  const count=document.createElement('p');count.className='mini catalogue-count';count.setAttribute('role','status');count.setAttribute('aria-live','polite');catalogue.append(count);
+  const grid=document.createElement('div');grid.className='catalogue-grid';
+  for(const item of licenceCatalogue){
+    const gate=prerequisiteGates[item.id];
+    const card=document.createElement('article');card.className='licence-card';card.dataset.group=item.group;card.dataset.route=item.id;card.setAttribute('aria-labelledby','catalogue-'+item.id);
+    const tag=document.createElement('span');tag.className='chip';tag.textContent=item.tag;
+    const title=document.createElement('h4');title.id='catalogue-'+item.id;title.textContent=item.title;
+    const institution=document.createElement('p');institution.className='licence-institution';institution.textContent=item.institution;
+    const degree=document.createElement('p');degree.className='licence-degree';degree.textContent=item.degree;
+    const requirements=document.createElement('section');requirements.className='licence-requirements';
+    const reqTitle=document.createElement('h5');reqTitle.textContent='Prérequis et attendus · repères 2026';
+    const list=document.createElement('ul');for(const text of gate.requirements){const li=document.createElement('li');li.textContent=text;list.append(li)}
+    const note=document.createElement('p');note.textContent=item.note;requirements.append(reqTitle,list,note);
+    const about=document.createElement('dl');about.className='licence-about';
+    for(const [label,text] of [['Tu vas apprendre',item.learn],['Ce que cela t’apporte',item.purpose]]){const term=document.createElement('dt');term.textContent=label;const detail=document.createElement('dd');detail.textContent=text;about.append(term,detail)}
+    const actions=document.createElement('div');actions.className='licence-actions';const choose=document.createElement('button');choose.type='button';choose.className='btn';choose.textContent='Cette formation m’intéresse →';choose.setAttribute('aria-label','Explorer '+item.title+' · '+item.institution);choose.onclick=()=>navigateGuide(item.id);actions.append(choose);
+    const sources=document.createElement('div');sources.className='licence-sources';sources.append(sourceLink('Conditions officielles',gate.source));for(const [label,url] of item.sources||[])sources.append(sourceLink(label,url));actions.append(sources);
+    card.append(tag,title,institution,degree,requirements,about,actions);grid.append(card);
+  }
+  function applyFilter(){
+    let visible=0;for(const card of grid.children){card.hidden=catalogueFilter!=='all'&&card.dataset.group!==catalogueFilter;if(!card.hidden)visible++}
+    for(const button of filterButtons)button.setAttribute('aria-pressed',String(button.dataset.filter===catalogueFilter));
+    count.textContent=visible+' formation'+(visible>1?'s':'')+' à explorer · les prérequis sont visibles sur chaque fiche';
+  }
+  applyFilter();catalogue.append(grid);parent.append(catalogue);
+}
 function render(){
   const n=nodes[current];
   document.getElementById('stepLabel').textContent=n.label;
@@ -1114,18 +1471,23 @@ function render(){
   }
   const h=document.createElement('h3');h.textContent=n.q;step.append(h);
   const p=document.createElement('p');p.textContent=n.desc;step.append(p);
-  if(n.source){const source=document.createElement('a');source.className='guide-source';source.href=n.source;source.target='_blank';source.rel='noopener';source.textContent='Lire les conditions et attendus publiés ↗';step.append(source)}
+  if(n.source){const source=sourceLink('Lire les conditions et attendus publiés',n.source);source.className='guide-source';step.append(source)}
+  for(const [label,url] of n.extraSources||[]){const source=sourceLink(label,url);source.className='guide-source';source.style.display='block';step.append(source)}
+  if(n.sections){const grid=document.createElement('div');grid.className='guide-detail-grid';for(const [label,text] of n.sections){const section=document.createElement('section');section.className='info';const title=document.createElement('h4');title.textContent=label;const content=document.createElement('p');content.textContent=text;section.append(title,content);grid.append(section)}step.append(grid)}
   if(n.plan){const r=document.createElement('p');r.className='result';r.style.marginTop='16px';r.textContent='La suite à préparer : obtenir une licence de droit, puis poursuivre en master. Consulte la fiche pour connaître les étapes, la durée et les conditions propres à ce parcours.';step.append(r)}
-  const opt=document.createElement('div');opt.className='options'+(n.catalogue?' options-catalogue':'');
-  for(const [label,target,detail] of n.opts){
-    const b=document.createElement('button');b.type='button';b.className='choice'+(n.prerequisite&&target.startsWith('check_')?' choice-uncertain':'');b.textContent=label+' →';
-    if(detail){const explanation=document.createElement('small');explanation.textContent=detail;b.append(explanation)}
-    b.onclick=()=>{if(target.startsWith('open')){showPlan(target.slice(4),true);return}if(target==='start'){history=[];current='start'}else{history.push(current);current=target}render();step.querySelector('h3').setAttribute('tabindex','-1');step.querySelector('h3').focus({preventScroll:true})};
-    opt.append(b);
+  if(n.catalogue)renderLicenceCatalogue(step);
+  if(n.opts.length){
+    const opt=document.createElement('div');opt.className='options';
+    for(const [label,target,detail] of n.opts){
+      const b=document.createElement('button');b.type='button';b.className='choice'+(n.prerequisite&&target.startsWith('check_')?' choice-uncertain':'');b.textContent=label+' →';
+      if(detail){const explanation=document.createElement('small');explanation.textContent=detail;b.append(explanation)}
+      b.onclick=()=>navigateGuide(target);opt.append(b);
+    }
+    step.append(opt);
   }
-  step.append(opt);
 }
-document.getElementById('back').onclick=()=>{if(history.length){current=history.pop();render()}};document.getElementById('reset').onclick=()=>{history=[];current='start';render()};render();
+document.getElementById('back').onclick=()=>{if(history.length){current=history.pop();render();focusGuide()}};
+document.getElementById('reset').onclick=()=>{history=[];current='start';catalogueFilter='all';render();focusGuide()};render();
 const tasks=['Évaluer mon niveau d’anglais, d’espagnol et de chinois.','Mettre en place une routine de travail et demander de l’aide si nécessaire.','Choisir mes spécialités de première : HGGSP, SES, HLP.','Vérifier la continuité du chinois et des autres langues au lycée.','Préparer mes objectifs linguistiques et scolaires pour la terminale.','Comparer les frais, transports et conditions des formations.','Déposer en 2029 plusieurs vœux Parcoursup, ambitieux et de sécurité.'];let checks=[];try{checks=JSON.parse(localStorage.getItem('orientation-checks-v1')||'[]');if(!Array.isArray(checks))checks=[]}catch{}const checkEl=document.getElementById('checks');function drawChecks(){checkEl.replaceChildren();tasks.forEach((task,i)=>{const label=document.createElement('label');label.className='check';const input=document.createElement('input');input.type='checkbox';input.checked=!!checks[i];input.onchange=()=>{checks[i]=input.checked;save();updateCount()};const s=document.createElement('span');s.textContent=task;label.append(input,s);checkEl.append(label)});updateCount()}function updateCount(){document.getElementById('count').textContent=tasks.filter((_,i)=>checks[i]).length+' / '+tasks.length}function save(){try{localStorage.setItem('orientation-checks-v1',JSON.stringify(checks))}catch{}}document.getElementById('clearChecks').onclick=()=>{checks=[];save();drawChecks()};drawChecks();
 </script>
 <script>
