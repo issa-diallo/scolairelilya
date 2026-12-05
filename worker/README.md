@@ -79,11 +79,15 @@ Les commandes `secret put` demandent les valeurs de manière interactive. Ne pas
 
 ## Comportement de l’assistant
 
-Le prompt est dans [coach-prompt.mjs](./coach-prompt.mjs). Il demande un ton direct, simple et respectueux, une question à la fois, puis des relances adaptées.
+Le prompt est dans [coach-prompt.mjs](./coach-prompt.mjs). L’objectif du module est de **choisir un lycée et un accompagnement pour préparer l’après-bac**. Le ton est direct et simple, avec une seule question à la fois. La première question confirme le lycée actuel : « Tu es toujours au lycée Galilée, à Cergy-Saint-Christophe ? » Elle est affichée immédiatement, avec deux propositions de réponse modifiables.
 
-Lorsqu’une élève dit « j’ai une application » ou « j’ai compris la vidéo », l’assistant demande un exemple, une reformulation ou un petit exercice différent sans correction. Il distingue la réponse obtenue de la compréhension réelle. Il reconnaît aussi qu’un outil numérique peut être une aide efficace et qu’un élève peut travailler en autonomie.
+L’échange porte ensuite sur les aides réellement utilisées au lycée et à la maison : une personne qui explique un devoir, la correction de la méthode, la pratique de l’anglais et de l’espagnol et une aide pour se mettre au travail. Une réponse vague donne lieu à une relance concrète utile à ce choix, sans entretien général sur la personnalité ni exercice scolaire imposé.
 
-Les aides de chaque parent sont examinées avec les mêmes critères. Aucune préférence pour un parent ou un lycée n’est imposée. L’assistant distingue aide confirmée, aide envisagée et information inconnue. Le bilan explique les manques, les solutions possibles, les conséquences conditionnelles et les prochaines démarches.
+L’assistant compare le maintien à Galilée, Notre-Dame-de-la-Compassion à Pontoise et le lycée international de Ferney-Voltaire / Saint-Genis-Pouilly. Il distingue les dispositifs de l’établissement, l’aide de l’entourage et les compléments à organiser. Un BDI d’orientation ne devient pas automatiquement du soutien aux devoirs ; un cadre international ne garantit pas une pratique régulière des langues ni l’accès aux sections internationales.
+
+Après environ **5 à 8 réponses**, une première comparaison provisoire doit rendre l’échange utile, même si certaines aides restent à confirmer. Elle laisse la conversation ouverte. Le bouton « Comparer mes lycées » permet de demander plus tôt le bilan final imprimable. Ce bilan présente l’option la plus cohérente si les informations suffisent, les avantages et limites de chaque solution, les aides à prévoir et les démarches de vérification.
+
+Les mêmes critères s’appliquent à chaque lieu de vie et à chaque personne qui aide. Aucune préférence pour un parent ou un lycée n’est imposée. L’assistant distingue aide confirmée, aide envisagée et information inconnue ; une aide inconnue ne compte pas comme absente. Il tient compte de l’envie de l’élève, des trajets et des conditions d’admission, sans prédire un échec ni une admission en licence.
 
 Cette version utilise les repères du projet, **sans recherche Internet en direct**. Elle ne doit pas inventer des conditions d’admission ou prétendre avoir consulté une source. Les fiches sourcées du site restent disponibles pour les vérifications.
 

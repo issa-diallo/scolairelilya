@@ -116,8 +116,8 @@
     <p class="mini" id="support-collective-note">Informations vérifiées le 5 décembre 2026, à reconfirmer pour 2027–2028. Les chiffres concernent le bac général 2025 et décrivent des résultats collectifs. Ils ne mesurent pas la qualité de chaque professeur et ne prédisent pas tes résultats. Les données Ferney/Saint-Genis sont communes aux deux sites. <a href="https://www.education.gouv.fr/depp/les-indicateurs-de-resultats-des-colleges-et-des-lycees-377729" target="_blank" rel="noopener">Comprendre les indicateurs officiels ↗</a></p>
   </details>
 <div class="coach card" id="coach" aria-labelledby="coach-title">
-  <div class="coach-head"><div><span class="chip">Conversation avec une IA</span><h3 id="coach-title">On part de ce que tu vis vraiment.</h3></div><span class="coach-phase" id="coach-phase">Faire connaissance</span></div>
-  <p class="coach-intro">Une question à la fois. Des exemples concrets. Tu peux dire « je ne sais pas », passer une question ou demander un bilan.</p>
+  <div class="coach-head"><div><span class="chip">Conversation avec une IA</span><h3 id="coach-title">Quel lycée pour préparer ton après-bac ?</h3></div><span class="coach-phase" id="coach-phase">Ton lycée aujourd’hui</span></div>
+  <p class="coach-intro">Pars de ton lycée actuel et de l’aide que tu as déjà. Compare ensuite ce qui serait possible à Notre-Dame, Ferney-Voltaire ou Saint-Genis-Pouilly pour préparer tes études après le bac. Une question à la fois ; tu peux passer une question ou demander une comparaison quand tu veux.</p>
   <div class="coach-setup" id="coach-setup" hidden><strong>La conversation est en cours de préparation.</strong><p>Tu peux déjà explorer les lycées et les parcours ci-dessous. L’échange sera disponible une fois son accès activé.</p><details class="coach-admin"><summary>Activer l’assistant — parent</summary><p>Le relais Mistral et son installation sont préparés dans le dépôt. La clé Mistral se renseigne uniquement dans les secrets du serveur.</p><a href="https://github.com/issa-diallo/scolairelilya/blob/main/worker/README.md" target="_blank" rel="noopener">Ouvrir les étapes d’activation</a></details></div>
   <form class="coach-unlock" id="coach-unlock" hidden>
     <label for="coach-access-code">Ton code d’accès familial</label>
@@ -129,13 +129,13 @@
     <div class="coach-suggestions" id="coach-suggestions" aria-label="Idées de réponse"></div>
     <form id="coach-form" class="coach-form">
       <label for="coach-message">Ta réponse, avec tes mots</label>
-      <textarea id="coach-message" name="message" rows="3" maxlength="1200" placeholder="Raconte un exemple, même en quelques mots…" required></textarea>
+      <textarea id="coach-message" name="message" rows="3" maxlength="1200" placeholder="Réponds simplement, avec tes mots…" required></textarea>
       <div class="coach-send-row"><span class="mini" id="coach-length">0 / 1 200 caractères</span><button class="btn" type="submit" id="coach-send">Envoyer</button></div>
     </form>
-    <div class="coach-tools"><button class="plain" id="coach-skip" type="button">Passer cette question</button><button class="plain" id="coach-summary" type="button">Faire le point</button><button class="plain" id="coach-clear" type="button">Effacer et quitter</button></div>
+    <div class="coach-tools"><button class="plain" id="coach-skip" type="button">Passer cette question</button><button class="plain" id="coach-summary" type="button">Comparer mes lycées</button><button class="plain" id="coach-clear" type="button">Effacer et quitter</button></div>
   </div>
   <p class="coach-status" id="coach-status" role="status" aria-live="polite"></p>
-  <div class="coach-bilan" id="coach-bilan" hidden><span class="chip">Ton bilan à discuter</span><h3>Ce que tu peux retenir</h3><div id="coach-bilan-text"></div><p class="mini">Ce bilan reprend ce que tu as raconté. Vérifie les aides annoncées et les conditions d’admission avec ta famille et les établissements.</p><button class="btn secondary noPrint" id="coach-print" type="button">Imprimer mon bilan / PDF</button></div>
+  <div class="coach-bilan" id="coach-bilan" hidden><span class="chip">Ton choix à préparer</span><h3>Tes options et les aides à prévoir</h3><div id="coach-bilan-text"></div><p class="mini">Cette comparaison reprend ce que tu as expliqué. Vérifie les aides annoncées et les conditions d’admission avec ta famille et les établissements.</p><button class="btn secondary noPrint" id="coach-print" type="button">Imprimer ma comparaison / PDF</button></div>
   <noscript><p class="note">Active JavaScript pour utiliser la conversation. Les informations sur les lycées et les études restent accessibles.</p></noscript>
 </div>
 
@@ -217,8 +217,8 @@ const tasks=['Évaluer mon niveau d’anglais, d’espagnol et de chinois.','Met
 </script><script>
 (() => {
   'use strict';
-  const firstQuestion = 'Pour commencer, comment ça se passe pour toi au lycée en ce moment ?';
-  const phases = {decouverte:'Faire connaissance',aide:'Ton aide au quotidien',methode:'Ce que tu sais refaire seule',langues:'Tes langues',choix:'Tes possibilités',synthese:'Ton bilan'};
+  const firstQuestion = 'Tu es toujours au lycée Galilée, à Cergy-Saint-Christophe ?';
+  const phases = {decouverte:'Ton lycée aujourd’hui',aide:'Ton aide réelle',methode:'Tes méthodes de travail',langues:'L’anglais et l’espagnol',choix:'Comparer les lycées',synthese:'Ton choix à préparer'};
   const el = id => document.getElementById(id);
   // Adresse publique du relais uniquement. Aucune clé Mistral ni aucun code d’accès ici.
   const configuredBase = document.querySelector('meta[name="coach-api-base"]')?.content?.trim() || '';
@@ -306,8 +306,11 @@ const tasks=['Évaluer mon niveau d’anglais, d’espagnol et de chinois.','Met
   function updateLength() {el('coach-length').textContent=el('coach-message').value.length+' / 1 200 caractères';}
   function showSession() {
     el('coach-unlock').hidden=true;el('coach-session').hidden=false;
-    if(!el('coach-thread').childElementCount) addMessage('assistant',firstQuestion);
-    status('Tu peux répondre librement, ou passer une question.');updateControls();el('coach-message').focus();
+    if(!el('coach-thread').childElementCount) {
+      addMessage('assistant',firstQuestion);
+      suggestions(['Oui, à Galilée','Non, dans un autre lycée']);
+    }
+    status('Réponds avec tes mots ou choisis une proposition.');updateControls();el('coach-message').focus();
   }
   function reset() {
     generation++;currentRequest?.abort();currentRequest=null;
@@ -359,7 +362,7 @@ const tasks=['Évaluer mon niveau d’anglais, d’espagnol et de chinois.','Met
       if(summary||reply.phase==='synthese') {
         finished=true;history=proposed;
         el('coach-bilan-text').textContent=reply.message;el('coach-bilan').hidden=false;
-        status('Ton bilan est prêt. Tu peux l’imprimer et en discuter avec ta famille.');
+        status('Ta comparaison est prête. Tu peux l’imprimer et en discuter avec ta famille.');
         el('coach-bilan').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
       } else {
         history=[...proposed,{role:'assistant',content:reply.message}];suggestions(reply.suggestedReplies);
@@ -382,7 +385,7 @@ const tasks=['Évaluer mon niveau d’anglais, d’espagnol et de chinois.','Met
   el('coach-message').oninput=()=>{pendingRetry=null;updateLength();updateControls();};
   retryButton.onclick=()=>{if(pendingRetry) send(pendingRetry.text,pendingRetry.summary);};
   el('coach-skip').onclick=()=>send('Je préfère passer cette question. Passons à un autre sujet.');
-  el('coach-summary').onclick=()=>send('Fais le point maintenant avec ce que je t’ai expliqué, même s’il reste des choses à vérifier.',true);
+  el('coach-summary').onclick=()=>send('Compare mes options de lycée pour préparer l’après-bac avec ce que je t’ai expliqué : les aides réelles, les manques à combler et les points à vérifier.',true);
   el('coach-clear').onclick=reset;
   el('coach-print').onclick=()=>{document.body.dataset.printCoach='true';window.print();};
   window.addEventListener('afterprint',()=>{delete document.body.dataset.printCoach;});
@@ -392,7 +395,6 @@ const tasks=['Évaluer mon niveau d’anglais, d’espagnol et de chinois.','Met
   el('coach-setup').hidden=Boolean(base);el('coach-unlock').hidden=!base;
   updateControls();
 })();
-
 </script>
 <script>
 (() => {
