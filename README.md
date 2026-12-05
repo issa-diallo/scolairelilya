@@ -18,9 +18,9 @@ Les offres et capacités de référence 2026 doivent être actualisées avant le
 
 Le frontend reste un fichier HTML autonome sur GitHub Pages. L’IA passe par un **Cloudflare Worker protégé**. La clé Mistral se renseigne dans les secrets du Worker, jamais dans le dépôt ou le navigateur.
 
-**[Lire les étapes d’activation](worker/README.md)** : déployer le Worker, ajouter la clé Mistral et un code familial, puis renseigner l’URL publique du relais dans la balise `coach-api-base` de `index.html`.
+**[Lire les étapes d’activation](worker/README.md)** : le Worker est déployé à `https://scolairelilya-coach.issa-djehon.workers.dev` et son adresse est renseignée dans `index.html`. Il reste à ajouter les secrets `MISTRAL_API_KEY` et `FAMILY_ACCESS_CODE` dans Cloudflare, puis à vérifier une courte conversation réelle.
 
-Tant que cette URL n’est pas renseignée, l’interface affiche honnêtement que la conversation est en préparation et n’envoie aucun message à Mistral.
+Sans configuration complète, le serveur refuse les conversations. `/health` indique la présence des réglages nécessaires ; il ne valide pas la clé auprès de Mistral. Le serveur a été installé directement dans Cloudflare : un changement de code serveur sur GitHub doit être redéployé séparément.
 
 Le prompt est dans [worker/coach-prompt.mjs](worker/coach-prompt.mjs). Le relais vérifie l’accès, les quotas, les tailles et les réponses. Les messages sont affichés comme du texte, sans exécuter de HTML.
 

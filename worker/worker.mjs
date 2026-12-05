@@ -92,7 +92,7 @@ async function readLimited(stream, maxBytes, status = 413) {
   const combined = new Uint8Array(size);
   let offset = 0;
   for (const chunk of chunks) {combined.set(chunk, offset); offset += chunk.byteLength;}
-  return new TextDecoder('utf-8', {fatal: true}).decode(combined);
+  return new TextDecoder('utf-8', {fatal: true, ignoreBOM: false}).decode(combined);
 }
 
 function validatePayload(payload) {
@@ -150,7 +150,7 @@ function validateReply(raw, action) {
   };
 }
 
-export function createWorker({fetchImpl = (...args) => fetch(...args), timeoutMs = 25000} = {}) {
+export function createWorker({fetchImpl = (request, init) => fetch(request, init), timeoutMs = 25000} = {}) {
   return {
     async fetch(request, env) {
       const allowedOrigin = originFor(env);

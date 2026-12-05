@@ -2,7 +2,17 @@
 
 Le site public reste sur GitHub Pages. Un petit **Cloudflare Worker** reçoit les messages, vérifie le code familial, puis appelle Mistral avec une clé gardée côté serveur. Aucune base de données n’est nécessaire pour conserver la clé.
 
-**État initial :** le code est prêt, mais la conversation reste inactive tant que le Worker n’est pas déployé, que ses deux secrets ne sont pas renseignés et que son adresse n’est pas reliée au site. Aucun appel Mistral réel n’est possible sans ces étapes.
+**Installation du 5 décembre 2026 :** le Worker est déployé à `https://scolairelilya-coach.issa-djehon.workers.dev`, avec les réglages de `wrangler.jsonc`. Son adresse est reliée au site. Les deux secrets restent à renseigner dans Cloudflare avant le premier essai réel. Le contrôle `/health` a répondu `{"configured":false}`, comme attendu sans secrets.
+
+## Installation actuelle depuis le tableau de bord
+
+Le Worker a été créé et déployé directement dans Cloudflare, sans liaison automatique à GitHub. Le résultat de `npm run build`, `dist/worker.mjs`, a été collé dans le fichier `worker.js` de l’éditeur Cloudflare en mode module ES. Les paramètres suivants ont été enregistrés :
+
+- Variables : `ALLOWED_ORIGIN=https://issa-diallo.github.io` et `MISTRAL_MODEL=mistral-small-latest`.
+- Binding Rate limiter : `RATE_LIMITER`, namespace `7042026`, limite `8` par période de `60` secondes.
+- Observability : désactivée. Date de compatibilité : `2026-12-05`.
+
+Pour une mise à jour du serveur, reconstruire le bundle, sélectionner la version **Latest** dans **Edit code**, remplacer le contenu de `worker.js`, puis déployer. Un commit GitHub ne met actuellement à jour que le site GitHub Pages. Les étapes ci-dessous décrivent aussi l’option future de déploiement depuis GitHub.
 
 ## 1. Déployer le relais depuis Cloudflare
 
@@ -22,7 +32,7 @@ Source : [configuration officielle Workers Builds](https://developers.cloudflare
 
 ## 2. Renseigner les deux secrets
 
-Ouvrir le Worker, puis **Settings → Variables and Secrets → Add**. Choisir le type **Secret**, et non une variable publique ou une variable de build.
+Ouvrir le Worker, puis **Settings → Runtime variables and secrets → Add variable**. Pour chaque ligne, renseigner **Key**, **Value** et cocher **Secret**. Sélectionner l’environnement **Production**, puis **Add variables and deploy**. Ne pas utiliser les variables de build.
 
 | Nom exact | Contenu à saisir dans Cloudflare uniquement |
 | --- | --- |
@@ -44,7 +54,7 @@ Cloudflare affiche l’adresse HTTPS du Worker. Son chemin `/health` doit affich
 Dans `index.html`, renseigner l’adresse publique à cet emplacement :
 
 ```html
-<meta name="coach-api-base" content="">
+<meta name="coach-api-base" content="https://scolairelilya-coach.issa-djehon.workers.dev">
 ```
 
 La valeur doit être **l’origine HTTPS du Worker, sans chemin**, telle qu’affichée par Cloudflare. Ne jamais mettre une clé ou le code familial dans cette balise. Cette URL n’est pas secrète.
