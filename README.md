@@ -7,12 +7,12 @@ Guide interactif d’orientation vers les études de droit international, en fra
 ## Sur le site
 
 - Conversation d’orientation avec Mistral : une question à la fois, relances concrètes, compréhension et méthode de travail, aides disponibles et bilan à discuter en famille.
-- Fiches des lycées Galilée, Notre-Dame-de-la-Compassion et Ferney / Saint-Genis, avec sources et questions à poser.
+- Fiches des lycées Galilée, Notre-Dame-de-la-Compassion, Ferney / Saint-Genis et Jeanne-d’Arc Gex/Cessy, avec sources, accompagnement concret et questions à poser.
 - Parcours universitaire selon les niveaux linguistiques et propositions d’admission.
-- Fiches des plans A, B, C et D et option Paris-Saclay.
-- Comparaison, calendrier, checklist locale et impression PDF.
+- Fiches des plans A, B, C et D et option Paris-Saclay. Le plan C3 détaille l’UCLy Annecy : licence seule, DU Common Law et DU franco-suisse ; le guide comporte les conditions et les branches correspondantes.
+- Comparaison des cursus et des frais annuels datés, tarifs des lycées privés, calendrier, checklist locale et impression PDF.
 
-Les offres et capacités de référence 2026 doivent être actualisées avant les candidatures. Aucun lycée ou parent n’est désigné d’avance comme la meilleure option.
+Les offres et capacités de référence 2026 doivent être actualisées avant les candidatures. Les deux établissements à Annecy sont distingués : USMB publique (double licence Droit–LEA) et UCLy privée (licence nationale de droit, avec ou sans DU). Pour Jeanne-d’Arc, l’entrée en première 2027 est annoncée à partir de mars 2027, selon les places ; New Horizons et l’accompagnement réellement accessibles restent à confirmer. Les frais sont datés selon les documents sources, pas présentés comme des tarifs 2029. Aucun lycée ou parent n’est désigné d’avance comme la meilleure option.
 
 ## Conversation Mistral
 

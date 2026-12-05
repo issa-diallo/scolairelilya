@@ -91,13 +91,53 @@ Le serveur demande un **point post-bac au troisième message utilisateur, puis t
 - **Prochaine action** : une démarche vérifiable, avec un interlocuteur et un délai indicatif.
 - **Si tu restes dans ton lycée** : les conditions concrètes qui rendent ce choix cohérent.
 
-Ces indications évaluent la préparation déclarée, pas la probabilité d’admission Parcoursup. Les inconnues déclenchent un plan de vérification, pas une série de questions sans conclusion. Le changement de lycée est examiné lorsqu’il apporte une réponse concrète à un manque, en comparant également ce qu’on pourrait mettre en place sur place. Notre-Dame, Ferney et Saint-Genis restent des options possibles, sans avantage familial supposé.
+Ces indications évaluent la préparation déclarée, pas la probabilité d’admission Parcoursup. Les inconnues déclenchent un plan de vérification, pas une série de questions sans conclusion. Le changement de lycée est examiné lorsqu’il apporte une réponse concrète à un manque, en comparant également ce qu’on pourrait mettre en place sur place. Notre-Dame, Jeanne-d’Arc Gex/Cessy, Ferney et Saint-Genis restent des options possibles, sans avantage familial supposé.
 
 Le bouton « Mon bilan complet » demande la synthèse finale imprimable. Une demande explicite de synthèse par cette action prend priorité sur un point automatique. Le contrat JSON envoyé au modèle garde les trois champs `message`, `suggestedReplies`, `phase`. Pour un point intermédiaire, le serveur impose `phase="choix"`, conserve le plafond de conversation de 1500 caractères et ajoute lui-même `checkpoint:true` à la réponse destinée au navigateur. Les demandes de point ne créent pas un appel supplémentaire ; la reprise technique reste limitée à deux tentatives. Le panneau est vidé à l’effacement et à la fermeture de la page, comme le reste de l’échange.
 
 Les mêmes critères s’appliquent à chaque lieu de vie et à chaque personne qui aide. Aucune préférence pour un parent ou un lycée n’est imposée. L’assistant distingue aide confirmée, aide envisagée et information inconnue ; une aide inconnue ne compte pas comme absente. Il tient compte de l’envie de l’élève, des trajets et des conditions d’admission, sans prédire un échec ni une admission en licence.
 
 Cette version utilise les repères du projet, **sans recherche Internet en direct**. Elle ne doit pas inventer des conditions d’admission ou prétendre avoir consulté une source. Les fiches sourcées du site restent disponibles pour les vérifications.
+
+### Jeanne-d’Arc Gex/Cessy et UCLy Annecy
+
+Les connaissances du prompt ont été complétées avec les sources officielles consultées le **5 décembre 2026**. Le contrat JSON, la limite de longueur des réponses et le point intermédiaire tous les trois messages restent inchangés.
+
+**Jeanne-d’Arc** est identifié comme le lycée privé sous contrat situé à **Cessy**, et non à l’adresse du collège de Gex. Le coach connaît les spécialités HGGSP/SES/HLP, l’anglais et l’espagnol, l’absence de chinois dans l’offre annoncée, ainsi que la distinction entre **New Horizons** et le parcours anglophone pour élèves déjà très à l’aise. Il ne garantit ni l’entrée directe en Première dans cette option, ni un nombre d’heures non publié, ni B2 à son issue. Les dispositifs de suivi prévus par le règlement ne sont pas présentés comme une aide individuelle hebdomadaire pour tous. Les inscriptions en Première de septembre 2027 sont annoncées à partir de mars 2027 avec places limitées ; les résultats collectifs 2025 ne deviennent pas une promesse individuelle ou une comparaison de qualité des professeurs.
+
+**UCLy Annecy** est distinguée de la double licence publique **USMB Droit–LEA anglais–espagnol**. Le coach utilise le cursus choisi par l’élève et ses critères propres, sans maintenir Assas–ISIT comme cible imposée :
+
+| Parcours UCLy | Repères publiés à vérifier pour 2029 |
+| --- | --- |
+| Licence nationale de droit seule, en convention avec l’USMB | 3 ans ; 35 places en 2026. Le seuil B2 et la moyenne d’anglais du DU Common Law ne sont pas appliqués à cette licence seule. |
+| Licence + DU Common Law | 15 places en 2026 ; anglais B2 **et** moyenne d’anglais ≥ 15/20 sur les trimestres de Première et les deux premiers trimestres de Terminale. Complément de droit anglais et américain enseigné en anglais pendant les trois ans de licence. |
+| Licence + DU international et transfrontalier franco-suisse | 15 places en 2026 ; dossier, motivation, capacité à suivre les cours supplémentaires. Aucun seuil d’anglais B2 explicite identifié dans les conditions consultées. Choix proposé pour un intérêt France–Suisse, sans en faire le repli automatique du DU Common Law. |
+
+Un DU est un diplôme universitaire complémentaire, pas une deuxième licence nationale ou une licence suisse. Aucun prérequis de chinois n’a été identifié pour ces formations. L’anglais est la LV1 et aucune LV2 n’est annoncée ; espagnol et chinois se poursuivent séparément. La poursuite en master se fait sur candidature, avec les conditions de la formation visée ; le DU n’est ni obligatoire pour tous les masters ni une garantie d’admission. L’établissement étant privé payant, le budget doit être confirmé avec un devis actualisé comprenant les éventuels frais du DU.
+
+### Repères budgétaires du coach
+
+Le coach présente des **prix annuels datés**, en séparant scolarité, options ou DU, CVEC dans le supérieur, cantine et dépenses de vie. Il ne demande pas les revenus personnels, ne confond pas mensualité et prix annuel et ne promet pas les tarifs 2029. Les sommes inconnues sont renvoyées vers les fiches budget du site ou un devis de l’établissement.
+
+| Établissement | Année du tarif | Repère annuel et suppléments |
+| --- | --- | --- |
+| Jeanne-d’Arc, lycée général | 2026–2027 | Scolarité 474 à 2 275 € ; cantine DP4 496 à 1 275 € ; New Horizons en Première/Terminale +145 €. Les éventuels frais d’examen linguistique restent en plus. |
+| Notre-Dame-de-la-Compassion à Pontoise, lycée | 2026–2027 | Scolarité 1 654 € ; restauration à la consommation avec carte prépayée. Le forfait de restauration du collège n’est pas appliqué au lycée. |
+| UCLy Annecy | **2025–2026**, montant repris par les fiches Parcoursup 2026 | Licence 3 507 à 10 500 € ; supplément DU Common Law ou franco-suisse +780 €. La CVEC et les dépenses de vie sont séparées. Des suppléments DU différents figurent sur d’autres pages UCLy : demander un devis actualisé. |
+| Licence publique, dont Nanterre Common Law et les licences du plan D | 2026–2027, barème standard hors cas particuliers | Droits 178 € + CVEC 105 € = **283 €/an**. |
+| Double licence publique USMB Annecy ou Grenoble JTA/DAPI | 2026–2027, barème standard hors cas particuliers | Droits 178 € + second droit 118 € + CVEC 105 € = **401 €/an**. Le coût de l’année préparatoire de chinois à Grenoble reste à confirmer. |
+| Paris-Saclay, droit + DU langues et civilisations | 2026–2027, repère facultaire à confirmer pour l’option exacte | 178 € + 265 € + 200 € = 643 €, plus CVEC 105 €, soit **748 €/an**. |
+| Assas–ISIT, licence | Tarif ISIT publié en 2026 ; CVEC 2026–2027 | ISIT **7 100 €/an** + CVEC 105 €. L’inclusion ou non des droits Assas doit être confirmée ; ne pas présenter un total définitif. |
+| Master public | 2026–2027, barème standard hors cas particuliers | Droits 255 € + CVEC 105 € = **360 €/an**. |
+| Assas–ISIT, master | 2026–2027 | ISIT 9 800 € + droits Assas 255 € + CVEC 105 € = **10 160 €/an**. |
+
+Les frais de logement, de repas, de transport et de matériel ne sont pas inclus dans ces sommes universitaires. Les exonérations publiques dépendent de la situation ; le coach n’en collecte pas les justificatifs. Le statut de boursier ne rend pas automatiquement l’ISIT gratuit. Aucun de ces repères n’est un devis pour une entrée en licence en 2029 ou en master en 2032.
+
+Sources tarifaires Jeanne-d’Arc : [barème 2026–2027](https://www.jda-gex.org/app/uploads/2026/03/tarifs-jda-2026-2027.pdf), [conditions générales 2026–2027](https://www.jda-gex.org/app/uploads/2026/09/conditions-generales-2026-2027.pdf). [Tarifs Notre-Dame 2026–2027](https://www.ndcompassion.fr/etablissement/tarifications/tarif-2024-2025) : le chemin de la page conserve un ancien millésime, mais le document lié porte bien les tarifs 2026–2027. Les fiches Parcoursup UCLy sont liées ci-dessous.
+
+Sources universitaires : [droits nationaux et CVEC](https://www.service-public.gouv.fr/particuliers/actualites/A17481), [tarifs de la faculté Jean-Monnet de Paris-Saclay](https://www.jm.universite-paris-saclay.fr/admission/tarifs), [licence Droit et études multilingues ISIT](https://www.isit-paris.fr/specialite/licence-droit-et-etudes-multilingues/), [master Assas–ISIT](https://www.assas-universite.fr/fr/master-droit-compare-parcours-droit-etudes-multilingues).
+
+Sources : [spécialités Jeanne-d’Arc](https://www.jda-gex.org/unites-pedagogiques/lycee-polyvalent/projet-pedagogique-educatif/lycee-general/notre-offre-de-formation/), [langues et New Horizons](https://www.jda-gex.org/unites-pedagogiques/lycee-polyvalent/international/ouverture-sur-linternational/), [admissions Jeanne-d’Arc](https://www.jda-gex.org/inscriptions/inscription-lycee-general-lycee-professionnel-3pm/pour-le-lycee-professionnel-et-les-3pm/), [règlement 2026–2027](https://www.jda-gex.org/app/uploads/2026/08/lycee-ri-2026-2027.pdf), [résultats officiels](https://www.plus.transformation.gouv.fr/0010878z-lycee-jeanne-darc), [licence UCLy Annecy](https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32418), [licence + Common Law](https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=32419), [conditions du DU Common Law](https://www.ucly.fr/formations/les-formations-de-lucly/toutes-nos-formations/du-common-law/), [licence + DU franco-suisse](https://dossier.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=35926).
 
 ## Fiabilité des réponses
 
